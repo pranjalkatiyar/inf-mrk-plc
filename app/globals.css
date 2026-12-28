@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #F7F7F5;
+  --color-panel: #F3F2EF;
+  --color-card: #FCFCFB;
+  --color-hairline: #E7E7E4;
+  --color-ink: #111111;
+  --color-ink-muted: #6B6B6B;
+  --color-surface-variant: #E5E2E1;
+
+  --font-display: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: #F7F7F5;
+  color: #111111;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F7F7F5;
+  color: #111111;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+*:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+@keyframes collabs-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes collabs-float-slow {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(12px, -18px) scale(1.04); }
+}
+
+@keyframes collabs-float-reverse {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-14px, 14px) scale(0.97); }
+}
+
+@keyframes collabs-float-card {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes collabs-bar-pulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.9; }
+  50% { transform: scaleY(0.76); opacity: 1; }
+}
+
+.animate-collabs-marquee {
+  display: flex;
+  animation: collabs-marquee 38s linear infinite;
+  min-width: 100%;
+}
+
+.group:hover .animate-collabs-marquee {
+  animation-play-state: paused;
+}
+
+.animate-float-slow {
+  animation: collabs-float-slow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: collabs-float-reverse 11s ease-in-out infinite;
+}
+
+.animate-float-card {
+  animation: collabs-float-card 5.5s ease-in-out infinite;
+}
+
+.animate-float-card-delayed {
+  animation: collabs-float-card 6.5s ease-in-out 1.2s infinite;
+}
+
+.animate-bar-pulse {
+  transform-origin: bottom;
+  animation: collabs-bar-pulse 2.6s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

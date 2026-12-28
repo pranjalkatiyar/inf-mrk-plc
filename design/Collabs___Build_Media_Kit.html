@@ -1,0 +1,117 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Collabs — Build Media Kit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: { "primary": "#000000", "outline": "#747878", "on-primary": "#ffffff", "background": "#fdf8f8", "surface-variant": "#e5e2e1", "surface": "#fdf8f8" },
+        fontFamily: { "h1": ["Geist"], "h2": ["Geist"], "label-caps": ["Geist"], "body-md": ["Geist"], "body-lg": ["Geist"], "h3": ["Geist"] },
+        fontSize: {
+          "h1": ["52px", {"lineHeight": "1.08", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+          "h3": ["22px", {"lineHeight": "1.2", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #F7F7F5; color: #111111; }
+  .text-secondary-auralis { color: #6B6B6B; }
+  .bg-panel-auralis { background-color: #F3F2EF; }
+  .bg-card-auralis { background-color: #FCFCFB; }
+  .border-auralis { border-color: #E7E7E4; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<nav class="fixed top-0 w-full z-50 border-b border-zinc-200/60 bg-[#F7F7F5]/80 backdrop-blur-md">
+<div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+<div class="flex items-center gap-12">
+<a class="text-lg font-bold tracking-tighter text-zinc-900 text-[20px] font-h1" href="../9d2d79d231624dedba39704130b64c10/index.html">Collabs</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-semibold text-zinc-900" href="../collabs-for-creators/ForCreators.html">For Creators</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-for-brands/ForBrands.html">For Brands</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-marketplace/Marketplace.html">Marketplace</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-payouts/Payouts.html">Payouts</a>
+</div>
+</div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-sm font-medium" href="../collabs-marketplace/Marketplace.html?tab=briefs">Browse Open Briefs</a>
+</div>
+</nav>
+
+<main class="flex-grow pt-[124px] pb-16">
+<section class="max-w-[1280px] mx-auto px-8">
+<div class="mb-10">
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1.5 rounded-full inline-block mb-4">Media Kit Builder</span>
+<h1 class="font-h1 text-h1 text-primary mb-2">Build your live-synced media kit</h1>
+<p class="text-secondary-auralis">Customize your bio and package rates—your verified audience stats stay updated automatically.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- EDITOR -->
+<div class="lg:col-span-5 bg-card-auralis rounded-3xl p-8 border border-auralis flex flex-col gap-5">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Display Name</label>
+<input class="w-full rounded-xl border border-auralis bg-white px-4 py-2.5 text-sm" oninput="document.getElementById('mk-name').textContent=this.value||'Maya Lin'" type="text" value="Maya Lin">
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Tagline &amp; Location</label>
+<input class="w-full rounded-xl border border-auralis bg-white px-4 py-2.5 text-sm" oninput="document.getElementById('mk-sub').textContent=this.value" type="text" value="Skincare &amp; Everyday Minimalism • Los Angeles">
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">TikTok + Reel Rate</label>
+<input class="w-full rounded-xl border border-auralis bg-white px-4 py-2.5 text-sm font-mono" oninput="document.getElementById('mk-rate1').textContent=this.value" type="text" value="$2,800">
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Story Sequence</label>
+<input class="w-full rounded-xl border border-auralis bg-white px-4 py-2.5 text-sm font-mono" oninput="document.getElementById('mk-rate2').textContent=this.value" type="text" value="$1,150">
+</div>
+</div>
+<button class="bg-primary text-on-primary py-3 px-6 rounded-full text-sm font-medium mt-2" onclick="document.getElementById('mk-saved').classList.remove('hidden')" type="button">Publish Media Kit</button>
+<div class="hidden bg-emerald-500/15 text-emerald-800 text-xs font-medium px-4 py-3 rounded-xl" id="mk-saved">Media kit published at collabs.io/@mayalin</div>
+</div>
+
+<!-- LIVE PREVIEW -->
+<div class="lg:col-span-7 bg-panel-auralis rounded-3xl p-8 border border-auralis flex flex-col gap-6">
+<div class="flex justify-between items-center text-xs text-secondary-auralis">
+<span class="font-mono">collabs.io/@mayalin</span>
+<span class="bg-emerald-500/15 text-emerald-700 font-semibold px-3 py-1 rounded-full">Verified Live Stats</span>
+</div>
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-lg">ML</div>
+<div>
+<div class="font-bold text-lg" id="mk-name">Maya Lin</div>
+<div class="text-sm text-secondary-auralis" id="mk-sub">Skincare &amp; Everyday Minimalism • Los Angeles</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 bg-panel-auralis p-4 rounded-xl border border-auralis">
+<div><div class="text-xl font-bold">420K</div><div class="text-xs text-secondary-auralis">Followers</div></div>
+<div><div class="text-xl font-bold">6.8%</div><div class="text-xs text-secondary-auralis">Engagement</div></div>
+<div><div class="text-xl font-bold">4.9x</div><div class="text-xs text-secondary-auralis">Avg. ROAS</div></div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-center p-3.5 rounded-xl border border-auralis">
+<span class="text-sm font-medium">1× TikTok + 1× IG Reel Bundle</span>
+<span class="font-mono font-bold text-sm" id="mk-rate1">$2,800</span>
+</div>
+<div class="flex justify-between items-center p-3.5 rounded-xl border border-auralis">
+<span class="text-sm font-medium">4-Frame Story Sequence</span>
+<span class="font-mono font-bold text-sm" id="mk-rate2">$1,150</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

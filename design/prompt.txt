@@ -1,0 +1,2 @@
+build the ui using the exisiting ui library in market create the left over design screens 
+ You can hotlink images from the html

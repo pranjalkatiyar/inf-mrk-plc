@@ -1,0 +1,6 @@
+{
+  "name": "Collabs",
+  "description": "Creator and brand collaboration marketplace with live media kits, campaign consoles, escrow-backed milestones, and instant payouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

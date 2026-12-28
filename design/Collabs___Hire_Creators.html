@@ -1,0 +1,131 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Collabs — Hire Creators</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: { "primary": "#000000", "outline": "#747878", "on-primary": "#ffffff", "background": "#fdf8f8", "surface-variant": "#e5e2e1", "surface": "#fdf8f8" },
+        fontFamily: { "h1": ["Geist"], "h2": ["Geist"], "label-caps": ["Geist"], "body-md": ["Geist"], "body-lg": ["Geist"], "h3": ["Geist"] },
+        fontSize: {
+          "h1": ["56px", {"lineHeight": "1.08", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "h2": ["36px", {"lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "h3": ["22px", {"lineHeight": "1.2", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #F7F7F5; color: #111111; }
+  .text-secondary-auralis { color: #6B6B6B; }
+  .bg-panel-auralis { background-color: #F3F2EF; }
+  .bg-card-auralis { background-color: #FCFCFB; }
+  .border-auralis { border-color: #E7E7E4; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<nav class="fixed top-0 w-full z-50 border-b border-zinc-200/60 bg-[#F7F7F5]/80 backdrop-blur-md">
+<div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+<div class="flex items-center gap-12">
+<a class="text-lg font-bold tracking-tighter text-zinc-900 text-[20px] font-h1" href="../9d2d79d231624dedba39704130b64c10/index.html">Collabs</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-for-creators/ForCreators.html">For Creators</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-for-brands/ForBrands.html">For Brands</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-marketplace/Marketplace.html">Marketplace</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-payouts/Payouts.html">Payouts</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-case-studies/CaseStudies.html">Case Studies</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-pricing/Pricing.html">Pricing</a>
+</div>
+</div>
+<a class="text-sm font-medium text-secondary-auralis hover:text-primary" href="../collabs-start-creator/StartAsCreator.html">Are you a creator? →</a>
+</div>
+</nav>
+
+<main class="flex-grow pt-[124px] pb-16">
+<section class="max-w-[1280px] mx-auto px-8">
+<div class="mb-10">
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1.5 rounded-full inline-block mb-4">Brand Campaign Builder</span>
+<h1 class="font-h1 text-h1 text-primary mb-3">Launch a brief &amp; hire vetted creators</h1>
+<p class="font-body-lg text-body-lg text-secondary-auralis max-w-2xl">Define your deliverables, usage rights, and budget per creator. Matched creators receive your brief within minutes.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- BRIEF FORM -->
+<div class="lg:col-span-7 bg-card-auralis rounded-3xl p-8 border border-auralis flex flex-col gap-6">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Campaign Title</label>
+<input class="w-full rounded-xl border border-auralis bg-white px-4 py-3 text-sm focus:border-black focus:ring-0" type="text" value="Spring Hydration Serum Launch">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Target Niche</label>
+<select class="w-full rounded-xl border border-auralis bg-white px-4 py-3 text-sm focus:border-black focus:ring-0">
+<option>Skincare &amp; Beauty</option>
+<option>Tech &amp; Productivity</option>
+<option>Fitness &amp; Running</option>
+<option>Home &amp; Lifestyle</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Budget Per Creator</label>
+<input class="w-full rounded-xl border border-auralis bg-white px-4 py-3 text-sm font-mono focus:border-black focus:ring-0" type="text" value="$2,500">
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Required Deliverables</label>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+<label class="flex items-center gap-2 p-3 rounded-xl border border-black bg-panel-auralis text-xs font-semibold cursor-pointer"><input checked class="rounded text-black focus:ring-0" type="checkbox"> 2× TikTok Videos</label>
+<label class="flex items-center gap-2 p-3 rounded-xl border border-auralis bg-white text-xs font-medium cursor-pointer"><input class="rounded text-black focus:ring-0" type="checkbox"> 1× IG Reel</label>
+<label class="flex items-center gap-2 p-3 rounded-xl border border-black bg-panel-auralis text-xs font-semibold cursor-pointer"><input checked class="rounded text-black focus:ring-0" type="checkbox"> 30d Whitelisting</label>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-2">Creative Guidelines</label>
+<textarea class="w-full rounded-xl border border-auralis bg-white px-4 py-3 text-sm focus:border-black focus:ring-0" rows="3">Show morning application routine in natural daylight, highlight barrier-repair texture, and include unique UTM link in bio.</textarea>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="bg-primary text-on-primary px-6 py-3.5 rounded-full text-sm font-medium hover:bg-opacity-90" onclick="document.getElementById('brief-published').classList.remove('hidden')" type="button">Publish Brief &amp; Match Creators</button>
+<a class="border border-outline text-primary px-6 py-3.5 rounded-full text-sm font-medium hover:bg-surface-variant" href="../collabs-marketplace/Marketplace.html?tab=creators">Browse Vetted Creators</a>
+</div>
+<div class="hidden bg-emerald-500/15 text-emerald-800 text-xs font-medium px-4 py-3 rounded-xl" id="brief-published">
+Campaign brief published! 28 matching creators have been notified. <a class="underline font-semibold" href="../collabs-brand-deals/BrandCreators.html">Review matched creators &amp; ratings →</a>
+</div>
+</div>
+
+<!-- RIGHT ESTIMATE PANEL -->
+<div class="lg:col-span-5 bg-panel-auralis rounded-3xl p-8 border border-auralis flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<span class="text-xs font-mono uppercase tracking-widest text-secondary-auralis">Campaign Forecast</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-3 py-1 rounded-full">96% Match Confidence</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-card-auralis p-4 rounded-2xl border border-auralis"><div class="text-2xl font-bold">142</div><div class="text-xs text-secondary-auralis">Vetted creators in niche</div></div>
+<div class="bg-card-auralis p-4 rounded-2xl border border-auralis"><div class="text-2xl font-bold">1.8M</div><div class="text-xs text-secondary-auralis">Est. organic impressions</div></div>
+</div>
+<div class="bg-card-auralis p-5 rounded-2xl border border-auralis flex flex-col gap-3 text-sm">
+<div class="flex justify-between"><span class="text-secondary-auralis">10 Creators × $2,500</span><span class="font-mono font-semibold">$25,000</span></div>
+<div class="flex justify-between"><span class="text-secondary-auralis">Escrow Protection</span><span class="text-emerald-700 font-medium">Included</span></div>
+<div class="flex justify-between pt-3 border-t border-auralis font-bold"><span>Total Escrow Deposit</span><span class="font-mono">$25,000</span></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="w-full border-t border-zinc-200 bg-background mt-auto py-10">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="text-sm text-secondary-auralis">© 2026 Collabs Inc. Built for creators and brands.</span>
+<div class="flex gap-6 text-sm text-secondary-auralis"><a class="hover:text-primary" href="#">Terms</a><a class="hover:text-primary" href="#">Privacy</a></div>
+</div>
+</footer>
+</body></html>

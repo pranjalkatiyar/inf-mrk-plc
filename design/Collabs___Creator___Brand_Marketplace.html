@@ -1,0 +1,759 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Collabs — Where Creators &amp; Brands Build Together</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c4c7c7",
+                      "on-tertiary-fixed": "#1d1b1a",
+                      "tertiary-container": "#1d1b1a",
+                      "surface-tint": "#5f5e5e",
+                      "on-secondary-container": "#626262",
+                      "surface-container-low": "#f7f3f2",
+                      "on-surface": "#1c1b1b",
+                      "on-secondary-fixed-variant": "#464747",
+                      "primary": "#000000",
+                      "surface-container-highest": "#e5e2e1",
+                      "inverse-on-surface": "#f4f0ef",
+                      "on-tertiary-container": "#868381",
+                      "on-error-container": "#93000a",
+                      "outline": "#747878",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#c8c6c5",
+                      "surface-container-high": "#ebe7e6",
+                      "error": "#ba1a1a",
+                      "surface-bright": "#fdf8f8",
+                      "on-tertiary-fixed-variant": "#484645",
+                      "background": "#fdf8f8",
+                      "surface-variant": "#e5e2e1",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "inverse-surface": "#313030",
+                      "secondary-container": "#e1dfdf",
+                      "primary-container": "#1c1b1b",
+                      "surface": "#fdf8f8",
+                      "on-surface-variant": "#444748",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#5e5e5e",
+                      "on-error": "#ffffff",
+                      "secondary-fixed-dim": "#c7c6c6",
+                      "on-primary-fixed-variant": "#474646",
+                      "surface-dim": "#ddd9d8",
+                      "tertiary": "#000000",
+                      "tertiary-fixed-dim": "#cac6c3",
+                      "surface-container": "#f1edec",
+                      "on-primary-fixed": "#1c1b1b",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-background": "#1c1b1b",
+                      "tertiary-fixed": "#e6e1df",
+                      "secondary-fixed": "#e4e2e2",
+                      "primary-fixed": "#e5e2e1",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#858383"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "2xl": "1.5rem",
+                      "3xl": "1.75rem"
+              },
+              "spacing": {
+                      "unit_base": "8px",
+                      "max_width": "1280px",
+                      "gutter": "32px",
+                      "columns": "12",
+                      "section_gap_max": "180px",
+                      "container_padding": "32px",
+                      "section_gap_min": "140px"
+              },
+              "fontFamily": {
+                      "h1": ["Geist"],
+                      "h2": ["Geist"],
+                      "label-caps": ["Geist"],
+                      "body-md": ["Geist"],
+                      "body-lg": ["Geist"],
+                      "h3": ["Geist"]
+              },
+              "fontSize": {
+                      "h1": ["84px", {"lineHeight": "1.05", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "h2": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                      "h3": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: #F7F7F5; color: #111111; }
+        .text-secondary-auralis { color: #6B6B6B; }
+        .bg-panel-auralis { background-color: #F3F2EF; }
+        .bg-card-auralis { background-color: #FCFCFB; }
+        .border-auralis { border-color: #E7E7E4; }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: flex;
+            animation: marquee 40s linear infinite;
+            min-width: 100%;
+        }
+        .group-hover\:pause-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(12px, -18px) scale(1.04); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-14px, 14px) scale(0.97); }
+        }
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes barPulse {
+            0%, 100% { transform: scaleY(1); opacity: 0.9; }
+            50% { transform: scaleY(0.78); opacity: 1; }
+        }
+        .animate-float-slow { animation: floatSlow 9s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 11s ease-in-out infinite; }
+        .animate-float-card { animation: floatCard 5.5s ease-in-out infinite; }
+        .animate-float-card-delayed { animation: floatCard 6.5s ease-in-out 1.2s infinite; }
+        .animate-fade-up { animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .animate-fade-up-1 { animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+        .animate-fade-up-2 { animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+        .animate-bar { transform-origin: bottom; animation: barPulse 2.6s ease-in-out infinite; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<!-- TOP NAVIGATION -->
+<nav class="fixed top-0 w-full z-50 border-b border-zinc-200/60 dark:border-zinc-800/60 bg-[#F7F7F5]/80 backdrop-blur-md dark:bg-zinc-950/80 transition-all">
+<div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+<div class="flex items-center gap-12">
+<a class="text-lg font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 text-[20px] font-h1" href="#">
+                    Collabs
+                </a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-200 font-body-md" href="../collabs-for-creators/ForCreators.html">For Creators</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-200 font-body-md" href="../collabs-for-brands/ForBrands.html">For Brands</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-200 font-body-md" href="../collabs-marketplace/Marketplace.html">Marketplace</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-200 font-body-md" href="../collabs-payouts/Payouts.html">Payouts</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-200 font-body-md" href="../collabs-case-studies/CaseStudies.html">Case Studies</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-200 font-body-md" href="../collabs-pricing/Pricing.html">Pricing</a>
+</div>
+</div>
+<div class="flex items-center">
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full font-medium transition-all hover:scale-[1.02] active:opacity-80 text-[14px] font-body-md" href="../collabs-start-creator/StartAsCreator.html">
+                    Join Collabs
+                </a>
+</div>
+</div>
+</nav>
+<!-- MAIN CONTENT CANVAS -->
+<main class="flex-grow pt-[140px] pb-12">
+<!-- HERO SECTION -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[140px]">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-7 flex flex-col gap-8 animate-fade-up">
+<h1 class="font-h1 text-h1 text-primary">Brand deals that pay creators on time</h1>
+<div class="flex flex-wrap items-center gap-4 mt-4">
+<a class="bg-primary text-on-primary px-6 py-3 rounded-full font-medium transition-all hover:-translate-y-0.5 hover:shadow-md" href="../collabs-start-creator/StartAsCreator.html">Start as a creator</a>
+<a class="bg-transparent border border-outline text-primary px-6 py-3 rounded-full font-medium transition-all hover:bg-surface-variant hover:-translate-y-0.5" href="../collabs-hire-creators/HireCreators.html">Hire creators</a>
+</div>
+</div>
+<div class="lg:col-span-4 lg:col-start-9 flex justify-end animate-fade-up-1">
+<p class="font-body-lg text-body-lg text-secondary-auralis max-w-sm text-right lg:text-left pt-4">
+                        Connect with vetted brands, agree on clear briefs, and get instant milestone payouts—while brands discover, manage, and measure high-converting creator campaigns in one place.
+                    </p>
+</div>
+</div>
+</section>
+<!-- HERO PRODUCT PANEL -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[180px] animate-fade-up-2">
+<div class="bg-panel-auralis rounded-3xl p-6 md:p-8 flex flex-col relative overflow-hidden border border-auralis min-h-[620px] justify-between shadow-sm">
+<!-- Top Tabs -->
+<div class="flex flex-wrap justify-between items-center gap-4 z-10">
+<div class="flex bg-surface-container-low p-1 rounded-full border border-auralis shadow-sm" id="hero-mode-tabs">
+<button class="hero-tab px-4 py-2 bg-surface text-primary rounded-full text-sm font-medium shadow-sm transition-all" data-mode="creator" type="button">Creator Hub</button>
+<button class="hero-tab px-4 py-2 text-secondary-auralis rounded-full text-sm font-medium hover:text-primary transition-all" data-mode="brand" type="button">Brand Console</button>
+<button class="hero-tab px-4 py-2 text-secondary-auralis rounded-full text-sm font-medium hover:text-primary transition-all" data-mode="escrow" type="button">Escrow &amp; Payouts</button>
+</div>
+<div class="bg-surface-container-low px-4 py-2 rounded-full border border-auralis flex items-center gap-2 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-sm font-medium">Live Marketplace</span>
+</div>
+</div>
+<!-- Center Orbs (Animated gradients) -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-90">
+<div class="w-[300px] h-[300px] rounded-full bg-gradient-to-tr from-rose-400/70 to-orange-300/70 blur-3xl absolute -ml-48 -mt-12 animate-float-slow"></div>
+<div class="w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-indigo-300/75 to-purple-400/75 blur-3xl absolute animate-float-reverse"></div>
+<div class="w-[260px] h-[260px] rounded-full bg-gradient-to-tr from-emerald-300/70 to-teal-200/70 blur-3xl absolute ml-48 mt-24 animate-float-slow"></div>
+<div class="w-[340px] h-[340px] rounded-full bg-gradient-to-tr from-sky-300/70 to-blue-400/70 blur-3xl absolute ml-72 -mt-24 animate-float-reverse"></div>
+</div>
+<!-- Interactive Layered Showcase Centerpiece -->
+<div class="z-10 self-center my-auto py-8 w-full max-w-4xl relative flex items-center justify-center">
+<!-- Left Floating Micro-Card -->
+<div class="hidden md:flex flex-col gap-2 bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl p-4 shadow-xl w-56 absolute -left-2 lg:left-4 top-6 animate-float-card">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary-auralis" id="hero-left-eyebrow">Verified Match</span>
+<span class="text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 px-2 py-0.5 rounded-full" id="hero-left-badge">98% Fit</span>
+</div>
+<div class="flex items-center gap-2.5 mt-1">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 p-1 shrink-0">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center text-[11px] font-bold">ML</div>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-primary" id="hero-left-title">@mayalin</span>
+<span class="text-[11px] text-secondary-auralis" id="hero-left-sub">6.8% Eng • Skincare</span>
+</div>
+</div>
+</div>
+<!-- Central Glassmorphic Showcase Card -->
+<div class="bg-white/80 backdrop-blur-2xl border border-white/70 rounded-3xl p-5 md:p-6 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.16)] w-full max-w-md transition-all duration-300" id="hero-center-card">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-xl bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-base" id="hero-center-icon">movie</span>
+</span>
+<div>
+<p class="text-xs font-semibold text-primary" id="hero-center-title">Solstice Spring Reel Brief</p>
+<p class="text-[11px] text-secondary-auralis" id="hero-center-subtitle">2× IG Reels + 30d Whitelisting</p>
+</div>
+</div>
+<span class="text-xs font-mono font-bold bg-surface-container-low px-2.5 py-1 rounded-full border border-auralis" id="hero-center-amount">$3,400</span>
+</div>
+<!-- Visual Preview Frame -->
+<a class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-800 to-neutral-900 h-44 flex items-center justify-center group cursor-pointer block" href="../collabs-creator-feed/CreatorFeed.html">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(244,114,182,0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(52,211,153,0.3),transparent_50%)]"></div>
+<div class="absolute top-3 left-3 flex items-center gap-1.5 bg-black/45 backdrop-blur-md text-white text-[10px] font-medium px-2.5 py-1 rounded-full border border-white/15">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span id="hero-preview-tag">Live Collab Feed</span>
+</div>
+<div class="absolute top-3 right-3 text-white/80 text-[10px] font-mono bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15" id="hero-preview-metric">320K Views</div>
+<span class="w-16 h-16 bg-white/95 rounded-full flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110 z-10">
+<span class="material-symbols-outlined text-3xl text-primary pl-1 group-hover:text-emerald-600 transition-colors">play_arrow</span>
+</span>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-white/90">
+<span class="font-medium truncate" id="hero-preview-caption">Watch creator reels &amp; brand briefs</span>
+<span class="material-symbols-outlined text-sm opacity-80 group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Progress / Milestone Strip -->
+<div class="mt-4 flex items-center justify-between text-[11px] text-secondary-auralis">
+<span class="flex items-center gap-1.5 text-primary font-medium"><span class="material-symbols-outlined text-sm text-emerald-600 fill">verified</span> Escrow Funded</span>
+<span>Draft Review</span>
+<span>Instant Release</span>
+</div>
+</div>
+<!-- Right Floating Micro-Card -->
+<div class="hidden md:flex flex-col gap-1.5 bg-white/85 backdrop-blur-xl border border-white/80 rounded-2xl p-4 shadow-xl w-56 absolute -right-2 lg:right-4 bottom-6 animate-float-card-delayed">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold uppercase tracking-wider text-secondary-auralis" id="hero-right-eyebrow">Escrow Payout</span>
+<span class="material-symbols-outlined text-sm text-emerald-600">bolt</span>
+</div>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="text-lg font-bold text-primary font-mono" id="hero-right-value">+$4,200.00</span>
+<span class="text-[10px] font-semibold text-emerald-700" id="hero-right-status">Released</span>
+</div>
+<span class="text-[11px] text-secondary-auralis" id="hero-right-sub">Settled in 1m 42s via Stripe</span>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="flex flex-wrap justify-between items-center gap-4 z-10 bg-surface/85 backdrop-blur-md p-3.5 md:p-4 rounded-2xl border border-auralis shadow-sm">
+<div class="flex gap-2 md:gap-4 overflow-x-auto no-scrollbar" id="hero-feature-pills">
+<button class="hero-pill text-sm font-medium text-primary bg-panel-auralis px-3 py-1.5 rounded-full transition-colors whitespace-nowrap" data-pill="briefs" type="button">Active Briefs</button>
+<button class="hero-pill text-sm font-medium text-secondary-auralis hover:text-primary px-3 py-1.5 rounded-full transition-colors whitespace-nowrap" data-pill="kits" type="button">Media Kits</button>
+<button class="hero-pill text-sm font-medium text-secondary-auralis hover:text-primary px-3 py-1.5 rounded-full transition-colors whitespace-nowrap" data-pill="payouts" type="button">Instant Payouts</button>
+<button class="hero-pill text-sm font-medium text-secondary-auralis hover:text-primary px-3 py-1.5 rounded-full transition-colors whitespace-nowrap" data-pill="discovery" type="button">Brand Discovery</button>
+<button class="hero-pill text-sm font-medium text-secondary-auralis hover:text-primary px-3 py-1.5 rounded-full transition-colors whitespace-nowrap" data-pill="roi" type="button">ROI Attribution</button>
+</div>
+<a class="bg-primary text-on-primary px-6 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-transform hover:scale-[1.02]" href="../collabs-marketplace/Marketplace.html">Explore Marketplace</a>
+</div>
+</div>
+</section>
+<!-- TRUST STRIP -->
+<section class="max-w-[1280px] mx-auto px-8 text-center mb-10">
+<h3 class="font-label-caps text-label-caps text-secondary-auralis uppercase tracking-widest mb-0">Trusted by 40,000+ creators and modern consumer brands</h3>
+</section><!-- LOGO MARQUEE SECTION -->
+<section class="w-full overflow-hidden mt-0 mb-[140px] py-4">
+<div class="flex whitespace-nowrap overflow-hidden group">
+<div class="flex items-center gap-24 animate-marquee group-hover:pause-marquee"><!-- Logo Set -->
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">bolt</span>Verve</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">wb_sunny</span>Solstice</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">auto_awesome</span>Atelier</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">layers</span>Forma</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">directions_run</span>Kinetix</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">landscape</span>Norden</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">spa</span>Botanica</div></div>
+<div aria-hidden="true" class="flex items-center gap-24 animate-marquee group-hover:pause-marquee"><!-- Logo Set -->
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">bolt</span>Verve</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">wb_sunny</span>Solstice</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">auto_awesome</span>Atelier</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">layers</span>Forma</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">directions_run</span>Kinetix</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">landscape</span>Norden</div>
+<div class="flex items-center gap-2 text-secondary-auralis/20 font-bold text-xl uppercase tracking-tighter italic"><span class="material-symbols-outlined text-3xl">spa</span>Botanica</div></div>
+</div>
+</section>
+<!-- PLATFORM OVERVIEW -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[180px]" id="marketplace">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<h2 class="font-h2 text-h2 text-primary mb-6">Two sides, one shared marketplace</h2>
+<p class="font-body-lg text-body-lg text-secondary-auralis">Creators get transparent briefs, verified rates, and same-day payouts. Brands get vetted talent, automated contracts, and real-time campaign attribution.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12"><!-- Large Card 1 -->
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis h-[300px] flex flex-col justify-between relative overflow-hidden group hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/20 opacity-40 group-hover:opacity-70 transition-opacity"></div>
+<div class="flex justify-between items-start z-10">
+<span class="material-symbols-outlined text-secondary-auralis">verified</span>
+<span class="text-[11px] font-medium bg-white/80 backdrop-blur-sm border border-auralis px-2.5 py-1 rounded-full text-primary">Auto-Synced</span>
+</div>
+<!-- Mini UI Preview: Media Kit -->
+<div class="z-10 my-auto bg-white/85 backdrop-blur-md border border-auralis rounded-xl p-3.5 shadow-sm flex items-center justify-between group-hover:scale-[1.01] transition-transform duration-300">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 p-1 shrink-0">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center text-[11px] font-bold">ML</div>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-semibold text-primary">@mayalin</span>
+<span class="material-symbols-outlined text-xs text-indigo-600 fill">verified</span>
+</div>
+<span class="text-[11px] text-secondary-auralis">184K Followers • Lifestyle</span>
+</div>
+</div>
+<div class="flex items-center gap-3 text-right">
+<div>
+<p class="text-xs font-bold text-primary">6.8%</p>
+<p class="text-[10px] text-secondary-auralis">Eng. Rate</p>
+</div>
+<div class="bg-emerald-100 text-emerald-900 px-2 py-1 rounded-lg text-[11px] font-semibold">4.9× ROAS</div>
+</div>
+</div>
+<div class="z-10">
+<h4 class="font-h3 text-[20px] mb-2">Verified Media Kits</h4>
+<p class="text-sm text-secondary-auralis">Live audience demographics, engagement authenticity, and past campaign ROI synced automatically.</p>
+</div>
+</div>
+<!-- Large Card 2 -->
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis h-[300px] flex flex-col justify-between relative overflow-hidden group hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-teal-500/20 opacity-40 group-hover:opacity-70 transition-opacity"></div>
+<div class="flex justify-between items-start z-10">
+<span class="material-symbols-outlined text-secondary-auralis">assignment_turned_in</span>
+<span class="text-[11px] font-medium bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-full">Escrow Locked</span>
+</div>
+<!-- Mini UI Preview: Smart Brief -->
+<div class="z-10 my-auto bg-white/85 backdrop-blur-md border border-auralis rounded-xl p-3.5 shadow-sm flex items-center justify-between group-hover:scale-[1.01] transition-transform duration-300">
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-primary">Spring Hydration Launch</span>
+<div class="flex items-center gap-2 text-[11px] text-secondary-auralis">
+<span class="bg-panel-auralis px-2 py-0.5 rounded text-primary font-medium">2× Reels</span>
+<span class="bg-panel-auralis px-2 py-0.5 rounded text-primary font-medium">30d Usage</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-mono font-bold text-primary">$3,400</span>
+<p class="text-[10px] font-medium text-emerald-900 flex items-center justify-end gap-0.5"><span class="material-symbols-outlined text-xs fill">lock</span> Funded</p>
+</div>
+</div>
+<div class="z-10">
+<h4 class="font-h3 text-[20px] mb-2">Smart Campaign Briefs</h4>
+<p class="text-sm text-secondary-auralis">Clear deliverables, usage rights, and milestone timelines locked in before production begins.</p>
+</div>
+</div></div>
+<div class="w-full aspect-[16/9] bg-panel-auralis rounded-3xl border border-auralis flex items-center justify-center overflow-hidden relative group">
+<img alt="Collabs Studio Workspace" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-700" src="https://lh3.googleusercontent.com/aida/ALJJyrCZySZLI1GmD_XiUys1eIrfoEZoA34O6x12N1Sl9Y-fK6WvFybDvdJ5un6IIp9TF3p95IgVSI2VXyA-_XCQ0v7i_L4FXFQk3No32_B90hGtGHe97B8tdZqf9zjcJD4L7HW_Y2yT-wrVEHGxa5C4exhLS2LUgfkuep01k0sDBqa35i9EbkTQUZamLiwIk-UCM33r5eURucUzNjnA2PImfFG1o4fIS2WVGkdDHAsHavm6ZWOa_NFCkwVW8tP3WtSqaufW" data-stitch-original-src="24f2d620916d360c===../../images/collabs_studio_backdrop.jpg">
+<div class="absolute inset-0 flex items-center justify-center z-20">
+<!-- Glowing Accent Backgrounds -->
+<div class="absolute w-64 h-64 bg-blue-500/20 rounded-full blur-[80px] -translate-x-20 -translate-y-10 animate-float-slow"></div>
+<div class="absolute w-64 h-64 bg-purple-500/20 rounded-full blur-[80px] translate-x-20 translate-y-10 animate-float-reverse"></div>
+<!-- Glassmorphic Widget Container -->
+<div class="relative w-[440px] max-w-[92%] bg-white/80 backdrop-blur-3xl border border-white/70 rounded-[2rem] p-8 shadow-[0_48px_96px_-24px_rgba(0,0,0,0.25),inset_0_0_0_1px_rgba(255,255,255,0.4)] flex flex-col gap-8 transition-transform duration-500 group-hover:scale-[1.01]">
+<!-- Header: Status & Identifier -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-widest text-zinc-700 mb-1">Collabs Escrow v2.4</span>
+<span class="text-sm font-semibold text-primary tracking-tight">Campaign Milestone Approved</span>
+</div>
+<div class="flex items-center gap-2.5 bg-emerald-100 px-3 py-1.5 rounded-full border border-emerald-200">
+<div class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></div>
+<span class="text-[10px] font-bold text-emerald-900 uppercase tracking-widest">Instant Payout</span>
+</div>
+</div>
+<!-- Campaign Reach & Conversion Bars -->
+<div class="flex items-end justify-between h-24 gap-1">
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[25%] animate-bar" style="animation-delay:0s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[40%] animate-bar" style="animation-delay:0.15s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[65%] animate-bar" style="animation-delay:0.3s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[55%] animate-bar" style="animation-delay:0.45s"></div>
+<div class="w-1.5 bg-gradient-to-t from-purple-500/40 to-purple-600 rounded-full h-[85%] animate-bar" style="animation-delay:0.6s"></div>
+<div class="w-1.5 bg-gradient-to-t from-purple-500/40 to-purple-600 rounded-full h-[95%] animate-bar" style="animation-delay:0.75s"></div>
+<div class="w-1.5 bg-gradient-to-t from-purple-500/40 to-purple-600 rounded-full h-[70%] animate-bar" style="animation-delay:0.9s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[45%] animate-bar" style="animation-delay:1.05s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[60%] animate-bar" style="animation-delay:1.2s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[30%] animate-bar" style="animation-delay:1.35s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[50%] animate-bar" style="animation-delay:1.5s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[20%] animate-bar" style="animation-delay:1.65s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[35%] animate-bar" style="animation-delay:1.8s"></div>
+<div class="w-1.5 bg-gradient-to-t from-blue-500/40 to-blue-500 rounded-full h-[15%] animate-bar" style="animation-delay:1.95s"></div>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-3 gap-6 py-2">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase tracking-widest text-zinc-700 font-semibold">Payout Speed</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-bold text-primary">&lt; 2</span>
+<span class="text-xs text-zinc-700 font-medium">min</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase tracking-widest text-zinc-700 font-semibold">Approval</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-bold text-primary">98.4</span>
+<span class="text-xs text-zinc-700 font-medium">%</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[10px] uppercase tracking-widest text-zinc-700 font-semibold">Avg. ROAS</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xl font-bold text-primary">4.6</span>
+<span class="text-xs text-zinc-700 font-medium">x</span>
+</div>
+</div>
+</div>
+<!-- Deal Summary Footer -->
+<div class="flex items-center justify-between border-t border-black/5 pt-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-primary">Solstice Spring Launch</span>
+<span class="text-[11px] text-secondary-auralis">3 Reels + 2 Stories</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-[12px] font-mono font-bold text-primary bg-white/60 px-3 py-1 rounded-lg border border-white/70 shadow-sm">$4,200.00</span>
+<span class="text-[9px] font-bold text-emerald-700 uppercase tracking-tighter">Released to Creator</span>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<!-- FOR CREATORS MODULE -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[180px]" id="for-creators">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1 rounded-full">For Creators</span>
+<div class="h-px bg-auralis flex-grow opacity-50"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-12">
+<div class="lg:col-span-5">
+<h2 class="font-h2 text-[48px] text-primary leading-tight">Land better brand deals, get paid without chasing</h2>
+</div>
+<div class="lg:col-span-6 lg:col-start-7 flex items-end">
+<p class="font-body-lg text-body-lg text-secondary-auralis">Pitch brands directly, manage every deliverable in one workspace, and receive guaranteed escrow payouts the moment your content goes live.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<!-- Large Card 1 -->
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis h-[300px] flex flex-col justify-between relative overflow-hidden group hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-br from-transparent to-surface-variant/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start z-10">
+<span class="material-symbols-outlined text-secondary-auralis">request_quote</span>
+<span class="text-[11px] font-mono font-semibold bg-panel-auralis px-2.5 py-1 rounded-full text-primary">Total: $2,800</span>
+</div>
+<div class="z-10 my-auto flex flex-wrap gap-2">
+<span class="bg-white border border-auralis px-3 py-1.5 rounded-xl text-xs font-medium text-primary shadow-sm">1× Reel • $1,800</span>
+<span class="bg-white border border-auralis px-3 py-1.5 rounded-xl text-xs font-medium text-primary shadow-sm">Whitelisting • +$600</span>
+<span class="bg-white border border-auralis px-3 py-1.5 rounded-xl text-xs font-medium text-secondary-auralis shadow-sm">Raw Files • +$400</span>
+</div>
+<div class="z-10">
+<h4 class="font-h3 text-[20px] mb-2">Automated Rate &amp; Brief Builder</h4>
+<p class="text-sm text-secondary-auralis">Set your deliverables, exclusivity, and whitelisting terms upfront with zero awkward back-and-forth.</p>
+</div>
+</div>
+<!-- Large Card 2 -->
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis h-[300px] flex flex-col justify-between relative overflow-hidden group hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-br from-transparent to-surface-variant/30 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex justify-between items-start z-10">
+<span class="material-symbols-outlined text-secondary-auralis">account_balance_wallet</span>
+<span class="text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 px-2.5 py-1 rounded-full">0% Late Invoices</span>
+</div>
+<div class="z-10 my-auto bg-white border border-auralis rounded-xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 text-xs font-medium text-primary">
+<span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-700 flex items-center justify-center"><span class="material-symbols-outlined text-xs">check</span></span>
+<span>Draft Approved</span>
+</div>
+<div class="h-px flex-grow bg-emerald-500/40"></div>
+<div class="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-mono">$2,800 Paid</span>
+</div>
+</div>
+<div class="z-10">
+<h4 class="font-h3 text-[20px] mb-2">Guaranteed Escrow Payouts</h4>
+<p class="text-sm text-secondary-auralis">Brands fund milestones before you film. Funds release directly to your bank or card in minutes.</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Small Cards -->
+<a class="bg-panel-auralis rounded-xl p-5 border border-auralis flex flex-col gap-3 items-start hover:bg-surface-variant/60 hover:-translate-y-0.5 transition-all cursor-pointer" href="../collabs-media-kit-builder/MediaKitBuilder.html">
+<span class="material-symbols-outlined text-primary">badge</span>
+<span class="font-medium text-sm">Media Kits</span>
+</a>
+<a class="bg-panel-auralis rounded-xl p-5 border border-auralis flex flex-col gap-3 items-start hover:bg-surface-variant/60 hover:-translate-y-0.5 transition-all cursor-pointer" href="../collabs-collab-flow/CollabFlow.html">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-medium text-sm">Contract Templates</span>
+</a>
+<a class="bg-panel-auralis rounded-xl p-5 border border-auralis flex flex-col gap-3 items-start hover:bg-surface-variant/60 hover:-translate-y-0.5 transition-all cursor-pointer" href="../collabs-for-creators/ForCreators.html">
+<span class="material-symbols-outlined text-primary">gavel</span>
+<span class="font-medium text-sm">Usage Rights</span>
+</a>
+<a class="bg-panel-auralis rounded-xl p-5 border border-auralis flex flex-col gap-3 items-start hover:bg-surface-variant/60 hover:-translate-y-0.5 transition-all cursor-pointer" href="../collabs-payouts/Payouts.html">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+<span class="font-medium text-sm">Tax &amp; 1099s</span>
+</a>
+</div>
+</section>
+<!-- FOR BRANDS MODULE -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[140px]" id="for-brands">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1 rounded-full">For Brands</span>
+<div class="h-px bg-auralis flex-grow opacity-50"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-12">
+<div class="lg:col-span-6">
+<h2 class="font-h2 text-[48px] text-primary leading-tight">Discover vetted creators and scale what converts</h2>
+</div>
+<div class="lg:col-span-5 lg:col-start-8 flex items-end">
+<p class="font-body-lg text-body-lg text-secondary-auralis">Filter by audience authenticity, past conversion data, and niche—then launch briefs, approve drafts, and track revenue in real time.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Brand Card 1 -->
+<div class="bg-card-auralis rounded-3xl p-8 border border-auralis h-[450px] flex flex-col relative overflow-hidden group hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+<div class="absolute inset-0 flex items-center justify-center opacity-40 group-hover:opacity-70 transition-opacity duration-500">
+<div class="w-[200px] h-[200px] rounded-full bg-gradient-to-r from-blue-200 to-cyan-100 blur-2xl absolute -ml-20 -mt-20 animate-float-slow"></div>
+<div class="w-[200px] h-[200px] rounded-full bg-gradient-to-r from-purple-200 to-pink-100 blur-2xl absolute ml-20 mt-20 animate-float-reverse"></div>
+</div>
+<div class="z-10 bg-surface/80 backdrop-blur-sm self-start px-4 py-2 rounded-full border border-auralis text-sm font-medium mb-auto">
+                        Direct Brief &amp; Negotiation
+                    </div>
+<div class="z-10 mt-auto bg-surface/90 backdrop-blur-md p-6 rounded-2xl border border-auralis shadow-sm">
+<div class="flex gap-4 items-center mb-4">
+<div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container text-sm">storefront</span>
+</div>
+<div class="bg-surface-variant px-4 py-2 rounded-2xl rounded-tl-sm text-sm">
+                                Hi Maya! We&#39;d love 2 TikToks for our spring skincare launch.
+                            </div>
+</div>
+<div class="flex gap-4 items-center flex-row-reverse">
+<div class="w-10 h-10 bg-surface-variant rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-auralis text-sm">person</span>
+</div>
+<div class="bg-primary text-on-primary px-4 py-2 rounded-2xl rounded-tr-sm text-sm">
+                                Love the line—rate is $2,800 with 30-day whitelisting included.
+                            </div>
+</div>
+</div>
+</div>
+<!-- Brand Card 2 -->
+<div class="bg-card-auralis rounded-3xl p-8 border border-auralis h-[450px] flex flex-col relative overflow-hidden group hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+<div class="absolute inset-0 flex items-end justify-center pb-36 opacity-95 transition-opacity duration-500">
+<!-- Abstract Chart Representation -->
+<div class="flex items-end gap-2.5 h-44 w-full px-8">
+<div class="w-full bg-surface-variant rounded-t-md h-[30%] group-hover:h-[38%] transition-all duration-500"></div>
+<div class="w-full bg-surface-variant rounded-t-md h-[50%] group-hover:h-[60%] transition-all duration-500 delay-75"></div>
+<div class="w-full bg-primary/20 rounded-t-md h-[80%] group-hover:h-[90%] transition-all duration-500 delay-150 relative">
+<div class="absolute -top-9 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap shadow-sm">+312% ROAS</div>
+<div class="absolute -top-3 -right-3 w-6 h-6 bg-black rounded-full flex items-center justify-center border-2 border-surface"><div class="w-2 h-2 bg-white rounded-full animate-ping"></div></div>
+</div>
+<div class="w-full bg-surface-variant rounded-t-md h-[60%] group-hover:h-[70%] transition-all duration-500 delay-200"></div>
+<div class="w-full bg-surface-variant rounded-t-md h-[40%] group-hover:h-[48%] transition-all duration-500 delay-300"></div>
+</div>
+</div>
+<div class="z-10 bg-surface/80 backdrop-blur-sm self-start px-4 py-2 rounded-full border border-auralis text-sm font-medium mb-auto">
+                        Campaign Attribution
+                    </div>
+<div class="z-10 mt-auto bg-surface/90 backdrop-blur-md p-6 rounded-2xl border border-auralis shadow-sm">
+<h4 class="font-h3 text-[20px] mb-2">Live ROI &amp; Reach</h4>
+<p class="text-sm text-secondary-auralis">Track UTM clicks, promo code redemptions, and creator-level ROAS across TikTok, Instagram, and YouTube.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SIGN OFF SECTION -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[140px] text-center flex flex-col items-center">
+<h2 class="font-h2 text-[48px] text-primary mb-8 max-w-3xl leading-tight">The creator economy, built for both sides</h2>
+<div class="flex flex-wrap justify-center items-center gap-4">
+<a class="bg-primary text-on-primary px-6 py-3 rounded-full font-medium transition-all hover:-translate-y-0.5 hover:shadow-md" href="../collabs-start-creator/StartAsCreator.html">Start as a creator</a>
+<a class="bg-transparent border border-outline text-primary px-6 py-3 rounded-full font-medium transition-all hover:bg-surface-variant hover:-translate-y-0.5" href="../collabs-hire-creators/HireCreators.html">Book a brand demo</a>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="w-full border-t border-zinc-200 dark:border-zinc-800 bg-background mt-auto py-12">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 font-h3 text-[20px]">Collabs</span>
+<span class="text-sm text-secondary-auralis font-body-md">© 2026 Collabs Inc. Built for creators and brands.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="../collabs-creator-feed/CreatorFeed.html">Instagram</a>
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="../collabs-creator-feed/CreatorFeed.html">TikTok</a>
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="#">Terms</a>
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+(() => {
+    const modes = {
+        creator: {
+            icon: 'movie',
+            title: 'Solstice Spring Reel Brief',
+            subtitle: '2× IG Reels + 30d Whitelisting',
+            amount: '$3,400',
+            tag: 'Live Collab Feed',
+            metric: '320K Views',
+            caption: 'Watch creator reels & brand briefs',
+            leftEyebrow: 'Verified Match',
+            leftBadge: '98% Fit',
+            leftTitle: '@mayalin',
+            leftSub: '6.8% Eng • Skincare',
+            rightEyebrow: 'Escrow Payout',
+            rightValue: '+$4,200.00',
+            rightStatus: 'Released',
+            rightSub: 'Settled in 1m 42s via Stripe'
+        },
+        brand: {
+            icon: 'campaign',
+            title: 'Atelier Summer Campaign',
+            subtitle: '12 Vetted Creators • 24 Deliverables',
+            amount: '4.8× ROAS',
+            tag: 'Brand Console',
+            metric: '1.4M Reach',
+            caption: 'Compare creator conversion & attribution',
+            leftEyebrow: 'Top Performer',
+            leftBadge: '5.4× ROAS',
+            leftTitle: '@devon.studios',
+            leftSub: '210K Followers • Tech',
+            rightEyebrow: 'Attributed Sales',
+            rightValue: '$48,920',
+            rightStatus: '+312%',
+            rightSub: 'Tracked across IG & TikTok'
+        },
+        escrow: {
+            icon: 'account_balance_wallet',
+            title: 'Milestone #2 Auto-Release',
+            subtitle: 'Draft Approved • Instant Transfer',
+            amount: '0% Fee',
+            tag: 'Escrow Vault',
+            metric: '< 2 min',
+            caption: 'Inspect milestone escrow & payout flow',
+            leftEyebrow: 'Escrow Status',
+            leftBadge: 'Funded',
+            leftTitle: 'Solstice Inc.',
+            leftSub: 'Verified Brand Wallet',
+            rightEyebrow: 'Instant Payout',
+            rightValue: '+$2,800.00',
+            rightStatus: 'Paid',
+            rightSub: 'Direct to Chase •••• 4821'
+        }
+    };
+
+    const pillToMode = {
+        briefs: 'creator',
+        kits: 'creator',
+        payouts: 'escrow',
+        discovery: 'brand',
+        roi: 'brand'
+    };
+
+    const tabs = document.querySelectorAll('.hero-tab');
+    const pills = document.querySelectorAll('.hero-pill');
+    const card = document.getElementById('hero-center-card');
+
+    function applyMode(modeKey) {
+        const d = modes[modeKey] || modes.creator;
+        if (card) {
+            card.style.opacity = '0.7';
+            card.style.transform = 'scale(0.985)';
+        }
+        setTimeout(() => {
+            document.getElementById('hero-center-icon').textContent = d.icon;
+            document.getElementById('hero-center-title').textContent = d.title;
+            document.getElementById('hero-center-subtitle').textContent = d.subtitle;
+            document.getElementById('hero-center-amount').textContent = d.amount;
+            document.getElementById('hero-preview-tag').textContent = d.tag;
+            document.getElementById('hero-preview-metric').textContent = d.metric;
+            document.getElementById('hero-preview-caption').textContent = d.caption;
+            document.getElementById('hero-left-eyebrow').textContent = d.leftEyebrow;
+            document.getElementById('hero-left-badge').textContent = d.leftBadge;
+            document.getElementById('hero-left-title').textContent = d.leftTitle;
+            document.getElementById('hero-left-sub').textContent = d.leftSub;
+            document.getElementById('hero-right-eyebrow').textContent = d.rightEyebrow;
+            document.getElementById('hero-right-value').textContent = d.rightValue;
+            document.getElementById('hero-right-status').textContent = d.rightStatus;
+            document.getElementById('hero-right-sub').textContent = d.rightSub;
+            if (card) {
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+            }
+        }, 120);
+
+        tabs.forEach(t => {
+            const active = t.dataset.mode === modeKey;
+            t.classList.toggle('bg-surface', active);
+            t.classList.toggle('text-primary', active);
+            t.classList.toggle('shadow-sm', active);
+            t.classList.toggle('text-secondary-auralis', !active);
+        });
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => applyMode(t.dataset.mode)));
+    pills.forEach(p => p.addEventListener('click', () => {
+        pills.forEach(x => {
+            x.classList.remove('text-primary', 'bg-panel-auralis');
+            x.classList.add('text-secondary-auralis');
+        });
+        p.classList.add('text-primary', 'bg-panel-auralis');
+        p.classList.remove('text-secondary-auralis');
+        applyMode(pillToMode[p.dataset.pill] || 'creator');
+    }));
+})();
+</script>
+</body></html>

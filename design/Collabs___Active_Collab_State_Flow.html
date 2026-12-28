@@ -1,0 +1,379 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Collabs | Active Collab State Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: { "primary": "#000000", "outline": "#747878", "on-primary": "#ffffff", "background": "#fdf8f8", "surface-variant": "#e5e2e1", "surface": "#fdf8f8" },
+        fontFamily: { "h1": ["Geist"], "h2": ["Geist"], "label-caps": ["Geist"], "body-md": ["Geist"], "body-lg": ["Geist"], "h3": ["Geist"] },
+        fontSize: {
+          "h1": ["44px", {"lineHeight": "1.08", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "h2": ["32px", {"lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "h3": ["22px", {"lineHeight": "1.2", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #F7F7F5; color: #111111; }
+  .text-secondary-auralis { color: #6B6B6B; }
+  .bg-panel-auralis { background-color: #F3F2EF; }
+  .bg-card-auralis { background-color: #FCFCFB; }
+  .border-auralis { border-color: #E7E7E4; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<nav class="fixed top-0 w-full z-50 border-b border-zinc-200/60 bg-[#F7F7F5]/80 backdrop-blur-md">
+<div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+<div class="flex items-center gap-10">
+<a class="text-lg font-bold tracking-tighter text-zinc-900 text-[20px] font-h1" href="../9d2d79d231624dedba39704130b64c10/index.html">Collabs</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-creator-deals/CreatorDeals.html">Creator Deals</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-brand-deals/BrandCreators.html">Brand Console</a>
+<a class="text-sm font-semibold text-zinc-900" href="../collabs-collab-flow/CollabFlow.html">Collab Flow</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-payouts/Payouts.html">Payouts</a>
+</div>
+</div>
+<!-- PERSPECTIVE TOGGLE -->
+<div class="flex items-center bg-panel-auralis p-1 rounded-full border border-auralis">
+<button class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-on-primary" id="role-creator" onclick="setRole('creator')">Creator View</button>
+<button class="px-3.5 py-1.5 rounded-full text-xs font-medium text-secondary-auralis hover:text-primary" id="role-brand" onclick="setRole('brand')">Brand View</button>
+</div>
+</div>
+</nav>
+
+<main class="flex-grow pt-[116px] pb-20">
+<section class="max-w-[1280px] mx-auto px-8">
+<!-- DEAL HEADER -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+<div>
+<div class="flex flex-wrap items-center gap-2.5 mb-3">
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1.5 rounded-full">Collab #CLB-2094</span>
+<span class="text-xs font-semibold bg-emerald-500/15 text-emerald-700 px-3 py-1 rounded-full" id="header-state-pill">State 3 of 6 • Draft Submitted</span>
+</div>
+<h1 class="font-h1 text-h1 text-primary mb-2">Solstice Skincare × Maya Lin</h1>
+<p class="text-secondary-auralis">Barrier Repair Serum Launch • Both parties agreed Dec 18, 2026 • <span class="font-mono font-semibold text-primary">$3,400</span> in Escrow</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="border border-outline text-primary px-4 py-2.5 rounded-full text-sm font-medium hover:bg-surface-variant flex items-center gap-1.5" onclick="document.getElementById('issue-modal').classList.toggle('hidden')" type="button">
+<span class="material-symbols-outlined text-base">flag</span>Report Issue
+</button>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm font-medium hover:bg-opacity-90" id="advance-btn" onclick="advanceState()" type="button">
+Advance to Next State →
+</button>
+</div>
+</div>
+
+<!-- 6-STAGE INTERACTIVE STATE MACHINE -->
+<div class="bg-card-auralis rounded-3xl p-6 border border-auralis mb-8">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Collaboration Lifecycle (Click any state to inspect)</span>
+<span class="text-xs text-secondary-auralis" id="role-indicator">Viewing as: <strong class="text-primary">Maya Lin (Creator)</strong></span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="state-stepper">
+<button class="step-btn text-left p-3.5 rounded-2xl border transition-all" data-step="0" onclick="selectState(0)">
+<div class="text-[11px] font-mono text-secondary-auralis mb-1">01</div>
+<div class="text-xs font-semibold">Agreed &amp; Funded</div>
+</button>
+<button class="step-btn text-left p-3.5 rounded-2xl border transition-all" data-step="1" onclick="selectState(1)">
+<div class="text-[11px] font-mono text-secondary-auralis mb-1">02</div>
+<div class="text-xs font-semibold">In Production</div>
+</button>
+<button class="step-btn text-left p-3.5 rounded-2xl border transition-all" data-step="2" onclick="selectState(2)">
+<div class="text-[11px] font-mono text-secondary-auralis mb-1">03</div>
+<div class="text-xs font-semibold">Draft Submitted</div>
+</button>
+<button class="step-btn text-left p-3.5 rounded-2xl border transition-all" data-step="3" onclick="selectState(3)">
+<div class="text-[11px] font-mono text-secondary-auralis mb-1">04</div>
+<div class="text-xs font-semibold">Brand Review</div>
+</button>
+<button class="step-btn text-left p-3.5 rounded-2xl border transition-all" data-step="4" onclick="selectState(4)">
+<div class="text-[11px] font-mono text-secondary-auralis mb-1">05</div>
+<div class="text-xs font-semibold">Approved &amp; Live</div>
+</button>
+<button class="step-btn text-left p-3.5 rounded-2xl border transition-all" data-step="5" onclick="selectState(5)">
+<div class="text-[11px] font-mono text-secondary-auralis mb-1">06</div>
+<div class="text-xs font-semibold">Payout Released</div>
+</button>
+</div>
+</div>
+
+<!-- MAIN 12-COL WORKSPACE -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT 8 COLS: CURRENT STATE DETAILS & DELIVERABLES -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- ACTIVE STATE ACTION CARD -->
+<div class="bg-card-auralis rounded-3xl p-8 border border-auralis">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-sm font-bold" id="state-num">03</span>
+<div>
+<h2 class="font-h3 text-[22px]" id="state-title">Draft Submitted for Review</h2>
+<p class="text-xs text-secondary-auralis" id="state-owner">Waiting on: Solstice Skincare • 48h auto-approval SLA active</p>
+</div>
+</div>
+<span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-800" id="state-badge">Awaiting Brand Review</span>
+</div>
+<p class="text-sm text-secondary-auralis mb-6" id="state-desc">Maya Lin uploaded 2× high-res IG Reels and 3× Story frames with FTC #ad disclosure tags. Brand has 48 hours to approve or request 1 included revision round.</p>
+<div class="bg-panel-auralis rounded-2xl p-5 border border-auralis flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis mb-1">Next Action</div>
+<div class="text-sm font-medium" id="state-next-action">Brand team is reviewing your Reels. Escrow auto-releases if no changes requested by Dec 24.</div>
+</div>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-full text-xs font-medium shrink-0 hover:bg-opacity-90" id="state-cta-btn" onclick="advanceState()" type="button">Move to Brand Review →</button>
+</div>
+</div>
+
+<!-- DELIVERABLES & ISSUE ESCALATION -->
+<div class="bg-card-auralis rounded-3xl p-8 border border-auralis">
+<h3 class="font-h3 text-[18px] mb-4">Contracted Deliverables</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-4 rounded-2xl bg-panel-auralis border border-auralis">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-700">check_circle</span>
+<div><div class="text-sm font-semibold">2× Instagram Reels (AM/PM Barrier Routine)</div><div class="text-xs text-secondary-auralis">Uploaded Dec 21 • 1080×1920 • #ad verified</div></div>
+</div>
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-500/15 px-2.5 py-1 rounded-full">Uploaded</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-panel-auralis border border-auralis">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-700">check_circle</span>
+<div><div class="text-sm font-semibold">3× Story Frames + Unique UTM Link</div><div class="text-xs text-secondary-auralis">Uploaded Dec 21 • Link sticker verified</div></div>
+</div>
+<span class="text-xs font-semibold text-emerald-700 bg-emerald-500/15 px-2.5 py-1 rounded-full">Uploaded</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-panel-auralis border border-auralis">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-auralis">schedule</span>
+<div><div class="text-sm font-semibold">30-Day Paid Whitelisting Usage Rights</div><div class="text-xs text-secondary-auralis">Activates automatically upon State 05 (Approved &amp; Live)</div></div>
+</div>
+<span class="text-xs font-medium text-secondary-auralis bg-surface-variant px-2.5 py-1 rounded-full">Pending Live</span>
+</div>
+</div>
+</div>
+
+<!-- HIDDEN REPORT ISSUE PANEL -->
+<div class="hidden bg-rose-50 border border-rose-200 rounded-3xl p-6" id="issue-modal">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-semibold text-rose-900">Report an Issue or Request Mediation</h3>
+<button class="text-xs text-rose-700 underline" onclick="document.getElementById('issue-modal').classList.add('hidden')" type="button">Close</button>
+</div>
+<p class="text-xs text-rose-800 mb-3">If a party requests out-of-scope work, misses a deadline, or delays feedback past SLA, log it here. Escrow remains locked until resolved.</p>
+<div class="flex flex-wrap gap-2">
+<button class="bg-white border border-rose-300 text-rose-900 px-3 py-1.5 rounded-full text-xs font-medium" onclick="alert('Issue logged: Out-of-scope request. Collabs mediation notified.')" type="button">Out-of-scope request</button>
+<button class="bg-white border border-rose-300 text-rose-900 px-3 py-1.5 rounded-full text-xs font-medium" onclick="alert('Issue logged: Delayed feedback past 48h SLA.')" type="button">Missed SLA / Late response</button>
+<button class="bg-white border border-rose-300 text-rose-900 px-3 py-1.5 rounded-full text-xs font-medium" onclick="alert('Issue logged: Deliverable quality mismatch.')" type="button">Deliverable mismatch</button>
+</div>
+</div>
+</div>
+
+<!-- RIGHT 4 COLS: ESCROW & MUTUAL TRUST -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-panel-auralis rounded-3xl p-7 border border-auralis flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono uppercase tracking-widest text-secondary-auralis">Escrow Ledger</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Protected</span>
+</div>
+<div>
+<div class="text-3xl font-mono font-bold">$3,400.00</div>
+<div class="text-xs text-secondary-auralis mt-1">Funded by Solstice Skincare • 0% Creator Fee</div>
+</div>
+<div class="pt-4 border-t border-auralis flex flex-col gap-2.5 text-xs">
+<div class="flex justify-between"><span class="text-secondary-auralis">Payout Method</span><span class="font-semibold">Instant ACH (•••• 4829)</span></div>
+<div class="flex justify-between"><span class="text-secondary-auralis">Auto-Release SLA</span><span class="font-semibold">48 hours</span></div>
+<div class="flex justify-between"><span class="text-secondary-auralis">Active Disputes</span><span class="font-semibold text-emerald-700">0</span></div>
+</div>
+<a class="text-center border border-outline text-primary py-2.5 rounded-full text-xs font-medium hover:bg-surface-variant" href="../collabs-connect-payout/ConnectPayout.html">Manage Payout Method</a>
+</div>
+
+<div class="bg-card-auralis rounded-3xl p-7 border border-auralis flex flex-col gap-4">
+<span class="text-xs font-mono uppercase tracking-widest text-secondary-auralis">Mutual Trust Snapshot</span>
+<div class="flex items-center justify-between text-sm">
+<div><div class="font-semibold">Solstice Skincare</div><div class="text-xs text-secondary-auralis">0 issues • 1.8h payout</div></div>
+<span class="font-bold">4.9 ★</span>
+</div>
+<div class="flex items-center justify-between text-sm pt-3 border-t border-auralis">
+<div><div class="font-semibold">Maya Lin (@mayalin)</div><div class="text-xs text-secondary-auralis">0 missed deadlines • 5.2× ROAS</div></div>
+<span class="font-bold">4.9 ★</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- MUTUAL RATING MODAL -->
+<div class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" id="rating-modal">
+<div class="bg-card-auralis rounded-3xl p-6 sm:p-8 border border-auralis max-w-md w-full shadow-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1 rounded-full">Mutual Trust Rating</span>
+<button class="text-xs text-secondary-auralis hover:text-primary" onclick="closeRatingModal()" type="button">Close ✕</button>
+</div>
+<h3 class="font-h3 text-[22px] mb-1" id="rating-modal-title">Rate Solstice Skincare</h3>
+<p class="text-xs text-secondary-auralis mb-5">Your verified rating updates their public trust score and issue history.</p>
+<div class="flex items-center gap-2 mb-5" id="star-row">
+<button class="star-btn text-2xl text-amber-500" onclick="setStars(1)" type="button">★</button>
+<button class="star-btn text-2xl text-amber-500" onclick="setStars(2)" type="button">★</button>
+<button class="star-btn text-2xl text-amber-500" onclick="setStars(3)" type="button">★</button>
+<button class="star-btn text-2xl text-amber-500" onclick="setStars(4)" type="button">★</button>
+<button class="star-btn text-2xl text-amber-500" onclick="setStars(5)" type="button">★</button>
+<span class="ml-2 text-xs font-semibold text-primary" id="star-label">5.0 / 5.0</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<button class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium border border-black bg-primary text-on-primary" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('text-on-primary')" type="button">Fast Payout</button>
+<button class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium border border-auralis bg-panel-auralis" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('text-on-primary')" type="button">Clear Brief</button>
+<button class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium border border-auralis bg-panel-auralis" onclick="this.classList.toggle('bg-primary'); this.classList.toggle('text-on-primary')" type="button">Zero Scope Creep</button>
+</div>
+<textarea class="w-full rounded-xl border border-auralis bg-white px-3.5 py-2.5 text-sm mb-4 focus:border-black focus:ring-0" id="rating-comment" placeholder="Share how communication, revisions, or payout went..." rows="3"></textarea>
+<button class="w-full bg-primary text-on-primary py-3 rounded-full text-sm font-medium hover:bg-opacity-90" onclick="submitRating()" type="button">Submit Verified Rating</button>
+<div class="hidden mt-3 bg-emerald-500/15 text-emerald-800 text-xs font-medium px-3.5 py-2.5 rounded-xl" id="rating-success">
+Rating published! Trust score updated for both parties.
+</div>
+</div>
+</div>
+
+<footer class="w-full border-t border-zinc-200 bg-background mt-auto py-10">
+<div class="max-w-[1280px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="text-sm text-secondary-auralis">© 2026 Collabs Inc. Built for creators and brands.</span>
+<div class="flex gap-6 text-sm text-secondary-auralis"><a class="hover:text-primary" href="#">Terms</a><a class="hover:text-primary" href="#">Privacy</a></div>
+</div>
+</footer>
+
+<script>
+const states = [
+  {
+    num: "01", title: "Agreed & Escrow Funded", badge: "Contract Signed", badgeClass: "bg-emerald-500/15 text-emerald-700",
+    owner: "Both parties agreed • $3,400 locked in Collabs Escrow",
+    desc: "Solstice Skincare accepted Maya Lin's $3,400 pitch. Mutual usage rights, deliverables, and 48h review SLAs are locked.",
+    creatorNext: "Confirm your shipping address so Solstice can dispatch the Barrier Repair Serum sample kit.",
+    brandNext: "Dispatch sample product and enter tracking number to move into production.",
+    creatorCta: "Confirm Sample Address →", brandCta: "Mark Product Shipped →"
+  },
+  {
+    num: "02", title: "Product Shipped & In Production", badge: "Filming Active", badgeClass: "bg-surface-variant text-primary",
+    owner: "Waiting on: Maya Lin • Draft due Dec 22",
+    desc: "Sample kit delivered Dec 19. Creator is filming 2× AM/PM skincare Reels and 3× Story frames per the creative brief.",
+    creatorNext: "Upload your draft Reels & Stories with #ad disclosure to submit for brand review.",
+    brandNext: "Creator is filming. Drafts are scheduled to arrive by Dec 22.",
+    creatorCta: "Submit Drafts for Review →", brandCta: "Preview Brief Checklist →"
+  },
+  {
+    num: "03", title: "Draft Submitted for Review", badge: "Awaiting Brand Review", badgeClass: "bg-amber-500/15 text-amber-800",
+    owner: "Waiting on: Solstice Skincare • 48h auto-approval SLA active",
+    desc: "Maya Lin uploaded 2× high-res IG Reels and 3× Story frames with FTC #ad disclosure tags. Brand has 48 hours to review.",
+    creatorNext: "Brand team is reviewing your Reels. Escrow auto-releases if no changes requested by Dec 24.",
+    brandNext: "Review uploaded drafts and either approve to go live or leave timestamped revision notes.",
+    creatorCta: "View Brand Review Status →", brandCta: "Start Brand Review →"
+  },
+  {
+    num: "04", title: "Brand Review & Revisions", badge: "1 Minor Note", badgeClass: "bg-amber-500/15 text-amber-800",
+    owner: "Active: Timestamped feedback at 0:08",
+    desc: "Solstice requested brightening the serum texture close-up at 0:08. 1 included revision round is active.",
+    creatorNext: "Upload revised cut addressing the 0:08 close-up note to trigger final approval.",
+    brandNext: "Approve the updated cut to unlock publishing and live UTM tracking.",
+    creatorCta: "Upload Revised Cut →", brandCta: "Approve Final Cut →"
+  },
+  {
+    num: "05", title: "Approved & Live", badge: "Tracking ROAS", badgeClass: "bg-emerald-500/15 text-emerald-700",
+    owner: "Content published • UTM & whitelisting active",
+    desc: "Reels and Stories are live on @mayalin. Collabs is tracking clicks, conversions, and 30-day whitelisting rights.",
+    creatorNext: "Live links verified! Your $3,400 escrow payout is queued for instant release.",
+    brandNext: "Verify live post links and release the $3,400 escrow milestone to Maya Lin.",
+    creatorCta: "Trigger Instant Payout →", brandCta: "Release $3,400 Escrow →"
+  },
+  {
+    num: "06", title: "Payout Released & Rated", badge: "Completed", badgeClass: "bg-emerald-500/15 text-emerald-700",
+    owner: "$3,400.00 settled via Instant ACH • Mutual ratings open",
+    desc: "Funds settled in 1.8 hours with $0 creator fees. Both parties can now leave a verified trust rating.",
+    creatorNext: "Rate Solstice Skincare (payout speed & brief clarity) to help other creators.",
+    brandNext: "Rate Maya Lin (delivery & creative quality) for your team's creator bench.",
+    creatorCta: "Leave Brand Rating ★", brandCta: "Leave Creator Rating ★"
+  }
+];
+
+let currentStep = 2;
+let currentRole = 'creator';
+
+function render() {
+  const s = states[currentStep];
+  document.getElementById('state-num').textContent = s.num;
+  document.getElementById('state-title').textContent = s.title;
+  document.getElementById('state-owner').textContent = s.owner;
+  document.getElementById('state-desc').textContent = s.desc;
+  const badge = document.getElementById('state-badge');
+  badge.textContent = s.badge;
+  badge.className = 'text-xs font-semibold px-3 py-1 rounded-full ' + s.badgeClass;
+  document.getElementById('header-state-pill').textContent = `State ${currentStep + 1} of 6 • ${s.title}`;
+  document.getElementById('state-next-action').textContent = currentRole === 'creator' ? s.creatorNext : s.brandNext;
+  document.getElementById('state-cta-btn').textContent = currentRole === 'creator' ? s.creatorCta : s.brandCta;
+  document.getElementById('role-indicator').innerHTML = currentRole === 'creator'
+    ? 'Viewing as: <strong class="text-primary">Maya Lin (Creator)</strong>'
+    : 'Viewing as: <strong class="text-primary">Solstice Skincare (Brand)</strong>';
+
+  document.querySelectorAll('.step-btn').forEach((btn, idx) => {
+    if (idx === currentStep) {
+      btn.className = 'step-btn text-left p-3.5 rounded-2xl border border-black bg-primary text-on-primary transition-all';
+      btn.querySelector('div').className = 'text-[11px] font-mono text-zinc-300 mb-1';
+    } else if (idx < currentStep) {
+      btn.className = 'step-btn text-left p-3.5 rounded-2xl border border-emerald-200 bg-emerald-500/10 text-emerald-900 transition-all';
+      btn.querySelector('div').className = 'text-[11px] font-mono text-emerald-700 mb-1';
+    } else {
+      btn.className = 'step-btn text-left p-3.5 rounded-2xl border border-auralis bg-panel-auralis text-secondary-auralis hover:text-primary transition-all';
+      btn.querySelector('div').className = 'text-[11px] font-mono text-secondary-auralis mb-1';
+    }
+  });
+}
+
+function selectState(idx) {
+  currentStep = idx;
+  render();
+}
+function advanceState() {
+  if (currentStep === states.length - 1) {
+    openRatingModal();
+    return;
+  }
+  currentStep = currentStep + 1;
+  render();
+}
+function openRatingModal() {
+  document.getElementById('rating-modal-title').textContent = currentRole === 'creator' ? 'Rate Solstice Skincare' : 'Rate Maya Lin (@mayalin)';
+  document.getElementById('rating-success').classList.add('hidden');
+  document.getElementById('rating-modal').classList.remove('hidden');
+}
+function closeRatingModal() {
+  document.getElementById('rating-modal').classList.add('hidden');
+}
+function setStars(n) {
+  document.querySelectorAll('.star-btn').forEach((btn, idx) => {
+    btn.className = idx < n ? 'star-btn text-2xl text-amber-500' : 'star-btn text-2xl text-zinc-300';
+  });
+  document.getElementById('star-label').textContent = n + '.0 / 5.0';
+}
+function submitRating() {
+  document.getElementById('rating-success').classList.remove('hidden');
+}
+function setRole(role) {
+  currentRole = role;
+  document.getElementById('role-creator').className = role === 'creator'
+    ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-on-primary'
+    : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-secondary-auralis hover:text-primary';
+  document.getElementById('role-brand').className = role === 'brand'
+    ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-on-primary'
+    : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-secondary-auralis hover:text-primary';
+  render();
+}
+render();
+</script>
+</body></html>

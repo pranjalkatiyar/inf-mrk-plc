@@ -1,0 +1,317 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Collabs | Creator Deals &amp; Brand Ratings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: { "primary": "#000000", "outline": "#747878", "on-primary": "#ffffff", "background": "#fdf8f8", "surface-variant": "#e5e2e1", "surface": "#fdf8f8" },
+        fontFamily: { "h1": ["Geist"], "h2": ["Geist"], "label-caps": ["Geist"], "body-md": ["Geist"], "body-lg": ["Geist"], "h3": ["Geist"] },
+        fontSize: {
+          "h1": ["48px", {"lineHeight": "1.08", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "h2": ["32px", {"lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "h3": ["22px", {"lineHeight": "1.2", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #F7F7F5; color: #111111; }
+  .text-secondary-auralis { color: #6B6B6B; }
+  .bg-panel-auralis { background-color: #F3F2EF; }
+  .bg-card-auralis { background-color: #FCFCFB; }
+  .border-auralis { border-color: #E7E7E4; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<nav class="fixed top-0 w-full z-50 border-b border-zinc-200/60 bg-[#F7F7F5]/80 backdrop-blur-md">
+<div class="max-w-[1280px] mx-auto px-4 sm:px-8 flex justify-between items-center h-[72px]">
+<div class="flex items-center gap-10">
+<a class="text-lg font-bold tracking-tighter text-zinc-900 text-[20px] font-h1" href="../9d2d79d231624dedba39704130b64c10/index.html">Collabs</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-semibold text-zinc-900" href="../collabs-creator-deals/CreatorDeals.html">Open Deals</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-collab-flow/CollabFlow.html">Active Collabs</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-media-kit-builder/MediaKitBuilder.html">Media Kit</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-payouts/Payouts.html">Payouts</a>
+<a class="text-sm font-medium text-zinc-500 hover:text-zinc-900" href="../collabs-brand-deals/BrandCreators.html">Brand View</a>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-500/15 text-emerald-700 px-3 py-1.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>@mayalin • Onboarded
+</span>
+<a class="bg-primary text-on-primary text-sm font-medium px-4 py-2 rounded-full hover:bg-opacity-90" href="../collabs-collab-flow/CollabFlow.html">Active Collab Flow</a>
+</div>
+</div>
+</nav>
+
+<main class="flex-grow pt-[116px] pb-20">
+<section class="max-w-[1280px] mx-auto px-4 sm:px-8">
+<!-- HEADER -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div>
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1.5 rounded-full inline-block mb-4">Creator Post-Onboarding Console</span>
+<h1 class="font-h1 text-h1 text-primary mb-3">Open Brand Deals &amp; Trust Ratings</h1>
+<p class="font-body-lg text-body-lg text-secondary-auralis max-w-2xl">Every open brief matched to your profile, complete with verified creator ratings, payout speeds, and any reported brand issues before you pitch.</p>
+</div>
+<div class="grid grid-cols-3 gap-3 shrink-0">
+<div class="bg-card-auralis border border-auralis rounded-2xl px-4 py-3">
+<div class="text-xl font-bold">12</div>
+<div class="text-xs text-secondary-auralis">Open deals</div>
+</div>
+<div class="bg-card-auralis border border-auralis rounded-2xl px-4 py-3">
+<div class="text-xl font-bold">4.8 ★</div>
+<div class="text-xs text-secondary-auralis">Avg. brand rating</div>
+</div>
+<div class="bg-card-auralis border border-auralis rounded-2xl px-4 py-3">
+<div class="text-xl font-bold text-emerald-700">100%</div>
+<div class="text-xs text-secondary-auralis">Escrow funded</div>
+</div>
+</div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-auralis">
+<div class="flex flex-wrap items-center gap-2" id="deal-filters">
+<button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-primary text-on-primary" onclick="filterDeals('all', this)">All Open Deals (4)</button>
+<button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-card-auralis border border-auralis text-secondary-auralis hover:text-primary" onclick="filterDeals('clean', this)">Zero-Issue Brands (2)</button>
+<button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-card-auralis border border-auralis text-secondary-auralis hover:text-primary" onclick="filterDeals('flagged', this)">Has Issue History (2)</button>
+</div>
+<div class="text-xs text-secondary-auralis flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">verified_user</span>
+Ratings verified from completed escrow payouts
+</div>
+</div>
+
+<!-- DEALS GRID -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="deals-grid">
+<!-- CARD 1: CLEAN -->
+<article class="deal-card bg-card-auralis rounded-3xl p-7 border border-auralis flex flex-col justify-between gap-6" data-status="clean">
+<div class="flex flex-col gap-5">
+<div class="flex items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Solstice Skincare</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-0.5 rounded-full">Escrow Funded</span>
+</div>
+<h2 class="font-h3 text-[22px]">Barrier Repair Serum Launch</h2>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono font-bold text-xl">$3,400</div>
+<div class="text-xs text-secondary-auralis">2× Reels + 3× Stories</div>
+</div>
+</div>
+
+<p class="text-sm text-secondary-auralis">Morning skincare routine demonstrating barrier-repair texture in natural daylight. Product seeded 5 days before shoot.</p>
+
+<!-- RATING & ISSUE BOX -->
+<div class="bg-panel-auralis rounded-2xl p-4 border border-auralis flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">4.9 ★</span>
+<span class="text-xs text-secondary-auralis">(42 creator reviews)</span>
+</div>
+<span class="text-xs font-medium text-emerald-700 bg-emerald-500/15 px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>0 open issues • 0 disputes
+</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-auralis text-xs">
+<div><span class="text-secondary-auralis block">Payout Speed</span><span class="font-semibold">1.8 hrs avg</span></div>
+<div><span class="text-secondary-auralis block">On-Time Release</span><span class="font-semibold">100%</span></div>
+<div><span class="text-secondary-auralis block">Revision Rate</span><span class="font-semibold">0.4 rounds</span></div>
+</div>
+<button class="text-left text-xs font-semibold text-primary underline underline-offset-4 hover:opacity-75" onclick="toggleDrawer('drawer-1')" type="button">Inspect creator reviews &amp; issue log →</button>
+<div class="hidden pt-2 border-t border-auralis text-xs text-secondary-auralis space-y-1.5" id="drawer-1">
+<p><strong class="text-primary">Latest review (Nov 2026):</strong> "Brief was crystal clear, approved first draft in 4 hours, escrow hit my bank same afternoon." — @elena.glow</p>
+<p><strong class="text-primary">Issue log:</strong> No late payments, no uncompensated reshoot requests in the last 12 months.</p>
+</div>
+</div>
+</div>
+
+<div class="pt-4 border-t border-auralis flex items-center justify-between gap-3">
+<a class="text-xs font-medium text-secondary-auralis hover:text-primary" href="../collabs-collab-flow/CollabFlow.html">Preview Collab Flow →</a>
+<a class="bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm font-medium hover:bg-opacity-90" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</article>
+
+<!-- CARD 2: FLAGGED / MINOR ISSUE -->
+<article class="deal-card bg-card-auralis rounded-3xl p-7 border border-auralis flex flex-col justify-between gap-6" data-status="flagged">
+<div class="flex flex-col gap-5">
+<div class="flex items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Kanso Home</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-0.5 rounded-full">Escrow Funded</span>
+</div>
+<h2 class="font-h3 text-[22px]">Ceramic Matcha Set Lifestyle</h2>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono font-bold text-xl">$2,200</div>
+<div class="text-xs text-secondary-auralis">1× TikTok + 1× Reel</div>
+</div>
+</div>
+
+<p class="text-sm text-secondary-auralis">Aesthetic morning ritual featuring our hand-thrown ceramic whisk bowl and ceremonial matcha tin.</p>
+
+<!-- RATING & ISSUE BOX -->
+<div class="bg-panel-auralis rounded-2xl p-4 border border-auralis flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">4.3 ★</span>
+<span class="text-xs text-secondary-auralis">(18 creator reviews)</span>
+</div>
+<span class="text-xs font-medium text-amber-800 bg-amber-500/15 px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">warning</span>1 resolved revision issue
+</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-auralis text-xs">
+<div><span class="text-secondary-auralis block">Payout Speed</span><span class="font-semibold">14 hrs avg</span></div>
+<div><span class="text-secondary-auralis block">On-Time Release</span><span class="font-semibold">94%</span></div>
+<div><span class="text-secondary-auralis block">Revision Rate</span><span class="font-semibold">1.8 rounds</span></div>
+</div>
+<button class="text-left text-xs font-semibold text-primary underline underline-offset-4 hover:opacity-75" onclick="toggleDrawer('drawer-2')" type="button">Inspect creator reviews &amp; issue log →</button>
+<div class="hidden pt-2 border-t border-auralis text-xs text-secondary-auralis space-y-1.5" id="drawer-2">
+<p><strong class="text-amber-800">Reported Issue (Oct 2026 • Resolved):</strong> 2 creators noted slow feedback turnaround (72 hrs) and an extra lighting revision. Brand updated brief SLA to 24h.</p>
+<p><strong class="text-primary">Escrow protection:</strong> Auto-release triggers at 48h if brand does not respond.</p>
+</div>
+</div>
+</div>
+
+<div class="pt-4 border-t border-auralis flex items-center justify-between gap-3">
+<a class="text-xs font-medium text-secondary-auralis hover:text-primary" href="../collabs-collab-flow/CollabFlow.html">Preview Collab Flow →</a>
+<a class="bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm font-medium hover:bg-opacity-90" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</article>
+
+<!-- CARD 3: CLEAN -->
+<article class="deal-card bg-card-auralis rounded-3xl p-7 border border-auralis flex flex-col justify-between gap-6" data-status="clean">
+<div class="flex flex-col gap-5">
+<div class="flex items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Norden Audio</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-0.5 rounded-full">Escrow Funded</span>
+</div>
+<h2 class="font-h3 text-[22px]">Studio Headphones Unboxing</h2>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono font-bold text-xl">$3,900</div>
+<div class="text-xs text-secondary-auralis">1× YouTube + Whitelist</div>
+</div>
+</div>
+
+<p class="text-sm text-secondary-auralis">Creators and editors reviewing lossless studio monitors in real desk workflows with 30-day paid usage rights.</p>
+
+<div class="bg-panel-auralis rounded-2xl p-4 border border-auralis flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">5.0 ★</span>
+<span class="text-xs text-secondary-auralis">(27 creator reviews)</span>
+</div>
+<span class="text-xs font-medium text-emerald-700 bg-emerald-500/15 px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>0 open issues • Top Rated
+</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-auralis text-xs">
+<div><span class="text-secondary-auralis block">Payout Speed</span><span class="font-semibold">45 mins avg</span></div>
+<div><span class="text-secondary-auralis block">On-Time Release</span><span class="font-semibold">100%</span></div>
+<div><span class="text-secondary-auralis block">Revision Rate</span><span class="font-semibold">0.2 rounds</span></div>
+</div>
+<button class="text-left text-xs font-semibold text-primary underline underline-offset-4 hover:opacity-75" onclick="toggleDrawer('drawer-3')" type="button">Inspect creator reviews &amp; issue log →</button>
+<div class="hidden pt-2 border-t border-auralis text-xs text-secondary-auralis space-y-1.5" id="drawer-3">
+<p><strong class="text-primary">Latest review (Dec 2026):</strong> "Zero micromanagement, let me keep the unit, and released funds 30 minutes after upload." — @ariapatel</p>
+</div>
+</div>
+</div>
+
+<div class="pt-4 border-t border-auralis flex items-center justify-between gap-3">
+<a class="text-xs font-medium text-secondary-auralis hover:text-primary" href="../collabs-collab-flow/CollabFlow.html">Preview Collab Flow →</a>
+<a class="bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm font-medium hover:bg-opacity-90" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</article>
+
+<!-- CARD 4: FLAGGED / WATCHLIST -->
+<article class="deal-card bg-card-auralis rounded-3xl p-7 border border-auralis flex flex-col justify-between gap-6" data-status="flagged">
+<div class="flex flex-col gap-5">
+<div class="flex items-start justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Verve Travel</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-0.5 rounded-full">Escrow Funded</span>
+</div>
+<h2 class="font-h3 text-[22px]">Carry-On Capsule Packing</h2>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono font-bold text-xl">$2,600</div>
+<div class="text-xs text-secondary-auralis">2× TikToks + Stories</div>
+</div>
+</div>
+
+<p class="text-sm text-secondary-auralis">Frequent flyers demonstrating 5-day packing efficiency with our hardshell carry-on before holiday travel.</p>
+
+<div class="bg-panel-auralis rounded-2xl p-4 border border-auralis flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">3.9 ★</span>
+<span class="text-xs text-secondary-auralis">(11 creator reviews)</span>
+</div>
+<span class="text-xs font-medium text-rose-700 bg-rose-500/15 px-2.5 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">flag</span>Watchlist: Scope creep flagged
+</span>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-2 border-t border-auralis text-xs">
+<div><span class="text-secondary-auralis block">Payout Speed</span><span class="font-semibold">36 hrs avg</span></div>
+<div><span class="text-secondary-auralis block">On-Time Release</span><span class="font-semibold">82%</span></div>
+<div><span class="text-secondary-auralis block">Revision Rate</span><span class="font-semibold">2.5 rounds</span></div>
+</div>
+<button class="text-left text-xs font-semibold text-primary underline underline-offset-4 hover:opacity-75" onclick="toggleDrawer('drawer-4')" type="button">Inspect creator reviews &amp; issue log →</button>
+<div class="hidden pt-2 border-t border-auralis text-xs text-secondary-auralis space-y-1.5" id="drawer-4">
+<p><strong class="text-rose-700">Flagged Issue (Sep 2026):</strong> 2 creators reported extra raw-footage requests outside the original brief. Collabs mediation enforced original scope &amp; full payout.</p>
+</div>
+</div>
+</div>
+
+<div class="pt-4 border-t border-auralis flex items-center justify-between gap-3">
+<a class="text-xs font-medium text-secondary-auralis hover:text-primary" href="../collabs-collab-flow/CollabFlow.html">Preview Collab Flow →</a>
+<a class="bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm font-medium hover:bg-opacity-90" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</article>
+</div>
+</section>
+</main>
+
+<footer class="w-full border-t border-zinc-200 bg-background mt-auto py-10">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="text-sm text-secondary-auralis">© 2026 Collabs Inc. Built for creators and brands.</span>
+<div class="flex gap-6 text-sm text-secondary-auralis"><a class="hover:text-primary" href="#">Terms</a><a class="hover:text-primary" href="#">Privacy</a></div>
+</div>
+</footer>
+<script>
+function filterDeals(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-card-auralis border border-auralis text-secondary-auralis hover:text-primary';
+  });
+  btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-medium bg-primary text-on-primary';
+  document.querySelectorAll('.deal-card').forEach(card => {
+    if (type === 'all' || card.dataset.status === type) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+function toggleDrawer(id) {
+  document.getElementById(id).classList.toggle('hidden');
+}
+</script>
+</body></html>

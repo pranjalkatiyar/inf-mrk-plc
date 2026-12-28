@@ -1,0 +1,269 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Collabs — Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#000000", "outline": "#747878", "on-primary": "#ffffff", "background": "#fdf8f8", "surface-variant": "#e5e2e1", "surface": "#fdf8f8"
+        },
+        fontFamily: { "h1": ["Geist"], "h2": ["Geist"], "label-caps": ["Geist"], "body-md": ["Geist"], "body-lg": ["Geist"], "h3": ["Geist"] },
+        fontSize: {
+          "h1": ["72px", {"lineHeight": "1.05", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+          "h2": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+          "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "h3": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #F7F7F5; color: #111111; }
+  .text-secondary-auralis { color: #6B6B6B; }
+  .bg-panel-auralis { background-color: #F3F2EF; }
+  .bg-card-auralis { background-color: #FCFCFB; }
+  .border-auralis { border-color: #E7E7E4; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden">
+<nav class="fixed top-0 w-full z-50 border-b border-zinc-200/60 bg-[#F7F7F5]/80 backdrop-blur-md transition-all">
+<div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+<div class="flex items-center gap-12">
+<a class="text-lg font-bold tracking-tighter text-zinc-900 text-[20px] font-h1" href="../9d2d79d231624dedba39704130b64c10/index.html">Collabs</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium tracking-tight text-zinc-500 hover:text-zinc-900 transition-colors duration-200 font-body-md" href="../collabs-for-creators/ForCreators.html">For Creators</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 hover:text-zinc-900 transition-colors duration-200 font-body-md" href="../collabs-for-brands/ForBrands.html">For Brands</a>
+<a class="text-sm font-semibold tracking-tight text-zinc-900 transition-colors duration-200 font-body-md" href="../collabs-marketplace/Marketplace.html">Marketplace</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 hover:text-zinc-900 transition-colors duration-200 font-body-md" href="../collabs-payouts/Payouts.html">Payouts</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 hover:text-zinc-900 transition-colors duration-200 font-body-md" href="../collabs-case-studies/CaseStudies.html">Case Studies</a>
+<a class="text-sm font-medium tracking-tight text-zinc-500 hover:text-zinc-900 transition-colors duration-200 font-body-md" href="../collabs-pricing/Pricing.html">Pricing</a>
+</div>
+</div>
+<div class="flex items-center">
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full font-medium transition-all active:opacity-80 text-[14px] font-body-md" href="#">Join Collabs</a>
+</div>
+</div>
+</nav>
+
+<main class="flex-grow pt-[140px] pb-12">
+<section class="max-w-[1280px] mx-auto px-8 mb-12">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+<div>
+<span class="font-label-caps text-label-caps bg-surface-variant text-primary px-3 py-1.5 rounded-full inline-block mb-4">Marketplace</span>
+<h1 class="font-h1 text-h1 text-primary">Open briefs &amp; vetted talent</h1>
+</div>
+<p class="font-body-lg text-body-lg text-secondary-auralis max-w-md">Switch between live pre-funded brand campaigns and verified creators ready to collaborate.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="flex flex-wrap items-center justify-between gap-4 bg-panel-auralis p-3 rounded-2xl border border-auralis">
+<div class="flex bg-card-auralis p-1 rounded-full border border-auralis">
+<button class="px-5 py-2 bg-primary text-on-primary rounded-full text-sm font-medium" id="tab-briefs" onclick="setMode('briefs')">Open Brand Briefs</button>
+<button class="px-5 py-2 text-secondary-auralis rounded-full text-sm font-medium hover:text-primary" id="tab-creators" onclick="setMode('creators')">Vetted Creators</button>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3.5 py-1.5 rounded-full bg-card-auralis border border-auralis text-xs font-medium">All Niches</span>
+<span class="px-3.5 py-1.5 rounded-full bg-card-auralis border border-auralis text-xs font-medium text-secondary-auralis">Skincare &amp; Beauty</span>
+<span class="px-3.5 py-1.5 rounded-full bg-card-auralis border border-auralis text-xs font-medium text-secondary-auralis">Tech &amp; SaaS</span>
+<span class="px-3.5 py-1.5 rounded-full bg-card-auralis border border-auralis text-xs font-medium text-secondary-auralis">Fitness &amp; Wellness</span>
+</div>
+</div>
+</section>
+
+<!-- BRIEFS GRID -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[120px]" id="grid-briefs">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Solstice Skincare</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Escrow Funded</span>
+</div>
+<h3 class="font-h3 text-[20px] mb-2">Spring Barrier Serum Launch</h3>
+<p class="text-sm text-secondary-auralis">Looking for 15 skincare creators for authentic morning-routine TikToks &amp; Reels.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$3,400</div><div class="text-xs text-secondary-auralis">2 Reels + 30d Usage</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</div>
+
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Forma Workspace</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Escrow Funded</span>
+</div>
+<h3 class="font-h3 text-[20px] mb-2">Minimalist Desk Setup Series</h3>
+<p class="text-sm text-secondary-auralis">Tech &amp; productivity creators to showcase modular desk accessories in 60s integrations.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$4,800</div><div class="text-xs text-secondary-auralis">1 YouTube + 1 Short</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</div>
+
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Kinetix Athletics</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Escrow Funded</span>
+</div>
+<h3 class="font-h3 text-[20px] mb-2">Marathon Prep Run Club</h3>
+<p class="text-sm text-secondary-auralis">Runners and fitness storytellers testing our new carbon-plate trainer over a 2-week block.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$2,200</div><div class="text-xs text-secondary-auralis">2 TikToks + Gear</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</div>
+
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Botanica Pantry</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Escrow Funded</span>
+</div>
+<h3 class="font-h3 text-[20px] mb-2">Matcha &amp; Morning Rituals</h3>
+<p class="text-sm text-secondary-auralis">Recipe and lifestyle creators for overhead ASMR drink prep videos with promo code tracking.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$1,650</div><div class="text-xs text-secondary-auralis">1 Reel + 3 Stories</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</div>
+
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Norden Audio</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Escrow Funded</span>
+</div>
+<h3 class="font-h3 text-[20px] mb-2">Studio Headphones Unboxing</h3>
+<p class="text-sm text-secondary-auralis">Music producers and creative directors reviewing lossless studio monitors in real workflows.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$3,900</div><div class="text-xs text-secondary-auralis">1 YouTube + Whitelist</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</div>
+
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Verve Travel</span>
+<span class="text-xs bg-emerald-500/15 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Escrow Funded</span>
+</div>
+<h3 class="font-h3 text-[20px] mb-2">Carry-On Capsule Packing</h3>
+<p class="text-sm text-secondary-auralis">Frequent flyers demonstrating 5-day packing efficiency with our hardshell carry-on.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$2,600</div><div class="text-xs text-secondary-auralis">2 TikToks + Stories</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-pitch-brief/PitchBrief.html">Pitch Brief</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CREATORS GRID (TOGGLED) -->
+<section class="max-w-[1280px] mx-auto px-8 mb-[120px] hidden" id="grid-creators">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">ML</div>
+<div><div class="font-semibold text-sm">Maya Lin</div><div class="text-xs text-secondary-auralis">Skincare • 420K</div></div>
+</div>
+<span class="text-xs bg-surface-variant px-2.5 py-1 rounded-full">6.8% Eng.</span>
+</div>
+<p class="text-sm text-secondary-auralis">Ingredient-led skincare routines and clean beauty reviews with 4.9x avg. brand ROAS.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$2,800</div><div class="text-xs text-secondary-auralis">Starting package</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-hire-creators/HireCreators.html">Send Brief</a>
+</div>
+</div>
+
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">DB</div>
+<div><div class="font-semibold text-sm">Devon Brooks</div><div class="text-xs text-secondary-auralis">Fitness • 185K</div></div>
+</div>
+<span class="text-xs bg-surface-variant px-2.5 py-1 rounded-full">7.4% Eng.</span>
+</div>
+<p class="text-sm text-secondary-auralis">Marathon training vlogs, footwear wear-tests, and high-retention short-form storytelling.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$1,950</div><div class="text-xs text-secondary-auralis">Starting package</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-hire-creators/HireCreators.html">Send Brief</a>
+</div>
+</div>
+
+<div class="bg-card-auralis rounded-2xl p-6 border border-auralis flex flex-col justify-between gap-6">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">AP</div>
+<div><div class="font-semibold text-sm">Aria Patel</div><div class="text-xs text-secondary-auralis">Tech &amp; Desk • 610K</div></div>
+</div>
+<span class="text-xs bg-surface-variant px-2.5 py-1 rounded-full">5.9% Eng.</span>
+</div>
+<p class="text-sm text-secondary-auralis">Studio-grade desk setups, SaaS workflow breakdowns, and YouTube product deep dives.</p>
+</div>
+<div class="pt-4 border-t border-auralis flex justify-between items-center">
+<div><div class="font-mono font-bold">$4,200</div><div class="text-xs text-secondary-auralis">Starting package</div></div>
+<a class="bg-primary text-on-primary px-4 py-2 rounded-full text-xs font-medium" href="../collabs-hire-creators/HireCreators.html">Send Brief</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="w-full border-t border-zinc-200 bg-background mt-auto py-12">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold tracking-tighter text-zinc-900 font-h3 text-[20px]">Collabs</span>
+<span class="text-sm text-secondary-auralis font-body-md">© 2026 Collabs Inc. Built for creators and brands.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="#">Instagram</a>
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="#">TikTok</a>
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="#">Terms</a>
+<a class="text-sm text-secondary-auralis hover:text-primary transition-colors font-body-md" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+function setMode(mode) {
+  const briefs = document.getElementById('grid-briefs');
+  const creators = document.getElementById('grid-creators');
+  const tabB = document.getElementById('tab-briefs');
+  const tabC = document.getElementById('tab-creators');
+  if (mode === 'briefs') {
+    briefs.classList.remove('hidden'); creators.classList.add('hidden');
+    tabB.className = 'px-5 py-2 bg-primary text-on-primary rounded-full text-sm font-medium';
+    tabC.className = 'px-5 py-2 text-secondary-auralis rounded-full text-sm font-medium hover:text-primary';
+  } else {
+    creators.classList.remove('hidden'); briefs.classList.add('hidden');
+    tabC.className = 'px-5 py-2 bg-primary text-on-primary rounded-full text-sm font-medium';
+    tabB.className = 'px-5 py-2 text-secondary-auralis rounded-full text-sm font-medium hover:text-primary';
+  }
+}
+if (new URLSearchParams(window.location.search).get('tab') === 'creators') {
+  setMode('creators');
+}
+</script>
+</body></html>
