@@ -1,0 +1,397 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs | Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffffff',
+        'primary-hover': '#d9d9d9',
+        'on-primary': '#000000',
+        secondary: '#10b981',
+        neutral: '#0f172a',
+        accent: '#3b82f6',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .font-mono-geist { font-family: 'Geist Mono', monospace; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-[1024px] flex flex-col text-[14px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP NAVIGATION -->
+  <nav class="w-full border-b border-[#E7E7E4] bg-[#FCFCFB]" aria-label="Primary navigation">
+    <div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+      <div class="flex items-center gap-10">
+        <a class="text-[20px] font-bold tracking-tighter text-[#111111]" href="../collabs-collabstr-landing/CollabstrLanding.html">Collabs</a>
+        <div class="hidden md:flex items-center gap-7">
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-creator-dashboard/CreatorDashboard.html">Creator Dashboard</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-brand-dashboard/BrandDashboard.html">Brand Dashboard</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-search/SearchDirectory.html">Search Directory</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-profile-editor/ProfileEditor.html">Edit Details</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-admin-dashboard/AdminDashboard.html">Admin Console</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="../collabs-search/SearchDirectory.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] hover:border-[#111111] text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors">
+          <span class="material-symbols-outlined text-[15px]">search</span>
+          <span>Search</span>
+        </a>
+        <a href="Notifications.html" class="relative w-9 h-9 rounded-full bg-[#111111] border border-[#111111] flex items-center justify-center text-white transition-colors" aria-label="Notifications">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>
+          <span id="navUnreadDot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-[#FCFCFB]"></span>
+        </a>
+        <a href="../collabs-profile-editor/ProfileEditor.html" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] hover:border-[#111111] transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5bF968qs-OOH_x-fc_l1MmxZnqAYCasf0DcVRi5HAlRUSYoRCMf1o77B8e2_YnjuS2AzhbiX0d5ajtERK2iNG-whcZaXs_J-fwaEmL2CxoFYA-MT5WbRy8QM0p6nkeVTaaGUg3pGQyY0bdrCJgBswf8JZ4Hsoik9FhxQ5IVLYUXGmjv5EuKxGjxgTk8740nI_yTLm16CtT1FWm6A5icj3g1tzVon5j9RfNiyBm25y8xzhV_InDYEAGFWX5sqvU44" alt="Maya Lin" class="w-6 h-6 rounded-full object-cover">
+          <span class="text-[12px] font-semibold text-[#111111]">@mayalin</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SHARED ACCOUNT SUB-NAV -->
+  <div class="border-b border-[#E7E7E4] bg-[#F7F7F5]">
+    <div class="max-w-[1280px] mx-auto px-8 flex items-center gap-6 overflow-x-auto">
+      <a href="../collabs-creator-view/CreatorProfileForBrands.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Profile</a>
+      <a href="../collabs-profile-editor/ProfileEditor.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Edit profile</a>
+      <a href="Notifications.html" class="py-3 text-[13px] font-semibold text-[#111111] border-b-2 border-[#111111] whitespace-nowrap">Notifications</a>
+      <a href="../collabs-account-settings/AccountSettings.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Account settings</a>
+      <a href="../collabs-help-support/HelpAndSupport.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Help &amp; support</a>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 py-8 space-y-6">
+
+    <!-- PAGE HEADER -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E7E7E4] pb-6">
+      <div>
+        <div class="flex items-center gap-3">
+          <h1 class="text-[28px] font-bold tracking-tight text-[#111111]">Notifications</h1>
+          <span id="unreadBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#111111] text-white font-mono-geist">3 unread</span>
+        </div>
+        <p class="text-[13px] text-[#6B6B6B] mt-1">Campaign invitations, escrow payouts, deliverable approvals, and account alerts.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="markAllBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#D8D8D4] bg-[#FCFCFB] hover:border-[#111111] text-[13px] font-medium text-[#111111] transition-colors">
+          <span class="material-symbols-outlined text-[16px]">done_all</span>
+          <span>Mark all as read</span>
+        </button>
+        <a href="../collabs-account-settings/AccountSettings.html#notifications" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-[13px] font-medium text-white transition-colors">
+          <span class="material-symbols-outlined text-[16px]">tune</span>
+          <span>Preferences</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- FILTER TABS + SUMMARY -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4]" role="tablist" aria-label="Notification filters">
+        <button type="button" data-filter="all" class="notif-tab px-4 py-1.5 rounded-full bg-[#111111] text-white text-[12px] font-semibold transition-colors">All (6)</button>
+        <button type="button" data-filter="unread" class="notif-tab px-4 py-1.5 rounded-full text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium transition-colors">Unread (<span id="tabUnreadCount">3</span>)</button>
+        <button type="button" data-filter="deals" class="notif-tab px-4 py-1.5 rounded-full text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium transition-colors">Deals &amp; Offers</button>
+        <button type="button" data-filter="payouts" class="notif-tab px-4 py-1.5 rounded-full text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium transition-colors">Payouts</button>
+        <button type="button" data-filter="system" class="notif-tab px-4 py-1.5 rounded-full text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium transition-colors">Account</button>
+      </div>
+
+      <span class="font-mono-geist text-[12px] text-[#6B6B6B]">Syncing @mayalin · Last updated just now</span>
+    </div>
+
+    <!-- NOTIFICATION LIST -->
+    <section class="rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] divide-y divide-[#E7E7E4] overflow-hidden" id="notificationList">
+
+      <!-- Item 1: Unread Campaign Invite -->
+      <article class="notif-item p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F5]/60 transition-colors" data-category="deals" data-unread="true">
+        <div class="flex items-start gap-4">
+          <div class="relative shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHZXDDoycjCvInIn4SQ35Rf3TkGZ0Q8T4AxfjEaq_XqO_q_K0S8T0v5sOm9JT-zobkZb0rN8DuVSriZVFUZDP4LtIbvxZvAOvFUKHiYI-52QCPSxNERpw0Jix3LAVRTLzElKZKRSO3J44HApA97wvvBQmEVH2_fw0kYSKygvyY9YZQSWPgeUzL3rUemQEt01mw0MPfGQPwQF004aatmbFiHzTYl-Cgf6XEPGHet7YmB-8atJPnPQGuV71Bxl3nwjV0" alt="Solstice Botanicals" class="w-11 h-11 rounded-xl object-cover border border-[#E7E7E4]">
+            <span class="unread-dot absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#111111] border-2 border-[#FCFCFB]"></span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#111111]">Campaign Invite</span>
+              <span class="font-mono-geist text-[11px] text-[#6B6B6B]">DEAL-8841 · 18m ago</span>
+            </div>
+            <p class="text-[14px] font-semibold text-[#111111]">Solstice Botanicals invited you to &#34;Spring Rituals 2026&#34;</p>
+            <p class="text-[13px] text-[#6B6B6B]">Offer includes 2x Instagram Reels + 3x Story frames for <span class="font-mono-geist font-semibold text-[#111111]">$3,200.00</span> (escrow funded).</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 pl-15 sm:pl-0">
+          <button type="button" class="mark-read-btn px-3 py-1.5 rounded-full border border-[#D8D8D4] bg-white hover:border-[#111111] text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors">Mark read</button>
+          <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="px-4 py-1.5 rounded-full bg-[#111111] hover:bg-zinc-800 text-[12px] font-semibold text-white transition-colors">Review brief</a>
+        </div>
+      </article>
+
+      <!-- Item 2: Unread Payout Released -->
+      <article class="notif-item p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F5]/60 transition-colors" data-category="payouts" data-unread="true">
+        <div class="flex items-start gap-4">
+          <div class="relative shrink-0 w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+            <span class="material-symbols-outlined text-[22px]">payments</span>
+            <span class="unread-dot absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#111111] border-2 border-[#FCFCFB]"></span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-700 text-white">Payout Released</span>
+              <span class="font-mono-geist text-[11px] text-[#6B6B6B]">PAY-2094 · 2h ago</span>
+            </div>
+            <p class="text-[14px] font-semibold text-[#111111]">$2,400.00 transferred to your Stripe Connect account</p>
+            <p class="text-[13px] text-[#6B6B6B]">Escrow released for <span class="font-medium text-[#111111]">Norden Audio — Studio Headphones Launch</span>. Arrives in 1–2 business days.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="mark-read-btn px-3 py-1.5 rounded-full border border-[#D8D8D4] bg-white hover:border-[#111111] text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors">Mark read</button>
+          <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="px-4 py-1.5 rounded-full border border-[#D8D8D4] bg-[#FCFCFB] hover:border-[#111111] text-[12px] font-semibold text-[#111111] transition-colors">View receipt</a>
+        </div>
+      </article>
+
+      <!-- Item 3: Unread Counteroffer Accepted -->
+      <article class="notif-item p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F5]/60 transition-colors" data-category="deals" data-unread="true">
+        <div class="flex items-start gap-4">
+          <div class="relative shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_QO118l3Y23-NFmjraCATDwzMC9NtAU1IBbUF8XGOZ7_tg8vE--iOTXwDWTS5SdNaVC28B42oBbqz6dQc4z7NJeZN1sfduZ5rOYNKKPf-blfmo8_0wbdz6k3bh6SRmv9L3VcuM4T92WlfxifGOYGMB-wZ5RcpVR8CYeMVfMK-IAfTljafIVS-8BXeRPbri5o7so7GPxEhtRiB0dIbVWXi3Glc93v4bTZb-HKtgHRab4nF8zaaLrcHEJ4kyeY" alt="Kanso Home" class="w-11 h-11 rounded-xl object-cover border border-[#E7E7E4]">
+            <span class="unread-dot absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#111111] border-2 border-[#FCFCFB]"></span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#111111]">Offer Accepted</span>
+              <span class="font-mono-geist text-[11px] text-[#6B6B6B]">DEAL-8790 · 5h ago</span>
+            </div>
+            <p class="text-[14px] font-semibold text-[#111111]">Kanso Home accepted your $1,850.00 counteroffer</p>
+            <p class="text-[13px] text-[#6B6B6B]">Draft deliverables are due on <span class="font-mono-geist text-[#111111]">May 08, 2026</span>. Upload raw cuts in your workspace.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="mark-read-btn px-3 py-1.5 rounded-full border border-[#D8D8D4] bg-white hover:border-[#111111] text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors">Mark read</button>
+          <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="px-4 py-1.5 rounded-full bg-[#111111] hover:bg-zinc-800 text-[12px] font-semibold text-white transition-colors">Open deal</a>
+        </div>
+      </article>
+
+      <!-- Item 4: Read Deliverable Approved -->
+      <article class="notif-item p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F5]/60 transition-colors" data-category="deals" data-unread="false">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfpWZurK3Tv_OUn_0V76Bu5eGErYGOE8wpdPe-sEk9UJR-NKIZXzNucsy-QM2R77gsg5v-CEaMdhFean0cuDNNzsACcGfoW5FmJ_8E4jeB1syCrATzbetQj8wOrLYW4pPTpBEd7QwaS8WfRTybnH-7E8BrvlZWo7EN1xBRRBJ5tHHZofWyyQxKPaZOLvxtMk4R4Z6GlzYIytk7W7vPmXBPVrGiUTg47PjZYrP9Uf8lYtwqie4witLVF7NJ2Sgn9f4" alt="Norden Audio" class="w-11 h-11 rounded-xl object-cover border border-[#E7E7E4]">
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B]">Deliverable Approved</span>
+              <span class="font-mono-geist text-[11px] text-[#6B6B6B]">DEAL-8712 · Yesterday</span>
+            </div>
+            <p class="text-[14px] font-medium text-[#111111]">Norden Audio approved your final TikTok cut with 0 revisions</p>
+            <p class="text-[13px] text-[#6B6B6B]">Ready to publish on your scheduled window.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../collabs-brand-view/BrandProfileForCreators.html" class="px-4 py-1.5 rounded-full border border-[#D8D8D4] bg-[#FCFCFB] hover:border-[#111111] text-[12px] font-medium text-[#111111] transition-colors">View brand</a>
+        </div>
+      </article>
+
+      <!-- Item 5: Read Account Verification -->
+      <article class="notif-item p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F5]/60 transition-colors" data-category="system" data-unread="false">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-[#F3F2EF] border border-[#E7E7E4] flex items-center justify-center text-[#111111]">
+            <span class="material-symbols-outlined text-[22px]">verified_user</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B]">Verification</span>
+              <span class="font-mono-geist text-[11px] text-[#6B6B6B]">SYS-104 · 3 days ago</span>
+            </div>
+            <p class="text-[14px] font-medium text-[#111111]">Instagram audience metrics synced successfully</p>
+            <p class="text-[13px] text-[#6B6B6B]">Verified <span class="font-mono-geist text-[#111111]">248.4K</span> followers and <span class="font-mono-geist text-[#111111]">4.8%</span> average engagement rate on your public card.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../collabs-verification-status/VerificationStatus.html" class="px-4 py-1.5 rounded-full border border-[#D8D8D4] bg-[#FCFCFB] hover:border-[#111111] text-[12px] font-medium text-[#111111] transition-colors">Status</a>
+        </div>
+      </article>
+
+      <!-- Item 6: Read Tax Form -->
+      <article class="notif-item p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F7F5]/60 transition-colors" data-category="payouts" data-unread="false">
+        <div class="flex items-start gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-800">
+            <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">Tax &amp; Compliance</span>
+              <span class="font-mono-geist text-[11px] text-[#6B6B6B]">PAY-1988 · Apr 19</span>
+            </div>
+            <p class="text-[14px] font-medium text-[#111111]">Q1 2026 payout summary statement is ready for download</p>
+            <p class="text-[13px] text-[#6B6B6B]">Total cleared volume: <span class="font-mono-geist text-[#111111]">$14,900.00</span> across 6 completed collaborations.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="../collabs-account-settings/AccountSettings.html" class="px-4 py-1.5 rounded-full border border-[#D8D8D4] bg-[#FCFCFB] hover:border-[#111111] text-[12px] font-medium text-[#111111] transition-colors">Payout settings</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- EMPTY STATE (hidden unless filter has 0 items) -->
+    <div id="emptyState" hidden class="rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] p-12 text-center space-y-3">
+      <span class="material-symbols-outlined text-[36px] text-[#6B6B6B]">notifications_off</span>
+      <h2 class="text-[16px] font-semibold text-[#111111]">You&#39;re all caught up</h2>
+      <p class="text-[13px] text-[#6B6B6B] max-w-md mx-auto">No notifications match this filter right now. New campaign invites and payout alerts will appear here.</p>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      let currentFilter = 'all';
+      const tabs = document.querySelectorAll('.notif-tab');
+      const items = document.querySelectorAll('.notif-item');
+      const emptyState = document.getElementById('emptyState');
+      const unreadBadge = document.getElementById('unreadBadge');
+      const tabUnreadCount = document.getElementById('tabUnreadCount');
+      const navUnreadDot = document.getElementById('navUnreadDot');
+      const markAllBtn = document.getElementById('markAllBtn');
+
+      function updateCounts() {
+        const unread = document.querySelectorAll('.notif-item[data-unread="true"]').length;
+        unreadBadge.textContent = unread + ' unread';
+        tabUnreadCount.textContent = unread;
+        if (unread === 0) {
+          unreadBadge.classList.remove('bg-[#111111]', 'text-white');
+          unreadBadge.classList.add('bg-[#F3F2EF]', 'text-[#6B6B6B]', 'border', 'border-[#E7E7E4]');
+          navUnreadDot.hidden = true;
+        }
+      }
+
+      function applyFilter() {
+        let visible = 0;
+        items.forEach((item) => {
+          const isUnread = item.getAttribute('data-unread') === 'true';
+          const cat = item.getAttribute('data-category');
+          const show =
+            currentFilter === 'all' ||
+            (currentFilter === 'unread' && isUnread) ||
+            currentFilter === cat;
+          item.hidden = !show;
+          if (show) visible++;
+        });
+        emptyState.hidden = visible > 0;
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentFilter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            t.classList.remove('bg-[#111111]', 'text-white', 'font-semibold');
+            t.classList.add('text-[#6B6B6B]', 'font-medium');
+          });
+          tab.classList.add('bg-[#111111]', 'text-white', 'font-semibold');
+          tab.classList.remove('text-[#6B6B6B]', 'font-medium');
+          applyFilter();
+        });
+      });
+
+      document.querySelectorAll('.mark-read-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.notif-item');
+          item.setAttribute('data-unread', 'false');
+          const dot = item.querySelector('.unread-dot');
+          if (dot) dot.remove();
+          btn.remove();
+          updateCounts();
+          applyFilter();
+        });
+      });
+
+      markAllBtn.addEventListener('click', () => {
+        items.forEach((item) => {
+          item.setAttribute('data-unread', 'false');
+          const dot = item.querySelector('.unread-dot');
+          if (dot) dot.remove();
+          const btn = item.querySelector('.mark-read-btn');
+          if (btn) btn.remove();
+        });
+        updateCounts();
+        applyFilter();
+      });
+    })();
+  </script>
+
+
+</body></html>

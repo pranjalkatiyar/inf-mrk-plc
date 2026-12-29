@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import {
   Activity,
   ArrowRight,
@@ -28,6 +29,15 @@ import {
   Zap,
 } from 'lucide-react';
 import { SafeImage } from './SafeImage';
+import {
+  MagneticButton,
+  PREMIUM_EASE,
+  ParallaxFrame,
+  Reveal,
+  SPRING_SNAPPY,
+  StaggerGroup,
+  StaggerItem,
+} from './motion/MotionPrimitives';
 
 type HeroModeKey = 'creator' | 'brand' | 'escrow';
 
@@ -132,6 +142,15 @@ export function HomeView() {
   const [activePill, setActivePill] = useState<string>('briefs');
   const modeData = HERO_MODES[heroMode];
 
+  const heroPanelRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroPanelRef,
+    offset: ['start end', 'end start'],
+  });
+  const orbParallaxY = useTransform(heroScroll, [0, 1], [-26, 26]);
+  const leftCardY = useTransform(heroScroll, [0, 1], [14, -18]);
+  const rightCardY = useTransform(heroScroll, [0, 1], [-12, 16]);
+
   const handleSelectMode = (mode: HeroModeKey) => {
     setHeroMode(mode);
     const matchingPill = FEATURE_PILLS.find((p) => p.mode === mode);
@@ -142,235 +161,307 @@ export function HomeView() {
     <div className="pt-14 sm:pt-20 pb-12 overflow-x-hidden">
       {/* HERO SECTION */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-24 sm:mb-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <StaggerGroup
+          immediate
+          stagger={0.08}
+          delayChildren={0.04}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+        >
           <div className="lg:col-span-7 flex flex-col gap-7">
-            <h1 className="font-display text-[clamp(2.75rem,5.4vw,5.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink headline-balance">
-              Brand deals that pay creators on time
-            </h1>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <Link
-                href="/start-as-creator"
-                className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium transition-all hover:-translate-y-0.5 hover:shadow-md whitespace-nowrap"
-              >
-                Start as a creator
-              </Link>
-              <Link
-                href="/hire-creators"
-                className="bg-transparent border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium transition-all hover:bg-panel hover:-translate-y-0.5 whitespace-nowrap"
-              >
-                Hire creators
-              </Link>
-            </div>
+            <StaggerItem y={22}>
+              <h1 className="font-display text-[clamp(2.75rem,5.4vw,5.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink headline-balance">
+                Brand deals that pay creators on time
+              </h1>
+            </StaggerItem>
+            <StaggerItem y={16}>
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <MagneticButton strength={0.18}>
+                  <Link
+                    href="/start-as-creator"
+                    className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 hover:shadow-md btn-press whitespace-nowrap"
+                  >
+                    Start as a creator
+                  </Link>
+                </MagneticButton>
+                <Link
+                  href="/hire-creators"
+                  className="border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
+                >
+                  Hire creators
+                </Link>
+              </div>
+            </StaggerItem>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9 flex lg:justify-end">
+          <StaggerItem y={18} className="lg:col-span-4 lg:col-start-9 flex lg:justify-end">
             <p className="text-lg leading-[1.6] tracking-[-0.01em] text-ink-muted max-w-sm lg:pt-4">
               Connect with vetted brands, agree on clear briefs, and get instant milestone
               payouts—while brands discover, manage, and measure high-converting creator campaigns
               in one place.
             </p>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* HERO PRODUCT PANEL */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-28 sm:mb-36">
-        <div className="bg-panel rounded-3xl p-5 sm:p-8 flex flex-col relative overflow-hidden border border-hairline min-h-[580px] sm:min-h-[620px] justify-between shadow-sm">
-          {/* Top Tabs */}
-          <div className="flex flex-wrap justify-between items-center gap-4 z-10">
-            <div
-              role="tablist"
-              aria-label="Hero product preview modes"
-              className="flex flex-wrap bg-card p-1 rounded-full border border-hairline shadow-sm"
-            >
-              {(
-                [
-                  { id: 'creator', label: 'Creator Hub' },
-                  { id: 'brand', label: 'Brand Console' },
-                  { id: 'escrow', label: 'Escrow & Payouts' },
-                ] as const
-              ).map((tab) => {
-                const active = heroMode === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => handleSelectMode(tab.id)}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
-                      active
-                        ? 'bg-ink text-white shadow-sm'
-                        : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <Link
-              href="/marketplace"
-              className="bg-card px-4 py-2 rounded-full border border-hairline flex items-center gap-2 shadow-sm text-sm font-medium text-ink hover:bg-canvas transition-colors whitespace-nowrap"
-            >
-              <span>Live Marketplace</span>
-            </Link>
-          </div>
-
-          {/* Ambient Gradient Orbs */}
+        <Reveal immediate delay={0.16} duration={0.68} y={24} scale={0.985}>
           <div
-            aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-85"
+            ref={heroPanelRef}
+            className="bg-panel rounded-3xl p-5 sm:p-8 flex flex-col relative overflow-hidden border border-hairline min-h-[580px] sm:min-h-[620px] justify-between shadow-sm"
           >
-            <div className="w-[300px] h-[300px] rounded-full bg-gradient-to-tr from-rose-300/65 to-orange-200/65 blur-3xl absolute -ml-48 -mt-12 animate-float-slow" />
-            <div className="w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-indigo-200/75 to-purple-300/65 blur-3xl absolute animate-float-reverse" />
-            <div className="w-[260px] h-[260px] rounded-full bg-gradient-to-tr from-emerald-200/70 to-teal-200/65 blur-3xl absolute ml-48 mt-24 animate-float-slow" />
-            <div className="w-[340px] h-[340px] rounded-full bg-gradient-to-tr from-sky-200/65 to-blue-300/60 blur-3xl absolute ml-72 -mt-24 animate-float-reverse" />
-          </div>
-
-          {/* Interactive Layered Showcase Centerpiece */}
-          <div className="z-10 self-center my-auto py-8 w-full max-w-4xl relative flex items-center justify-center">
-            {/* Left Floating Micro-Card */}
-            <div className="hidden md:flex flex-col gap-2 bg-white/88 backdrop-blur-xl border border-white rounded-2xl p-4 shadow-xl w-56 absolute -left-2 lg:left-4 top-6 animate-float-card">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-ink-muted">
-                  {modeData.leftEyebrow}
-                </span>
-                <span className="text-[11px] font-semibold text-emerald-700">
-                  {modeData.leftBadge}
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5 mt-1">
-                <div className="w-8 h-8 rounded-full bg-ink text-white flex items-center justify-center text-[11px] font-bold shrink-0">
-                  {modeData.leftInitials}
-                </div>
-                <div className="flex flex-col min-w-0">
-                  <span className="text-xs font-semibold text-ink truncate">
-                    {modeData.leftTitle}
-                  </span>
-                  <span className="text-[11px] text-ink-muted truncate">
-                    {modeData.leftSub}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Central Glassmorphic Showcase Card */}
-            <div className="bg-white/85 backdrop-blur-2xl border border-white/80 rounded-3xl p-5 sm:p-6 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.16)] w-full max-w-md transition-all duration-300">
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center shrink-0">
-                    {heroMode === 'creator' ? (
-                      <Film className="w-4 h-4" />
-                    ) : heroMode === 'brand' ? (
-                      <Megaphone className="w-4 h-4" />
-                    ) : (
-                      <Wallet className="w-4 h-4" />
-                    )}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-ink truncate">{modeData.title}</p>
-                    <p className="text-[11px] text-ink-muted truncate">{modeData.subtitle}</p>
-                  </div>
-                </div>
-                <span className="text-xs font-tabular font-bold bg-panel px-2.5 py-1 rounded-full border border-hairline shrink-0">
-                  {modeData.amount}
-                </span>
+            {/* Top Tabs */}
+            <div className="flex flex-wrap justify-between items-center gap-4 z-10">
+              <div
+                role="tablist"
+                aria-label="Hero product preview modes"
+                className="flex flex-wrap bg-card p-1 rounded-full border border-hairline shadow-sm"
+              >
+                {(
+                  [
+                    { id: 'creator', label: 'Creator Hub' },
+                    { id: 'brand', label: 'Brand Console' },
+                    { id: 'escrow', label: 'Escrow & Payouts' },
+                  ] as const
+                ).map((tab) => {
+                  const active = heroMode === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => handleSelectMode(tab.id)}
+                      className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                        active ? 'text-white' : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="hero-mode-tab"
+                          transition={SPRING_SNAPPY}
+                          className="absolute inset-0 rounded-full bg-ink shadow-sm"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
               <Link
-                href={modeData.href}
-                className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-800 to-neutral-900 h-44 flex items-center justify-center group block"
+                href="/marketplace"
+                className="bg-card px-4 py-2 rounded-full border border-hairline flex items-center gap-2 shadow-sm text-sm font-medium text-ink hover:bg-canvas btn-press whitespace-nowrap"
               >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(244,114,182,0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(52,211,153,0.3),transparent_50%)]" />
-                <div className="absolute top-3 left-3 text-white text-[11px] font-medium bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
-                  {modeData.tag}
-                </div>
-                <div className="absolute top-3 right-3 text-white/90 text-[11px] font-tabular bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
-                  {modeData.metric}
-                </div>
-                <span className="w-16 h-16 bg-white/95 rounded-full flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110 z-10">
-                  <Play className="w-6 h-6 text-ink fill-ink ml-0.5 group-hover:text-emerald-700 group-hover:fill-emerald-700 transition-colors" />
-                </span>
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-white/90">
-                  <span className="font-medium truncate">{modeData.caption}</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform shrink-0" />
-                </div>
+                <span>Live Marketplace</span>
               </Link>
-
-              <div className="mt-4 flex items-center justify-between text-[11px] text-ink-muted">
-                <span className="flex items-center gap-1.5 text-ink font-medium">
-                  <BadgeCheck className="w-3.5 h-3.5 text-emerald-700" />
-                  Escrow Funded
-                </span>
-                <span>Draft Review</span>
-                <span>Instant Release</span>
-              </div>
             </div>
 
-            {/* Right Floating Micro-Card */}
-            <div className="hidden md:flex flex-col gap-1.5 bg-white/88 backdrop-blur-xl border border-white rounded-2xl p-4 shadow-xl w-56 absolute -right-2 lg:right-4 bottom-6 animate-float-card-delayed">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-ink-muted">
-                  {modeData.rightEyebrow}
-                </span>
-                <Zap className="w-3.5 h-3.5 text-emerald-700" />
-              </div>
-              <div className="flex items-baseline gap-1.5 mt-0.5">
-                <span className="text-lg font-bold text-ink font-tabular">
-                  {modeData.rightValue}
-                </span>
-                <span className="text-[11px] font-semibold text-emerald-700">
-                  {modeData.rightStatus}
-                </span>
-              </div>
-              <span className="text-[11px] text-ink-muted">{modeData.rightSub}</span>
-            </div>
-          </div>
-
-          {/* Bottom Bar */}
-          <div className="flex flex-wrap justify-between items-center gap-4 z-10 bg-card/90 backdrop-blur-md p-3.5 rounded-2xl border border-hairline shadow-sm">
-            <div className="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-              {FEATURE_PILLS.map((pill) => {
-                const isSelected = activePill === pill.id;
-                return (
-                  <button
-                    key={pill.id}
-                    type="button"
-                    onClick={() => {
-                      setActivePill(pill.id);
-                      setHeroMode(pill.mode);
-                    }}
-                    className={`text-sm font-medium px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 ${
-                      isSelected
-                        ? 'text-ink bg-panel'
-                        : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {pill.label}
-                  </button>
-                );
-              })}
-            </div>
-            <Link
-              href="/marketplace"
-              className="bg-ink text-white px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap hover:bg-ink/90 transition-colors"
+            {/* Ambient Gradient Orbs with subtle scroll parallax */}
+            <motion.div
+              aria-hidden="true"
+              style={{ y: orbParallaxY }}
+              className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-85 will-change-transform"
             >
-              Explore Marketplace
-            </Link>
+              <div className="w-[300px] h-[300px] rounded-full bg-gradient-to-tr from-rose-300/65 to-orange-200/65 blur-3xl absolute -ml-48 -mt-12 animate-float-slow" />
+              <div className="w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-indigo-200/75 to-purple-300/65 blur-3xl absolute animate-float-reverse" />
+              <div className="w-[260px] h-[260px] rounded-full bg-gradient-to-tr from-emerald-200/70 to-teal-200/65 blur-3xl absolute ml-48 mt-24 animate-float-slow" />
+              <div className="w-[340px] h-[340px] rounded-full bg-gradient-to-tr from-sky-200/65 to-blue-300/60 blur-3xl absolute ml-72 -mt-24 animate-float-reverse" />
+            </motion.div>
+
+            {/* Interactive Layered Showcase Centerpiece */}
+            <div className="z-10 self-center my-auto py-8 w-full max-w-4xl relative flex items-center justify-center">
+              {/* Left Floating Micro-Card */}
+              <motion.div
+                style={{ y: leftCardY }}
+                className="hidden md:flex flex-col gap-2 bg-white/88 backdrop-blur-xl border border-white rounded-2xl p-4 shadow-xl w-56 absolute -left-2 lg:left-4 top-6 will-change-transform"
+              >
+                <div className="animate-float-card flex flex-col gap-2">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`left-${heroMode}`}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22, ease: PREMIUM_EASE }}
+                      className="flex flex-col gap-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-ink-muted">
+                          {modeData.leftEyebrow}
+                        </span>
+                        <span className="text-[11px] font-semibold text-emerald-700">
+                          {modeData.leftBadge}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2.5 mt-1">
+                        <div className="w-8 h-8 rounded-full bg-ink text-white flex items-center justify-center text-[11px] font-bold shrink-0">
+                          {modeData.leftInitials}
+                        </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className="text-xs font-semibold text-ink truncate">
+                            {modeData.leftTitle}
+                          </span>
+                          <span className="text-[11px] text-ink-muted truncate">
+                            {modeData.leftSub}
+                          </span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+
+              {/* Central Glassmorphic Showcase Card */}
+              <div className="bg-white/85 backdrop-blur-2xl border border-white/80 rounded-3xl p-5 sm:p-6 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.16)] w-full max-w-md transition-shadow duration-300 hover:shadow-[0_36px_72px_-18px_rgba(0,0,0,0.2)]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={heroMode}
+                    initial={{ opacity: 0, y: 8, scale: 0.99 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.99 }}
+                    transition={{ duration: 0.24, ease: PREMIUM_EASE }}
+                  >
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center shrink-0">
+                          {heroMode === 'creator' ? (
+                            <Film className="w-4 h-4" />
+                          ) : heroMode === 'brand' ? (
+                            <Megaphone className="w-4 h-4" />
+                          ) : (
+                            <Wallet className="w-4 h-4" />
+                          )}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-ink truncate">{modeData.title}</p>
+                          <p className="text-[11px] text-ink-muted truncate">{modeData.subtitle}</p>
+                        </div>
+                      </div>
+                      <span className="text-xs font-tabular font-bold bg-panel px-2.5 py-1 rounded-full border border-hairline shrink-0">
+                        {modeData.amount}
+                      </span>
+                    </div>
+
+                    <Link
+                      href={modeData.href}
+                      className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-800 to-neutral-900 h-44 flex items-center justify-center group block"
+                    >
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(244,114,182,0.35),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(52,211,153,0.3),transparent_50%)] animate-gradient-drift" />
+                      <div className="absolute top-3 left-3 text-white text-[11px] font-medium bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                        {modeData.tag}
+                      </div>
+                      <div className="absolute top-3 right-3 text-white/90 text-[11px] font-tabular bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                        {modeData.metric}
+                      </div>
+                      <span className="w-16 h-16 bg-white/95 rounded-full flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110 group-active:scale-95 z-10">
+                        <Play className="w-6 h-6 text-ink fill-ink ml-0.5 group-hover:text-emerald-700 group-hover:fill-emerald-700 transition-colors" />
+                      </span>
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-white/90">
+                        <span className="font-medium truncate">{modeData.caption}</span>
+                        <ArrowRight className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-1 transition-transform shrink-0" />
+                      </div>
+                    </Link>
+
+                    <div className="mt-4 flex items-center justify-between text-[11px] text-ink-muted">
+                      <span className="flex items-center gap-1.5 text-ink font-medium">
+                        <BadgeCheck className="w-3.5 h-3.5 text-emerald-700" />
+                        Escrow Funded
+                      </span>
+                      <span>Draft Review</span>
+                      <span>Instant Release</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Right Floating Micro-Card */}
+              <motion.div
+                style={{ y: rightCardY }}
+                className="hidden md:flex flex-col gap-1.5 bg-white/88 backdrop-blur-xl border border-white rounded-2xl p-4 shadow-xl w-56 absolute -right-2 lg:right-4 bottom-6 will-change-transform"
+              >
+                <div className="animate-float-card-delayed flex flex-col gap-1.5">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`right-${heroMode}`}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22, ease: PREMIUM_EASE }}
+                      className="flex flex-col gap-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-ink-muted">
+                          {modeData.rightEyebrow}
+                        </span>
+                        <Zap className="w-3.5 h-3.5 text-emerald-700" />
+                      </div>
+                      <div className="flex items-baseline gap-1.5 mt-0.5">
+                        <span className="text-lg font-bold text-ink font-tabular">
+                          {modeData.rightValue}
+                        </span>
+                        <span className="text-[11px] font-semibold text-emerald-700">
+                          {modeData.rightStatus}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-ink-muted">{modeData.rightSub}</span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="flex flex-wrap justify-between items-center gap-4 z-10 bg-card/90 backdrop-blur-md p-3.5 rounded-2xl border border-hairline shadow-sm">
+              <div className="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+                {FEATURE_PILLS.map((pill) => {
+                  const isSelected = activePill === pill.id;
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => {
+                        setActivePill(pill.id);
+                        setHeroMode(pill.mode);
+                      }}
+                      className={`relative text-sm font-medium px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 ${
+                        isSelected ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="hero-feature-pill"
+                          transition={SPRING_SNAPPY}
+                          className="absolute inset-0 rounded-full bg-panel border border-hairline/70"
+                        />
+                      )}
+                      <span className="relative z-10">{pill.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <Link
+                href="/marketplace"
+                className="bg-ink text-white px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap hover:bg-ink/90 btn-press"
+              >
+                Explore Marketplace
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* TRUST STRIP & LOGO MARQUEE */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 text-center mb-8">
+      <Reveal className="max-w-[1280px] mx-auto px-6 sm:px-8 text-center mb-8" y={12}>
         <p className="text-xs font-semibold tracking-[0.08em] text-ink-muted">
           Trusted by 40,000+ creators and modern consumer brands
         </p>
-      </section>
+      </Reveal>
 
-      <section className="w-full overflow-hidden mb-28 sm:mb-36 py-4" aria-label="Partner brands">
+      <section
+        className="w-full overflow-hidden mb-28 sm:mb-36 py-4 marquee-mask"
+        aria-label="Partner brands"
+      >
         <div className="flex whitespace-nowrap overflow-hidden group">
           {[0, 1].map((dup) => (
             <div
@@ -383,7 +474,7 @@ export function HomeView() {
                 return (
                   <div
                     key={`${dup}-${brand.name}`}
-                    className="flex items-center gap-2.5 text-ink/25 font-display font-bold text-xl tracking-tight shrink-0"
+                    className="flex items-center gap-2.5 text-ink/25 hover:text-ink/55 transition-colors duration-300 font-display font-bold text-xl tracking-tight shrink-0"
                   >
                     <Icon className="w-6 h-6" strokeWidth={1.75} />
                     <span>{brand.name}</span>
@@ -397,7 +488,7 @@ export function HomeView() {
 
       {/* PLATFORM OVERVIEW */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-28 sm:mb-36" id="marketplace">
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <Reveal className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="font-display text-[clamp(2.2rem,4vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.08] text-ink headline-balance mb-5">
             Two sides, one shared marketplace
           </h2>
@@ -405,188 +496,201 @@ export function HomeView() {
             Creators get transparent briefs, verified rates, and same-day payouts. Brands get
             vetted talent, automated contracts, and real-time campaign attribution.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-10">
+        <StaggerGroup
+          stagger={0.1}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-10"
+        >
           {/* Verified Media Kits */}
-          <Link
-            href="/media-kit-builder"
-            className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between relative overflow-hidden group hover:shadow-md hover:-translate-y-0.5 transition-all"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/10 opacity-50 group-hover:opacity-80 transition-opacity" />
-            <div className="flex justify-between items-start z-10">
-              <BadgeCheck className="w-5 h-5 text-ink-muted" />
-              <span className="text-xs font-medium text-ink-muted">Auto-Synced</span>
-            </div>
+          <StaggerItem>
+            <Link
+              href="/media-kit-builder"
+              className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between relative overflow-hidden group card-hover-lift"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/10 opacity-50 group-hover:opacity-90 transition-opacity duration-500" />
+              <div className="flex justify-between items-start z-10">
+                <BadgeCheck className="w-5 h-5 text-ink-muted transition-transform duration-300 group-hover:scale-110 group-hover:text-ink" />
+                <span className="text-xs font-medium text-ink-muted">Auto-Synced</span>
+              </div>
 
-            <div className="z-10 my-auto bg-white/90 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-hairline bg-panel shrink-0">
-                  <SafeImage
-                    src="/images/creator-maya-lin.jpg"
-                    alt="Maya Lin"
-                    fill
-                    sizes="40px"
-                    className="object-cover object-top"
-                    fallbackLabel="ML"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs font-semibold text-ink truncate">@mayalin</span>
-                    <BadgeCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <div className="z-10 my-auto bg-white/90 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-sm flex items-center justify-between gap-3 transition-transform duration-300 group-hover:-translate-y-0.5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="relative w-10 h-10 rounded-full overflow-hidden border border-hairline bg-panel shrink-0">
+                    <SafeImage
+                      src="/images/creator-maya-lin.jpg"
+                      alt="Maya Lin"
+                      fill
+                      sizes="40px"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      fallbackLabel="ML"
+                    />
                   </div>
-                  <span className="text-[11px] text-ink-muted">420K Followers · Skincare</span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1">
+                      <span className="text-xs font-semibold text-ink truncate">@mayalin</span>
+                      <BadgeCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                    </div>
+                    <span className="text-[11px] text-ink-muted">420K Followers · Skincare</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <div className="text-right">
+                    <p className="text-xs font-tabular font-bold text-ink">6.8%</p>
+                    <p className="text-[10px] text-ink-muted">Eng. Rate</p>
+                  </div>
+                  <div className="text-xs font-tabular font-semibold text-emerald-800">
+                    4.9× ROAS
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="text-right">
-                  <p className="text-xs font-tabular font-bold text-ink">6.8%</p>
-                  <p className="text-[10px] text-ink-muted">Eng. Rate</p>
-                </div>
-                <div className="text-xs font-tabular font-semibold text-emerald-800">
-                  4.9× ROAS
-                </div>
-              </div>
-            </div>
 
-            <div className="z-10">
-              <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
-                Verified Media Kits
-              </h3>
-              <p className="text-sm text-ink-muted">
-                Live audience demographics, engagement authenticity, and past campaign ROI synced
-                automatically.
-              </p>
-            </div>
-          </Link>
-
-          {/* Smart Campaign Briefs */}
-          <Link
-            href="/creator-deals"
-            className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between relative overflow-hidden group hover:shadow-md hover:-translate-y-0.5 transition-all"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-teal-500/10 opacity-50 group-hover:opacity-80 transition-opacity" />
-            <div className="flex justify-between items-start z-10">
-              <ClipboardCheck className="w-5 h-5 text-ink-muted" />
-              <span className="text-xs font-semibold text-emerald-700">Escrow Locked</span>
-            </div>
-
-            <div className="z-10 my-auto bg-white/90 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
-              <div className="flex flex-col gap-1 min-w-0">
-                <span className="text-xs font-semibold text-ink truncate">
-                  Spring Hydration Launch
-                </span>
-                <span className="text-[11px] text-ink-muted">2× Reels · 30d Usage</span>
-              </div>
-              <div className="text-right shrink-0">
-                <span className="text-sm font-tabular font-bold text-ink">$3,400</span>
-                <p className="text-[10px] font-medium text-emerald-700 flex items-center justify-end gap-1">
-                  <Lock className="w-3 h-3" /> Funded
+              <div className="z-10">
+                <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
+                  Verified Media Kits
+                </h3>
+                <p className="text-sm text-ink-muted">
+                  Live audience demographics, engagement authenticity, and past campaign ROI synced
+                  automatically.
                 </p>
               </div>
-            </div>
+            </Link>
+          </StaggerItem>
 
-            <div className="z-10">
-              <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
-                Smart Campaign Briefs
-              </h3>
-              <p className="text-sm text-ink-muted">
-                Clear deliverables, usage rights, and milestone timelines locked in before
-                production begins.
-              </p>
-            </div>
-          </Link>
-        </div>
+          {/* Smart Campaign Briefs */}
+          <StaggerItem>
+            <Link
+              href="/creator-deals"
+              className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between relative overflow-hidden group card-hover-lift"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-teal-500/10 opacity-50 group-hover:opacity-90 transition-opacity duration-500" />
+              <div className="flex justify-between items-start z-10">
+                <ClipboardCheck className="w-5 h-5 text-ink-muted transition-transform duration-300 group-hover:scale-110 group-hover:text-ink" />
+                <span className="text-xs font-semibold text-emerald-700">Escrow Locked</span>
+              </div>
+
+              <div className="z-10 my-auto bg-white/90 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-sm flex items-center justify-between gap-3 transition-transform duration-300 group-hover:-translate-y-0.5">
+                <div className="flex flex-col gap-1 min-w-0">
+                  <span className="text-xs font-semibold text-ink truncate">
+                    Spring Hydration Launch
+                  </span>
+                  <span className="text-[11px] text-ink-muted">2× Reels · 30d Usage</span>
+                </div>
+                <div className="text-right shrink-0">
+                  <span className="text-sm font-tabular font-bold text-ink">$3,400</span>
+                  <p className="text-[10px] font-medium text-emerald-700 flex items-center justify-end gap-1">
+                    <Lock className="w-3 h-3" /> Funded
+                  </p>
+                </div>
+              </div>
+
+              <div className="z-10">
+                <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
+                  Smart Campaign Briefs
+                </h3>
+                <p className="text-sm text-ink-muted">
+                  Clear deliverables, usage rights, and milestone timelines locked in before
+                  production begins.
+                </p>
+              </div>
+            </Link>
+          </StaggerItem>
+        </StaggerGroup>
 
         {/* Full-Width Backdrop with Escrow Approval Glassmorphic Card */}
-        <div className="w-full aspect-[16/10] sm:aspect-[16/9] bg-panel rounded-3xl border border-hairline flex items-center justify-center overflow-hidden relative group">
-          <SafeImage
-            src="/images/collabs-hero-studio.jpg"
-            alt="Collabs minimalist studio workspace"
-            fill
-            sizes="100vw"
-            className="object-cover opacity-80 group-hover:scale-[1.02] transition-transform duration-700"
-            fallbackLabel="Collabs Studio"
-          />
-          <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
-          <div className="relative z-10 w-[440px] max-w-[92%] bg-white/88 backdrop-blur-2xl border border-white/80 rounded-[2rem] p-6 sm:p-8 shadow-[0_48px_96px_-24px_rgba(0,0,0,0.28)] flex flex-col gap-6 sm:gap-7">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="text-xs font-medium text-ink-muted mb-0.5">Collabs Escrow</div>
-                <div className="text-sm font-semibold text-ink">Campaign Milestone Approved</div>
-              </div>
-              <span className="text-xs font-semibold text-emerald-800 whitespace-nowrap">
-                Instant Payout
-              </span>
-            </div>
-
-            <div className="flex items-end justify-between h-20 gap-1.5" aria-hidden="true">
-              {ESCROW_BARS.map((height, idx) => (
-                <div
-                  key={idx}
-                  style={{ height: `${height}%`, animationDelay: `${idx * 0.12}s` }}
-                  className={`w-full rounded-full animate-bar-pulse ${
-                    idx >= 4 && idx <= 6
-                      ? 'bg-gradient-to-t from-purple-500/40 to-purple-600'
-                      : 'bg-gradient-to-t from-blue-500/35 to-blue-500'
-                  }`}
+        <Reveal scale={0.985} y={24}>
+          <div className="w-full aspect-[16/10] sm:aspect-[16/9] bg-panel rounded-3xl border border-hairline flex items-center justify-center overflow-hidden relative group">
+            <ParallaxFrame offset={24} className="absolute -inset-y-8 inset-x-0">
+              <div className="relative w-full h-full">
+                <SafeImage
+                  src="/images/collabs-hero-studio.jpg"
+                  alt="Collabs minimalist studio workspace"
+                  fill
+                  sizes="100vw"
+                  className="object-cover opacity-80 group-hover:scale-[1.03] transition-transform duration-700"
+                  fallbackLabel="Collabs Studio"
                 />
-              ))}
-            </div>
+              </div>
+            </ParallaxFrame>
+            <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
+            <div className="relative z-10 w-[440px] max-w-[92%] bg-white/88 backdrop-blur-2xl border border-white/80 rounded-[2rem] p-6 sm:p-8 shadow-[0_48px_96px_-24px_rgba(0,0,0,0.28)] flex flex-col gap-6 sm:gap-7 transition-transform duration-500 group-hover:-translate-y-1">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-xs font-medium text-ink-muted mb-0.5">Collabs Escrow</div>
+                  <div className="text-sm font-semibold text-ink">Campaign Milestone Approved</div>
+                </div>
+                <span className="text-xs font-semibold text-emerald-800 whitespace-nowrap">
+                  Instant Payout
+                </span>
+              </div>
 
-            <div className="grid grid-cols-3 gap-4 py-1">
-              <div>
-                <div className="text-[11px] text-ink-muted font-medium">Payout Speed</div>
-                <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
-                  &lt; 2 <span className="text-xs font-medium text-ink-muted">min</span>
-                </div>
+              <div className="flex items-end justify-between h-20 gap-1.5" aria-hidden="true">
+                {ESCROW_BARS.map((height, idx) => (
+                  <div
+                    key={idx}
+                    style={{ height: `${height}%`, animationDelay: `${idx * 0.12}s` }}
+                    className={`w-full rounded-full animate-bar-pulse ${
+                      idx >= 4 && idx <= 6
+                        ? 'bg-gradient-to-t from-purple-500/40 to-purple-600'
+                        : 'bg-gradient-to-t from-blue-500/35 to-blue-500'
+                    }`}
+                  />
+                ))}
               </div>
-              <div>
-                <div className="text-[11px] text-ink-muted font-medium">Approval</div>
-                <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
-                  98.4<span className="text-xs font-medium text-ink-muted">%</span>
-                </div>
-              </div>
-              <div>
-                <div className="text-[11px] text-ink-muted font-medium">Avg. ROAS</div>
-                <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
-                  4.6<span className="text-xs font-medium text-ink-muted">×</span>
-                </div>
-              </div>
-            </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-5">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-ink truncate">
-                    Solstice Spring Launch
+              <div className="grid grid-cols-3 gap-4 py-1">
+                <div>
+                  <div className="text-[11px] text-ink-muted font-medium">Payout Speed</div>
+                  <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
+                    &lt; 2 <span className="text-xs font-medium text-ink-muted">min</span>
                   </div>
-                  <div className="text-[11px] text-ink-muted truncate">3 Reels · 2 Stories</div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-ink-muted font-medium">Approval</div>
+                  <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
+                    98.4<span className="text-xs font-medium text-ink-muted">%</span>
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-ink-muted font-medium">Avg. ROAS</div>
+                  <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
+                    4.6<span className="text-xs font-medium text-ink-muted">×</span>
+                  </div>
                 </div>
               </div>
-              <div className="text-right shrink-0">
-                <div className="text-xs font-tabular font-bold text-ink">$4,200.00</div>
-                <div className="text-[10px] font-semibold text-emerald-700">
-                  Released to Creator
+
+              <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-ink truncate">
+                      Solstice Spring Launch
+                    </div>
+                    <div className="text-[11px] text-ink-muted truncate">3 Reels · 2 Stories</div>
+                  </div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="text-xs font-tabular font-bold text-ink">$4,200.00</div>
+                  <div className="text-[10px] font-semibold text-emerald-700">
+                    Released to Creator
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* FOR CREATORS MODULE */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-28 sm:mb-36" id="for-creators">
-        <div className="flex items-center gap-4 mb-8">
+        <Reveal y={12} className="flex items-center gap-4 mb-8">
           <span className="text-xs font-semibold tracking-[0.08em] text-ink">For Creators</span>
           <div className="h-px bg-hairline flex-grow" />
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
           <div className="lg:col-span-5">
             <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-ink headline-balance">
               Land better brand deals, get paid without chasing
@@ -598,105 +702,117 @@ export function HomeView() {
               guaranteed escrow payouts the moment your content goes live.
             </p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          <div className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between">
-            <div className="flex justify-between items-start">
-              <ReceiptText className="w-5 h-5 text-ink-muted" />
-              <span className="text-xs font-tabular font-semibold text-ink">Total: $2,800</span>
-            </div>
-            <div className="my-auto py-4 flex flex-wrap gap-2">
-              <span className="bg-panel border border-hairline px-3 py-1.5 rounded-xl text-xs font-medium text-ink">
-                1× Reel · $1,800
-              </span>
-              <span className="bg-panel border border-hairline px-3 py-1.5 rounded-xl text-xs font-medium text-ink">
-                Whitelisting · +$600
-              </span>
-              <span className="bg-panel border border-hairline px-3 py-1.5 rounded-xl text-xs font-medium text-ink-muted">
-                Raw Files · +$400
-              </span>
-            </div>
-            <div>
-              <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
-                Automated Rate &amp; Brief Builder
-              </h3>
-              <p className="text-sm text-ink-muted">
-                Set your deliverables, exclusivity, and whitelisting terms upfront with zero awkward
-                back-and-forth.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between">
-            <div className="flex justify-between items-start">
-              <Wallet className="w-5 h-5 text-ink-muted" />
-              <span className="text-xs font-semibold text-emerald-700">0% Late Invoices</span>
-            </div>
-            <div className="my-auto py-4">
-              <div className="bg-panel border border-hairline rounded-xl p-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs font-medium text-ink shrink-0">
-                  <Check className="w-4 h-4 text-emerald-700" />
-                  <span>Draft Approved</span>
-                </div>
-                <div className="h-px flex-grow bg-emerald-500/40" />
-                <div className="text-xs font-tabular font-semibold text-emerald-700 shrink-0">
-                  $2,800 Paid
-                </div>
+        <StaggerGroup stagger={0.09} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <StaggerItem>
+            <div className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between card-hover-lift">
+              <div className="flex justify-between items-start">
+                <ReceiptText className="w-5 h-5 text-ink-muted" />
+                <span className="text-xs font-tabular font-semibold text-ink">Total: $2,800</span>
+              </div>
+              <div className="my-auto py-4 flex flex-wrap gap-2">
+                <span className="bg-panel border border-hairline px-3 py-1.5 rounded-xl text-xs font-medium text-ink transition-transform hover:-translate-y-0.5">
+                  1× Reel · $1,800
+                </span>
+                <span className="bg-panel border border-hairline px-3 py-1.5 rounded-xl text-xs font-medium text-ink transition-transform hover:-translate-y-0.5">
+                  Whitelisting · +$600
+                </span>
+                <span className="bg-panel border border-hairline px-3 py-1.5 rounded-xl text-xs font-medium text-ink-muted transition-transform hover:-translate-y-0.5">
+                  Raw Files · +$400
+                </span>
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
+                  Automated Rate &amp; Brief Builder
+                </h3>
+                <p className="text-sm text-ink-muted">
+                  Set your deliverables, exclusivity, and whitelisting terms upfront with zero awkward
+                  back-and-forth.
+                </p>
               </div>
             </div>
-            <div>
-              <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
-                Guaranteed Escrow Payouts
-              </h3>
-              <p className="text-sm text-ink-muted">
-                Brands fund milestones before you film. Funds release directly to your bank or card
-                in minutes.
-              </p>
-            </div>
-          </div>
-        </div>
+          </StaggerItem>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-          <Link
-            href="/media-kit-builder"
-            className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 transition-colors"
-          >
-            <IdCard className="w-5 h-5 text-ink" />
-            <span className="font-medium text-sm text-ink">Media Kits</span>
-          </Link>
-          <Link
-            href="/collab-flow"
-            className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 transition-colors"
-          >
-            <FileText className="w-5 h-5 text-ink" />
-            <span className="font-medium text-sm text-ink">Active Collab Flow</span>
-          </Link>
-          <Link
-            href="/for-creators"
-            className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 transition-colors"
-          >
-            <Scale className="w-5 h-5 text-ink" />
-            <span className="font-medium text-sm text-ink">Usage Rights</span>
-          </Link>
-          <Link
-            href="/payouts"
-            className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 transition-colors"
-          >
-            <ReceiptText className="w-5 h-5 text-ink" />
-            <span className="font-medium text-sm text-ink">Tax &amp; 1099s</span>
-          </Link>
-        </div>
+          <StaggerItem>
+            <div className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between card-hover-lift">
+              <div className="flex justify-between items-start">
+                <Wallet className="w-5 h-5 text-ink-muted" />
+                <span className="text-xs font-semibold text-emerald-700">0% Late Invoices</span>
+              </div>
+              <div className="my-auto py-4">
+                <div className="bg-panel border border-hairline rounded-xl p-4 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs font-medium text-ink shrink-0">
+                    <Check className="w-4 h-4 text-emerald-700" />
+                    <span>Draft Approved</span>
+                  </div>
+                  <div className="h-px flex-grow bg-emerald-500/40" />
+                  <div className="text-xs font-tabular font-semibold text-emerald-700 shrink-0">
+                    $2,800 Paid
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
+                  Guaranteed Escrow Payouts
+                </h3>
+                <p className="text-sm text-ink-muted">
+                  Brands fund milestones before you film. Funds release directly to your bank or card
+                  in minutes.
+                </p>
+              </div>
+            </div>
+          </StaggerItem>
+        </StaggerGroup>
+
+        <StaggerGroup stagger={0.06} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <StaggerItem>
+            <Link
+              href="/media-kit-builder"
+              className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 card-hover-lift group"
+            >
+              <IdCard className="w-5 h-5 text-ink transition-transform duration-300 group-hover:scale-110" />
+              <span className="font-medium text-sm text-ink">Media Kits</span>
+            </Link>
+          </StaggerItem>
+          <StaggerItem>
+            <Link
+              href="/collab-flow"
+              className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 card-hover-lift group"
+            >
+              <FileText className="w-5 h-5 text-ink transition-transform duration-300 group-hover:scale-110" />
+              <span className="font-medium text-sm text-ink">Active Collab Flow</span>
+            </Link>
+          </StaggerItem>
+          <StaggerItem>
+            <Link
+              href="/for-creators"
+              className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 card-hover-lift group"
+            >
+              <Scale className="w-5 h-5 text-ink transition-transform duration-300 group-hover:scale-110" />
+              <span className="font-medium text-sm text-ink">Usage Rights</span>
+            </Link>
+          </StaggerItem>
+          <StaggerItem>
+            <Link
+              href="/payouts"
+              className="bg-panel rounded-xl p-5 border border-hairline flex flex-col gap-3 items-start hover:bg-surface-variant/60 card-hover-lift group"
+            >
+              <ReceiptText className="w-5 h-5 text-ink transition-transform duration-300 group-hover:scale-110" />
+              <span className="font-medium text-sm text-ink">Tax &amp; 1099s</span>
+            </Link>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* FOR BRANDS MODULE */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-24 sm:mb-32" id="for-brands">
-        <div className="flex items-center gap-4 mb-8">
+        <Reveal y={12} className="flex items-center gap-4 mb-8">
           <span className="text-xs font-semibold tracking-[0.08em] text-ink">For Brands</span>
           <div className="h-px bg-hairline flex-grow" />
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
           <div className="lg:col-span-6">
             <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-ink headline-balance">
               Discover vetted creators and scale what converts
@@ -708,83 +824,96 @@ export function HomeView() {
               approve drafts, and track revenue in real time.
             </p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <StaggerGroup stagger={0.1} className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {/* Direct Brief & Negotiation */}
-          <div className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline min-h-[420px] flex flex-col relative overflow-hidden">
-            <div className="text-xs font-semibold text-ink-muted mb-auto z-10">
-              Direct Brief &amp; Negotiation
-            </div>
-            <div className="z-10 mt-10 bg-panel/90 p-5 sm:p-6 rounded-2xl border border-hairline flex flex-col gap-4">
-              <div className="flex gap-3 items-center">
-                <div className="w-9 h-9 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
-                  <Store className="w-4 h-4" />
-                </div>
-                <div className="bg-card border border-hairline px-4 py-2.5 rounded-2xl rounded-tl-sm text-sm text-ink">
-                  Hi Maya! We&apos;d love 2 TikToks for our spring skincare launch.
-                </div>
+          <StaggerItem>
+            <div className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline min-h-[420px] flex flex-col relative overflow-hidden card-hover-lift">
+              <div className="text-xs font-semibold text-ink-muted mb-auto z-10">
+                Direct Brief &amp; Negotiation
               </div>
-              <div className="flex gap-3 items-center flex-row-reverse">
-                <div className="w-9 h-9 bg-surface-variant text-ink rounded-full flex items-center justify-center shrink-0">
-                  <User className="w-4 h-4" />
-                </div>
-                <div className="bg-ink text-white px-4 py-2.5 rounded-2xl rounded-tr-sm text-sm">
-                  Love the line—rate is $2,800 with 30-day whitelisting included.
-                </div>
-              </div>
+              <StaggerGroup
+                stagger={0.12}
+                className="z-10 mt-10 bg-panel/90 p-5 sm:p-6 rounded-2xl border border-hairline flex flex-col gap-4"
+              >
+                <StaggerItem y={10}>
+                  <div className="flex gap-3 items-center">
+                    <div className="w-9 h-9 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
+                      <Store className="w-4 h-4" />
+                    </div>
+                    <div className="bg-card border border-hairline px-4 py-2.5 rounded-2xl rounded-tl-sm text-sm text-ink">
+                      Hi Maya! We&apos;d love 2 TikToks for our spring skincare launch.
+                    </div>
+                  </div>
+                </StaggerItem>
+                <StaggerItem y={10}>
+                  <div className="flex gap-3 items-center flex-row-reverse">
+                    <div className="w-9 h-9 bg-surface-variant text-ink rounded-full flex items-center justify-center shrink-0">
+                      <User className="w-4 h-4" />
+                    </div>
+                    <div className="bg-ink text-white px-4 py-2.5 rounded-2xl rounded-tr-sm text-sm">
+                      Love the line—rate is $2,800 with 30-day whitelisting included.
+                    </div>
+                  </div>
+                </StaggerItem>
+              </StaggerGroup>
             </div>
-          </div>
+          </StaggerItem>
 
           {/* Campaign Attribution */}
-          <div className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline min-h-[420px] flex flex-col justify-between relative overflow-hidden group">
-            <div className="text-xs font-semibold text-ink-muted z-10">Campaign Attribution</div>
+          <StaggerItem>
+            <div className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline min-h-[420px] flex flex-col justify-between relative overflow-hidden group card-hover-lift">
+              <div className="text-xs font-semibold text-ink-muted z-10">Campaign Attribution</div>
 
-            <div className="flex items-end gap-3 h-40 w-full px-2 sm:px-6 mt-10 mb-6">
-              <div className="w-full bg-surface-variant rounded-t-md h-[32%] group-hover:h-[40%] transition-all duration-500" />
-              <div className="w-full bg-surface-variant rounded-t-md h-[52%] group-hover:h-[62%] transition-all duration-500" />
-              <div className="w-full bg-ink/20 rounded-t-md h-[82%] group-hover:h-[92%] transition-all duration-500 relative">
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-ink text-white text-[10px] font-tabular font-bold px-2.5 py-1 rounded-full whitespace-nowrap">
-                  +312% ROAS
-                </span>
+              <div className="flex items-end gap-3 h-40 w-full px-2 sm:px-6 mt-10 mb-6">
+                <div className="w-full bg-surface-variant rounded-t-md h-[32%] group-hover:h-[40%] transition-all duration-500 ease-out" />
+                <div className="w-full bg-surface-variant rounded-t-md h-[52%] group-hover:h-[62%] transition-all duration-500 ease-out delay-[40ms]" />
+                <div className="w-full bg-ink/20 rounded-t-md h-[82%] group-hover:h-[92%] transition-all duration-500 ease-out delay-[80ms] relative">
+                  <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-ink text-white text-[10px] font-tabular font-bold px-2.5 py-1 rounded-full whitespace-nowrap transition-transform duration-300 group-hover:-translate-y-0.5">
+                    +312% ROAS
+                  </span>
+                </div>
+                <div className="w-full bg-surface-variant rounded-t-md h-[62%] group-hover:h-[70%] transition-all duration-500 ease-out delay-[120ms]" />
+                <div className="w-full bg-surface-variant rounded-t-md h-[42%] group-hover:h-[50%] transition-all duration-500 ease-out delay-[160ms]" />
               </div>
-              <div className="w-full bg-surface-variant rounded-t-md h-[62%] group-hover:h-[70%] transition-all duration-500" />
-              <div className="w-full bg-surface-variant rounded-t-md h-[42%] group-hover:h-[50%] transition-all duration-500" />
-            </div>
 
-            <div className="z-10 bg-panel/90 p-5 sm:p-6 rounded-2xl border border-hairline">
-              <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
-                Live ROI &amp; Reach
-              </h3>
-              <p className="text-sm text-ink-muted">
-                Track UTM clicks, promo code redemptions, and creator-level ROAS across TikTok,
-                Instagram, and YouTube.
-              </p>
+              <div className="z-10 bg-panel/90 p-5 sm:p-6 rounded-2xl border border-hairline">
+                <h3 className="font-display text-xl font-semibold text-ink mb-1.5">
+                  Live ROI &amp; Reach
+                </h3>
+                <p className="text-sm text-ink-muted">
+                  Track UTM clicks, promo code redemptions, and creator-level ROAS across TikTok,
+                  Instagram, and YouTube.
+                </p>
+              </div>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* SIGN OFF */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-16 text-center flex flex-col items-center">
+      <Reveal className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-16 text-center flex flex-col items-center">
         <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-ink max-w-3xl headline-balance mb-8">
           The creator economy, built for both sides
         </h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
-          <Link
-            href="/start-as-creator"
-            className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 transition-colors whitespace-nowrap"
-          >
-            Start as a creator
-          </Link>
+          <MagneticButton strength={0.18}>
+            <Link
+              href="/start-as-creator"
+              className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 hover:shadow-md btn-press whitespace-nowrap"
+            >
+              Start as a creator
+            </Link>
+          </MagneticButton>
           <Link
             href="/hire-creators"
-            className="border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-panel transition-colors whitespace-nowrap"
+            className="border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
           >
             Book a brand demo
           </Link>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }

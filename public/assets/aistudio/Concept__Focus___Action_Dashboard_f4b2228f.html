@@ -1,0 +1,923 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs — Focus &amp; Action Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#111111",
+            "on-primary": "#ffffff",
+            background: "#F7F7F5",
+            card: "#FCFCFB",
+            panel: "#F3F2EF",
+            line: "#E7E7E4",
+            muted: "#6B6B6B"
+          },
+          fontFamily: {
+            sans: ["Geist", "sans-serif"],
+            mono: ["Geist Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      overflow: hidden; white-space: nowrap; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex bg-background text-primary">
+
+  <!-- LEFT APP RAIL (240px) -->
+  <aside class="w-60 shrink-0 bg-card border-r border-line flex flex-col justify-between p-5 min-h-screen sticky top-0">
+    <div class="space-y-7">
+      <!-- Brand -->
+      <div class="flex items-center justify-between px-2">
+        <a href="../9d2d79d231624dedba39704130b64c10/index.html" class="text-[20px] font-bold tracking-tighter text-primary">Collabs</a>
+        <span class="px-2 py-0.5 rounded-full bg-panel border border-line text-[11px] font-mono text-muted">PRO</span>
+      </div>
+
+      <!-- Creator Chip -->
+      <a href="../collabs-creator-view/CreatorProfileForBrands.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-panel border border-line hover:border-zinc-400 transition-colors">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpfuRKiI7Nu7ZXPatxFKug91ANohTyMlJ7SIqR_oEQSilUfD8198fyEVUoCMGaYNyKGjoIObwFsP2pxCSpbLGTQYb_sJka9yBzqZjlkTCoTUW3-2U7rQ9F9nCGhXWEvcLYqKsv1mvbVhcFQpKkfJZ3D_fAlgR_1cJGDuzjir8kK_42LCldtZxYwsPmQ_H-N7g1uGPps7YEOSbEupuFUedrgOwqY12MX0zasmmyWJmzyZ4v_r_GrIa42pdKAtsZuPY" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover shrink-0" data-stitch-original-src="a3ed145fce2cda05===../../images/editorial_creator_maya.jpg">
+        <div class="min-w-0">
+          <div class="text-sm font-semibold truncate">Maya Lin</div>
+          <div class="text-xs font-mono text-muted truncate">@mayalin · 4.95 ★</div>
+        </div>
+      </a>
+
+      <!-- Minimal Nav -->
+      <nav class="space-y-1 text-sm" aria-label="Creator workspace">
+        <button type="button" data-view="deals" class="rail-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-left transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]">dashboard</span>
+            <span>Overview</span>
+          </span>
+        </button>
+        <a href="../collabs-creator-browse/BrowseCampaigns.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-muted hover:text-primary hover:bg-panel font-medium transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]">explore</span>
+            <span>Campaigns</span>
+          </span>
+        </a>
+        <button type="button" data-view="invitations" class="rail-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-muted hover:text-primary hover:bg-panel font-medium text-left transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]">mail</span>
+            <span>Invitations</span>
+          </span>
+          <span id="railInviteBadge" class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">2</span>
+        </button>
+        <button type="button" data-view="applications" class="rail-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-muted hover:text-primary hover:bg-panel font-medium text-left transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            <span>My Applications</span>
+          </span>
+          <span id="railAppBadge" class="text-xs font-mono text-muted">4</span>
+        </button>
+        <button type="button" data-view="saved" class="rail-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-muted hover:text-primary hover:bg-panel font-medium text-left transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]">bookmark</span>
+            <span>Saved Campaigns</span>
+          </span>
+          <span id="railSavedBadge" class="text-xs font-mono text-muted">3</span>
+        </button>
+        <a href="../collabs-creator-earnings/EarningsAndPayouts.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-muted hover:text-primary hover:bg-panel font-medium transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>Payouts</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Utility -->
+    <div class="space-y-2 pt-4 border-t border-line">
+      <a href="../collabs-account-settings/AccountSettings.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-muted hover:text-primary hover:bg-panel transition-colors">
+        <span class="material-symbols-outlined text-[16px]">settings</span>
+        <span>Settings &amp; Stripe</span>
+      </a>
+      <button type="button" id="copyKitBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-panel border border-line hover:border-zinc-400 text-xs font-semibold text-primary transition-colors">
+        <span class="material-symbols-outlined text-[15px]">link</span>
+        <span id="copyKitLabel">Copy Media Kit</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 min-w-0 px-8 py-8 max-w-[1040px] mx-auto space-y-6">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-4">
+      <div>
+        <h1 class="text-[28px] font-semibold tracking-tight text-primary">Good morning, Maya</h1>
+        <p class="text-sm text-muted">1 revision due today · 2 new brand invites waiting.</p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <a href="../collabs-notifications/Notifications.html" aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-card border border-line hover:border-zinc-400 flex items-center justify-center text-primary transition-colors">
+          <span class="material-symbols-outlined text-[19px]">notifications</span>
+          <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-emerald-700 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+        </a>
+        <a href="../collabs-creator-browse/BrowseCampaigns.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-zinc-800 text-on-primary text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[16px]">search</span>
+          <span>Find Campaigns</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 3-NUMBER SUMMARY STRIP -->
+    <section class="grid grid-cols-3 gap-4" aria-label="Key metrics">
+      <div class="bg-card border border-line rounded-2xl p-5 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-medium text-muted">Available to Withdraw</div>
+          <div id="availVal" class="text-[28px] font-semibold tracking-tight tabular-nums mt-1">$4,850</div>
+        </div>
+        <span class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        </span>
+      </div>
+
+      <div class="bg-card border border-line rounded-2xl p-5 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-medium text-muted">Locked in Escrow</div>
+          <div class="text-[28px] font-semibold tracking-tight tabular-nums mt-1">$6,250</div>
+        </div>
+        <span class="w-10 h-10 rounded-xl bg-panel border border-line text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">lock</span>
+        </span>
+      </div>
+
+      <div class="bg-card border border-line rounded-2xl p-5 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-medium text-muted">Active Collabs</div>
+          <div class="text-[28px] font-semibold tracking-tight tabular-nums mt-1">3</div>
+        </div>
+        <span class="w-10 h-10 rounded-xl bg-panel border border-line text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">handshake</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- SINGLE PRIORITY ACTION BANNER -->
+    <section class="bg-primary text-on-primary rounded-2xl px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <span class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-amber-300">schedule</span>
+        </span>
+        <div class="min-w-0">
+          <div class="text-xs font-mono uppercase tracking-wider text-zinc-300">Next Up · Due Today</div>
+          <div class="text-base font-semibold truncate">Solstice Skincare — Upload Draft v3 Revision ($2,400)</div>
+        </div>
+      </div>
+      <button type="button" id="uploadDraftBtn" class="shrink-0 px-5 py-2.5 rounded-full bg-white text-primary hover:bg-zinc-200 text-xs font-semibold transition-colors">
+        Upload Draft
+      </button>
+    </section>
+
+    <div id="actionToast" hidden class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-4 py-3 text-xs font-medium flex items-center justify-between">
+      <span id="actionToastText">Done!</span>
+      <button type="button" id="closeToastBtn" class="text-emerald-800 font-semibold hover:underline">Dismiss</button>
+    </div>
+
+    <!-- CREATOR COLLAB FLOW (END-TO-END PIPELINE) -->
+    <section class="bg-card border border-line rounded-2xl p-4" aria-label="Collaboration workflow">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted font-mono">How Your Collab Flow Works</div>
+        <span class="text-xs text-muted">Click any stage to manage</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <button type="button" data-view="saved" class="flow-step text-left p-3 rounded-xl border border-line bg-panel hover:border-zinc-400 transition-colors">
+          <div class="text-[11px] font-mono text-muted">01 · SAVE</div>
+          <div class="text-sm font-semibold text-primary mt-0.5">Saved Briefs</div>
+          <div id="flowSavedCount" class="text-xs text-muted mt-1">3 bookmarked</div>
+        </button>
+
+        <button type="button" data-view="invitations" class="flow-step text-left p-3 rounded-xl border border-line bg-panel hover:border-zinc-400 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-muted">02 · INVITES</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
+          </div>
+          <div class="text-sm font-semibold text-primary mt-0.5">Brand Invites</div>
+          <div id="flowInviteCount" class="text-xs text-emerald-700 font-medium mt-1">2 pending offers</div>
+        </button>
+
+        <button type="button" data-view="applications" class="flow-step text-left p-3 rounded-xl border border-line bg-panel hover:border-zinc-400 transition-colors">
+          <div class="text-[11px] font-mono text-muted">03 · PITCH</div>
+          <div class="text-sm font-semibold text-primary mt-0.5">Applications</div>
+          <div class="text-xs text-muted mt-1">4 submitted</div>
+        </button>
+
+        <button type="button" data-view="deals" class="flow-step text-left p-3 rounded-xl border border-primary bg-primary text-on-primary transition-colors">
+          <div class="text-[11px] font-mono text-zinc-300">04 · DELIVER</div>
+          <div class="text-sm font-semibold mt-0.5">Active Deals</div>
+          <div class="text-xs text-zinc-300 mt-1">3 in progress</div>
+        </button>
+
+        <a href="../collabs-creator-earnings/EarningsAndPayouts.html" class="text-left p-3 rounded-xl border border-line bg-panel hover:border-zinc-400 transition-colors">
+          <div class="text-[11px] font-mono text-muted">05 · PAID</div>
+          <div class="text-sm font-semibold text-primary mt-0.5">Payouts</div>
+          <div class="text-xs text-emerald-700 font-medium mt-1">$4,850 ready →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2-COLUMN CLEAN WORKSPACE -->
+    <div class="grid grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Tabbed Focus Workspace (8 cols) -->
+      <section class="col-span-12 lg:col-span-8 bg-card border border-line rounded-2xl overflow-hidden">
+        <!-- Workspace Tabs -->
+        <div class="px-6 py-3.5 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-card">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Creator pipeline views">
+            <button type="button" data-view="deals" class="ws-tab px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold transition-colors">
+              Active Deals (3)
+            </button>
+            <button type="button" data-view="invitations" class="ws-tab px-3.5 py-1.5 rounded-full bg-panel text-muted hover:text-primary text-xs font-medium transition-colors">
+              Invitations (<span id="tabInviteCount">2</span>)
+            </button>
+            <button type="button" data-view="applications" class="ws-tab px-3.5 py-1.5 rounded-full bg-panel text-muted hover:text-primary text-xs font-medium transition-colors">
+              My Applications (4)
+            </button>
+            <button type="button" data-view="saved" class="ws-tab px-3.5 py-1.5 rounded-full bg-panel text-muted hover:text-primary text-xs font-medium transition-colors">
+              Saved (<span id="tabSavedCount">3</span>)
+            </button>
+          </div>
+          <a id="wsContextLink" href="../collabs-creator-deals/CreatorDeals.html" class="text-xs font-medium text-muted hover:text-primary">View all →</a>
+        </div>
+
+        <!-- PANEL 1: ACTIVE DEALS -->
+        <div id="panel-deals" class="divide-y divide-line">
+          <!-- Row 1 -->
+          <div class="px-6 py-4 flex items-center justify-between gap-4 hover:bg-panel/60 transition-colors">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZgDT9v0ffRAmfBUeg4Obdu9okO7P8Xq7w-mnp4SehEEG-DQ6Lz4Hhq98yLHsILYLlLVDpiRwTxBCgVpABrukWqsWuPG_YtzLeB-BKcvbhtaBlY6jYjBEOveFMBD1-rDIX_4Rgx7YF702YlbDRakNpdpxS-EsE1zKEsuXERH6x-GRcmstyfQSml2J6P7TVh9yAv5h3eeA041aepIxDMyek2eWYH4Q189qXSskRS4w7mAIYsveasGgtbr7FWa1cPOCe" alt="Solstice Skincare" class="w-10 h-10 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="ba74af5635c704e2===../../images/editorial_brand_solstice.jpg">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">Solstice Skincare</div>
+                <div class="text-xs text-muted truncate">1x IG Reel · Due Today</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">Revision Due</span>
+              <span class="text-sm font-semibold tabular-nums w-16 text-right">$2,400</span>
+              <a href="../collabs-collab-flow/CollabFlow.html" class="w-8 h-8 rounded-full border border-line bg-card hover:border-zinc-400 flex items-center justify-center text-primary" aria-label="Open Solstice deal">
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="px-6 py-4 flex items-center justify-between gap-4 hover:bg-panel/60 transition-colors">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9dhSqC_NpvN25eatQgNpbg1pozexZ-rR2E24o02OOt0N4pv8I3kAzvLS8lcAE7RiTsWpRBwp4IAw4LDvTTd1Iw6Yh0VN679hjXwM1knTmNCWG2CiL0oVe4iVb20C1mdNufEL6ELM8bpEntAzgu8u0Ajb1pGb1QK_SKzxzKyp6TE07CTAPqxif_qi337EoopsxSwcBTOmX2o56egpRGdwTPdyqudsIJk4lXScyfy-GqwsMAESqKqLvUaA0oY5qbPM" alt="Norden Audio" class="w-10 h-10 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="151c71d61a7d5fd1===../../images/editorial_audio_norden.jpg">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">Norden Audio</div>
+                <div class="text-xs text-muted truncate">YT Short + Reel · Due Jan 3</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="px-2.5 py-1 rounded-full bg-panel border border-line text-primary text-xs font-medium">In Production</span>
+              <span class="text-sm font-semibold tabular-nums w-16 text-right">$3,850</span>
+              <a href="../collabs-collab-flow/CollabFlow.html" class="w-8 h-8 rounded-full border border-line bg-card hover:border-zinc-400 flex items-center justify-center text-primary" aria-label="Open Norden deal">
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="px-6 py-4 flex items-center justify-between gap-4 hover:bg-panel/60 transition-colors">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEs6XChVHxufjMkbTqhj9kGgFrhqkdPivgyNOgAQN4T0DOj3qYeCjVWc_0jJr1zWgVZ3x1F3fLfR56XbPWbiZL23ZVe5Y1lrmigMcKy5SjgD0myKxdXcdQ2mjiNATAIP6pohS_ng_W6yhq3CzZTac_eqlaqLrBaUPbrFPyhXBXma_kiqbOdr9UeMXC6IYVuT4XohDYKxNGAESyV5oqvQvgf1rFGG_7MtS0T2qksBNgbLofijnNbIXkM3tk0FM" alt="Kanso Home" class="w-10 h-10 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="6dd7aa364f97ae72===../../images/editorial_home_kanso.jpg">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">Kanso Home</div>
+                <div class="text-xs text-muted truncate">1x IG Reel · Completed Dec 22</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-xs font-semibold">Paid Out</span>
+              <span class="text-sm font-semibold tabular-nums w-16 text-right">$1,600</span>
+              <a href="../collabs-collab-flow/CollabFlow.html" class="w-8 h-8 rounded-full border border-line bg-card hover:border-zinc-400 flex items-center justify-center text-primary" aria-label="Open Kanso deal">
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: INVITATIONS -->
+        <div id="panel-invitations" hidden class="divide-y divide-line">
+          <div class="px-6 py-4 bg-panel/50 flex items-center justify-between gap-4">
+            <p class="text-xs text-muted">Direct offers from brands with pre-funded escrow. Accepting moves the offer to <strong class="text-primary">Active Deals</strong>.</p>
+          </div>
+
+          <!-- Invite 1 -->
+          <article class="invite-card p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZgDT9v0ffRAmfBUeg4Obdu9okO7P8Xq7w-mnp4SehEEG-DQ6Lz4Hhq98yLHsILYLlLVDpiRwTxBCgVpABrukWqsWuPG_YtzLeB-BKcvbhtaBlY6jYjBEOveFMBD1-rDIX_4Rgx7YF702YlbDRakNpdpxS-EsE1zKEsuXERH6x-GRcmstyfQSml2J6P7TVh9yAv5h3eeA041aepIxDMyek2eWYH4Q189qXSskRS4w7mAIYsveasGgtbr7FWa1cPOCe" alt="Solstice Botanicals" class="w-11 h-11 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="ba74af5635c704e2===../../images/editorial_brand_solstice.jpg">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Escrow Pre-Funded</span>
+                    <span class="font-mono text-[11px] text-muted">INV-8841 · Expires in 48h</span>
+                  </div>
+                  <h3 class="text-sm font-semibold text-primary mt-1.5">Solstice Botanicals — Spring Rituals 2026</h3>
+                  <p class="text-xs text-muted mt-0.5">&#34;We loved your recent morning skincare editorial and would love to book you directly for our Vitamin C Serum launch.&#34;</p>
+                </div>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <div class="font-mono text-lg font-bold text-primary">$3,200</div>
+                <div class="text-[11px] text-muted">2x IG Reels + 3x Stories</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
+              <a href="../collabs-creator-campaign-details/CampaignDetails.html" class="text-xs font-semibold text-primary underline underline-offset-4">Read full brief</a>
+              <div class="invite-actions flex flex-wrap items-center gap-2">
+                <button type="button" class="decline-invite px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-semibold text-muted hover:text-primary">Decline</button>
+                <a href="../collabs-creator-apply/ApplyCampaign.html" class="px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-semibold text-primary">Counteroffer</a>
+                <button type="button" data-brand="Solstice Botanicals" class="accept-invite px-4 py-1.5 rounded-full bg-primary hover:bg-zinc-800 text-xs font-semibold text-on-primary">Accept Invitation</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Invite 2 -->
+          <article class="invite-card p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9dhSqC_NpvN25eatQgNpbg1pozexZ-rR2E24o02OOt0N4pv8I3kAzvLS8lcAE7RiTsWpRBwp4IAw4LDvTTd1Iw6Yh0VN679hjXwM1knTmNCWG2CiL0oVe4iVb20C1mdNufEL6ELM8bpEntAzgu8u0Ajb1pGb1QK_SKzxzKyp6TE07CTAPqxif_qi337EoopsxSwcBTOmX2o56egpRGdwTPdyqudsIJk4lXScyfy-GqwsMAESqKqLvUaA0oY5qbPM" alt="Norden Audio" class="w-11 h-11 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="151c71d61a7d5fd1===../../images/editorial_audio_norden.jpg">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Escrow Pre-Funded</span>
+                    <span class="font-mono text-[11px] text-muted">INV-8815 · Expires in 4 days</span>
+                  </div>
+                  <h3 class="text-sm font-semibold text-primary mt-1.5">Norden Audio — Studio ANC Headphones Unboxing</h3>
+                  <p class="text-xs text-muted mt-0.5">&#34;Looking for a calm desk-setup reel highlighting matte-aluminum build quality and spatial audio mode.&#34;</p>
+                </div>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <div class="font-mono text-lg font-bold text-primary">$2,400</div>
+                <div class="text-[11px] text-muted">1x IG Reel + 1x TikTok</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
+              <a href="../collabs-creator-campaign-details/CampaignDetails.html" class="text-xs font-semibold text-primary underline underline-offset-4">Read full brief</a>
+              <div class="invite-actions flex flex-wrap items-center gap-2">
+                <button type="button" class="decline-invite px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-semibold text-muted hover:text-primary">Decline</button>
+                <a href="../collabs-creator-apply/ApplyCampaign.html" class="px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-semibold text-primary">Counteroffer</a>
+                <button type="button" data-brand="Norden Audio" class="accept-invite px-4 py-1.5 rounded-full bg-primary hover:bg-zinc-800 text-xs font-semibold text-on-primary">Accept Invitation</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- PANEL 3: MY APPLICATIONS -->
+        <div id="panel-applications" hidden class="divide-y divide-line">
+          <div class="px-6 py-3.5 bg-panel/50 flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-card border border-line" role="tablist">
+              <button type="button" data-status="all" class="app-tab px-3 py-1 rounded-full bg-primary text-on-primary text-[11px] font-semibold">All (4)</button>
+              <button type="button" data-status="review" class="app-tab px-3 py-1 rounded-full text-muted hover:text-primary text-[11px] font-medium">Under Review (2)</button>
+              <button type="button" data-status="shortlisted" class="app-tab px-3 py-1 rounded-full text-muted hover:text-primary text-[11px] font-medium">Shortlisted (1)</button>
+              <button type="button" data-status="accepted" class="app-tab px-3 py-1 rounded-full text-muted hover:text-primary text-[11px] font-medium">Accepted (1)</button>
+            </div>
+            <a href="../collabs-creator-browse/BrowseCampaigns.html" class="text-xs font-semibold text-primary hover:underline">+ Pitch new brief</a>
+          </div>
+
+          <article class="app-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-status="shortlisted">
+            <div class="flex items-start gap-3.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZgDT9v0ffRAmfBUeg4Obdu9okO7P8Xq7w-mnp4SehEEG-DQ6Lz4Hhq98yLHsILYLlLVDpiRwTxBCgVpABrukWqsWuPG_YtzLeB-BKcvbhtaBlY6jYjBEOveFMBD1-rDIX_4Rgx7YF702YlbDRakNpdpxS-EsE1zKEsuXERH6x-GRcmstyfQSml2J6P7TVh9yAv5h3eeA041aepIxDMyek2eWYH4Q189qXSskRS4w7mAIYsveasGgtbr7FWa1cPOCe" alt="Solstice Botanicals" class="w-10 h-10 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="ba74af5635c704e2===../../images/editorial_brand_solstice.jpg">
+              <div class="space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold">Shortlisted</span>
+                  <span class="font-mono text-[11px] text-muted">APP-4109 · 2 days ago</span>
+                </div>
+                <div class="text-sm font-semibold text-primary">Solstice Botanicals — Spring Rituals 2026</div>
+                <div class="text-xs text-muted">Proposed <span class="font-mono font-semibold text-primary">$3,200</span> · 2x IG Reels + 3x Stories</div>
+              </div>
+            </div>
+            <a href="../collabs-creator-campaign-details/CampaignDetails.html" class="shrink-0 px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-semibold text-primary">View brief</a>
+          </article>
+
+          <article class="app-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-status="accepted">
+            <div class="flex items-start gap-3.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEs6XChVHxufjMkbTqhj9kGgFrhqkdPivgyNOgAQN4T0DOj3qYeCjVWc_0jJr1zWgVZ3x1F3fLfR56XbPWbiZL23ZVe5Y1lrmigMcKy5SjgD0myKxdXcdQ2mjiNATAIP6pohS_ng_W6yhq3CzZTac_eqlaqLrBaUPbrFPyhXBXma_kiqbOdr9UeMXC6IYVuT4XohDYKxNGAESyV5oqvQvgf1rFGG_7MtS0T2qksBNgbLofijnNbIXkM3tk0FM" alt="Kanso Home" class="w-10 h-10 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="6dd7aa364f97ae72===../../images/editorial_home_kanso.jpg">
+              <div class="space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Accepted · Escrow Funded</span>
+                  <span class="font-mono text-[11px] text-muted">APP-4082 · 5 days ago</span>
+                </div>
+                <div class="text-sm font-semibold text-primary">Kanso Home — Minimalist Ceramic Tableware Drop</div>
+                <div class="text-xs text-muted">Agreed <span class="font-mono font-semibold text-primary">$1,850</span> · 2x TikTok Videos</div>
+              </div>
+            </div>
+            <a href="../collabs-collab-flow/CollabFlow.html" class="shrink-0 px-3.5 py-1.5 rounded-full bg-primary hover:bg-zinc-800 text-xs font-semibold text-on-primary">Open deal</a>
+          </article>
+
+          <article class="app-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-status="review">
+            <div class="flex items-start gap-3.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9dhSqC_NpvN25eatQgNpbg1pozexZ-rR2E24o02OOt0N4pv8I3kAzvLS8lcAE7RiTsWpRBwp4IAw4LDvTTd1Iw6Yh0VN679hjXwM1knTmNCWG2CiL0oVe4iVb20C1mdNufEL6ELM8bpEntAzgu8u0Ajb1pGb1QK_SKzxzKyp6TE07CTAPqxif_qi337EoopsxSwcBTOmX2o56egpRGdwTPdyqudsIJk4lXScyfy-GqwsMAESqKqLvUaA0oY5qbPM" alt="Norden Audio" class="w-10 h-10 rounded-xl object-cover border border-line shrink-0" data-stitch-original-src="151c71d61a7d5fd1===../../images/editorial_audio_norden.jpg">
+              <div class="space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-panel border border-line text-primary text-[11px] font-semibold">Under Review</span>
+                  <span class="font-mono text-[11px] text-muted">APP-4051 · 6 days ago</span>
+                </div>
+                <div class="text-sm font-semibold text-primary">Norden Audio — Desk Setup &amp; ANC Headphones</div>
+                <div class="text-xs text-muted">Proposed <span class="font-mono font-semibold text-primary">$3,200</span> · 1x YT Integration</div>
+              </div>
+            </div>
+            <button type="button" class="withdraw-btn shrink-0 px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-medium text-muted hover:text-primary">Withdraw</button>
+          </article>
+
+          <article class="app-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-status="review">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-sm shrink-0">V</div>
+              <div class="space-y-0.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-panel border border-line text-primary text-[11px] font-semibold">Under Review</span>
+                  <span class="font-mono text-[11px] text-muted">APP-4019 · 1 week ago</span>
+                </div>
+                <div class="text-sm font-semibold text-primary">Vespera Wellness — 3x Raw UGC Hooks</div>
+                <div class="text-xs text-muted">Proposed <span class="font-mono font-semibold text-primary">$1,200</span> · 3x UGC Videos</div>
+              </div>
+            </div>
+            <button type="button" class="withdraw-btn shrink-0 px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-medium text-muted hover:text-primary">Withdraw</button>
+          </article>
+        </div>
+
+        <!-- PANEL 4: SAVED CAMPAIGNS -->
+        <div id="panel-saved" hidden class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-muted">Bookmarked briefs ready to pitch. Applying moves a brief to <strong class="text-primary">My Applications</strong>.</p>
+          </div>
+          <div id="savedList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Saved 1 -->
+            <article class="saved-card rounded-xl border border-line bg-panel/60 p-4 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZgDT9v0ffRAmfBUeg4Obdu9okO7P8Xq7w-mnp4SehEEG-DQ6Lz4Hhq98yLHsILYLlLVDpiRwTxBCgVpABrukWqsWuPG_YtzLeB-BKcvbhtaBlY6jYjBEOveFMBD1-rDIX_4Rgx7YF702YlbDRakNpdpxS-EsE1zKEsuXERH6x-GRcmstyfQSml2J6P7TVh9yAv5h3eeA041aepIxDMyek2eWYH4Q189qXSskRS4w7mAIYsveasGgtbr7FWa1cPOCe" alt="Solstice Botanicals" class="w-9 h-9 rounded-lg object-cover border border-line" data-stitch-original-src="ba74af5635c704e2===../../images/editorial_brand_solstice.jpg">
+                    <div>
+                      <div class="text-xs font-semibold text-primary">Solstice Botanicals</div>
+                      <span class="inline-block px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-semibold">Closes in 3 days</span>
+                    </div>
+                  </div>
+                  <button type="button" class="remove-saved w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Remove bookmark">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">bookmark</span>
+                  </button>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-primary">Spring Rituals 2026 — Serum Launch</h3>
+                  <p class="text-xs text-muted mt-0.5">2x IG Reels + 3x Stories · 60-day usage</p>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-line flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-primary">$2,800 – $3,500</span>
+                <button type="button" data-campaign="solstice" class="open-apply-modal px-3.5 py-1.5 rounded-full bg-primary hover:bg-zinc-800 text-xs font-semibold text-on-primary transition-colors">Apply now</button>
+              </div>
+            </article>
+
+            <!-- Saved 2 -->
+            <article class="saved-card rounded-xl border border-line bg-panel/60 p-4 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9dhSqC_NpvN25eatQgNpbg1pozexZ-rR2E24o02OOt0N4pv8I3kAzvLS8lcAE7RiTsWpRBwp4IAw4LDvTTd1Iw6Yh0VN679hjXwM1knTmNCWG2CiL0oVe4iVb20C1mdNufEL6ELM8bpEntAzgu8u0Ajb1pGb1QK_SKzxzKyp6TE07CTAPqxif_qi337EoopsxSwcBTOmX2o56egpRGdwTPdyqudsIJk4lXScyfy-GqwsMAESqKqLvUaA0oY5qbPM" alt="Norden Audio" class="w-9 h-9 rounded-lg object-cover border border-line" data-stitch-original-src="151c71d61a7d5fd1===../../images/editorial_audio_norden.jpg">
+                    <div>
+                      <div class="text-xs font-semibold text-primary">Norden Audio</div>
+                      <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-semibold">Escrow Funded</span>
+                    </div>
+                  </div>
+                  <button type="button" class="remove-saved w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Remove bookmark">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">bookmark</span>
+                  </button>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-primary">Desk Setup &amp; ANC Studio Headphones</h3>
+                  <p class="text-xs text-muted mt-0.5">1x YouTube Integration · 30-day usage</p>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-line flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-primary">$3,200 fixed</span>
+                <button type="button" data-campaign="norden" class="open-apply-modal px-3.5 py-1.5 rounded-full bg-primary hover:bg-zinc-800 text-xs font-semibold text-on-primary transition-colors">Apply now</button>
+              </div>
+            </article>
+
+            <!-- Saved 3 -->
+            <article class="saved-card rounded-xl border border-line bg-panel/60 p-4 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-card border border-line flex items-center justify-center font-bold text-xs text-primary">A</div>
+                    <div>
+                      <div class="text-xs font-semibold text-primary">Atelier Lumiere</div>
+                      <span class="inline-block px-2 py-0.5 rounded-full bg-card border border-line text-muted text-[10px] font-medium">3 spots left</span>
+                    </div>
+                  </div>
+                  <button type="button" class="remove-saved w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center" aria-label="Remove bookmark">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">bookmark</span>
+                  </button>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-primary">Mineral SPF Travel Edit</h3>
+                  <p class="text-xs text-muted mt-0.5">1x IG Reel + 1x Editorial Carousel</p>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-line flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-primary">$2,000 – $2,600</span>
+                <button type="button" data-campaign="atelier" class="open-apply-modal px-3.5 py-1.5 rounded-full bg-primary hover:bg-zinc-800 text-xs font-semibold text-on-primary transition-colors">Apply now</button>
+              </div>
+            </article>
+          </div>
+          <div id="savedEmpty" hidden class="rounded-xl border border-line bg-panel/40 p-8 text-center space-y-2">
+            <span class="material-symbols-outlined text-[28px] text-muted">bookmark_border</span>
+            <div class="text-sm font-semibold text-primary">No saved campaigns</div>
+            <p class="text-xs text-muted">Browse campaigns to bookmark briefs you want to pitch later.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Quick Payout & Invites (4 cols) -->
+      <aside class="col-span-12 lg:col-span-4 space-y-5">
+        <!-- Quick Payout -->
+        <section class="bg-card border border-line rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">Instant Payout</h2>
+            <span class="text-xs font-medium text-emerald-700">0% Fee</span>
+          </div>
+          <div class="text-[32px] font-semibold tracking-tight tabular-nums" id="payoutCardAmt">$4,850.00</div>
+          <button type="button" id="withdrawNowBtn" class="w-full py-2.5 px-4 rounded-full bg-primary hover:bg-zinc-800 text-on-primary text-xs font-semibold transition-colors">
+            Withdraw to Stripe
+          </button>
+        </section>
+
+        <!-- 2 New Invites Quick-Peek -->
+        <section class="bg-card border border-line rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">New Invitations</h2>
+            <button type="button" data-view="invitations" class="ws-jump text-xs font-medium text-muted hover:text-primary">Open (<span id="sideInviteCount">2</span>)</button>
+          </div>
+          <div class="space-y-2.5">
+            <button type="button" data-view="invitations" class="ws-jump w-full text-left flex items-center justify-between p-3 rounded-xl bg-panel border border-line hover:border-zinc-400 transition-colors">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold truncate">Solstice Botanicals</div>
+                <div class="text-[11px] text-muted">2x IG Reels · 48h left</div>
+              </div>
+              <span class="text-sm font-semibold tabular-nums">$3,200</span>
+            </button>
+            <button type="button" data-view="invitations" class="ws-jump w-full text-left flex items-center justify-between p-3 rounded-xl bg-panel border border-line hover:border-zinc-400 transition-colors">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold truncate">Norden Audio</div>
+                <div class="text-[11px] text-muted">1x IG Reel + TikTok</div>
+              </div>
+              <span class="text-sm font-semibold tabular-nums">$2,400</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- CAMPAIGN APPLY OVERLAY MODAL -->
+  <div id="applyModal" hidden class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-[600px] shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-line flex items-start justify-between gap-4 bg-panel/50">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="applyModalAvatar" class="w-11 h-11 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-line"></div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="applyModalBrand" class="text-xs font-semibold text-primary">Brand</span>
+              <span id="applyModalBadge" class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-semibold">Escrow Funded</span>
+            </div>
+            <h2 id="applyModalTitle" class="text-base font-semibold text-primary mt-0.5 truncate">Campaign Title</h2>
+          </div>
+        </div>
+        <button type="button" id="closeApplyModal" class="w-8 h-8 rounded-full border border-line bg-card hover:border-zinc-400 flex items-center justify-center text-muted hover:text-primary shrink-0" aria-label="Close modal">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Campaign Details Summary -->
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-panel border border-line">
+          <div>
+            <div class="text-[11px] font-mono text-muted uppercase">Budget</div>
+            <div id="applyModalBudget" class="text-xs font-semibold text-primary mt-0.5 font-mono">$3,200</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono text-muted uppercase">Deliverables</div>
+            <div id="applyModalDeliverables" class="text-xs font-semibold text-primary mt-0.5">2x IG Reels</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono text-muted uppercase">Deadline</div>
+            <div id="applyModalDeadline" class="text-xs font-semibold text-primary mt-0.5">Jan 18, 2027</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-primary">Campaign Brief &amp; Requirements</div>
+          <p id="applyModalBrief" class="text-xs text-muted leading-relaxed">Brief details...</p>
+        </div>
+
+        <!-- Quick Apply Form -->
+        <form id="applyModalForm" class="space-y-4 pt-2 border-t border-line">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="applyRateInput" class="block text-xs font-semibold text-primary mb-1">Your Proposed Rate (USD)</label>
+              <input id="applyRateInput" type="text" value="$3,200" class="w-full px-3.5 py-2 rounded-xl border border-line bg-panel/40 text-sm font-mono font-semibold text-primary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div>
+              <label for="applyTurnaround" class="block text-xs font-semibold text-primary mb-1">Draft Turnaround</label>
+              <select id="applyTurnaround" class="w-full px-3.5 py-2 rounded-xl border border-line bg-panel/40 text-xs font-medium text-primary focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option>5 business days after product delivery</option>
+                <option>7 business days after product delivery</option>
+                <option>10 business days after product delivery</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="applyPitchNote" class="block text-xs font-semibold text-primary mb-1">Pitch &amp; Creative Concept</label>
+            <textarea id="applyPitchNote" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-line bg-panel/40 text-xs text-primary leading-relaxed focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary" placeholder="Share your hook idea, filming style, and why your audience fits this brief..."></textarea>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-muted cursor-pointer">
+            <input type="checkbox" checked class="rounded border-line text-primary focus:ring-0">
+            <span>I agree to the usage rights and escrow milestone schedule.</span>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
+            <a href="../collabs-creator-campaign-details/CampaignDetails.html" class="text-xs font-semibold text-primary underline underline-offset-4">Open full brief page →</a>
+            <div class="flex items-center gap-2">
+              <button type="button" id="cancelApplyModal" class="px-4 py-2 rounded-full border border-line bg-card hover:border-zinc-400 text-xs font-semibold text-muted hover:text-primary">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-full bg-primary hover:bg-zinc-800 text-xs font-semibold text-on-primary transition-colors">Submit Application</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="ba74af5635c704e2===../../images/editorial_brand_solstice.jpg|||151c71d61a7d5fd1===../../images/editorial_audio_norden.jpg">
+    const toast = document.getElementById('actionToast');
+    const toastText = document.getElementById('actionToastText');
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.hidden = false;
+    }
+    document.getElementById('closeToastBtn').addEventListener('click', () => { toast.hidden = true; });
+    document.getElementById('copyKitBtn').addEventListener('click', () => {
+      document.getElementById('copyKitLabel').textContent = 'Copied Link!';
+      showToast('Media kit link copied to clipboard.');
+    });
+    document.getElementById('uploadDraftBtn').addEventListener('click', () => {
+      showToast('Draft v3 upload window opened for Solstice Skincare.');
+    });
+    document.getElementById('withdrawNowBtn').addEventListener('click', () => {
+      document.getElementById('availVal').textContent = '$0';
+      document.getElementById('payoutCardAmt').textContent = '$0.00';
+      showToast('Stripe Connect instant transfer of $4,850.00 initiated.');
+    });
+
+    // Unified Workspace View Switcher (Deals, Invitations, Applications, Saved)
+    const panels = {
+      deals: document.getElementById('panel-deals'),
+      invitations: document.getElementById('panel-invitations'),
+      applications: document.getElementById('panel-applications'),
+      saved: document.getElementById('panel-saved')
+    };
+    const contextLinks = {
+      deals: { href: '../collabs-creator-deals/CreatorDeals.html', label: 'View all →' },
+      invitations: { href: '../collabs-creator-invitations/Invitations.html', label: 'Full page →' },
+      applications: { href: '../collabs-creator-applications/MyApplications.html', label: 'Full page →' },
+      saved: { href: '../collabs-creator-saved/SavedCampaigns.html', label: 'Full page →' }
+    };
+    const contextLinkEl = document.getElementById('wsContextLink');
+
+    function switchView(viewName) {
+      if (!panels[viewName]) return;
+      Object.entries(panels).forEach(([k, el]) => {
+        el.hidden = k !== viewName;
+      });
+      // Update workspace tabs
+      document.querySelectorAll('.ws-tab').forEach((tab) => {
+        const active = tab.dataset.view === viewName;
+        tab.classList.toggle('bg-primary', active);
+        tab.classList.toggle('text-on-primary', active);
+        tab.classList.toggle('font-semibold', active);
+        tab.classList.toggle('bg-panel', !active);
+        tab.classList.toggle('text-muted', !active);
+        tab.classList.toggle('font-medium', !active);
+      });
+      // Update left rail nav buttons
+      document.querySelectorAll('.rail-nav-btn').forEach((btn) => {
+        const active = btn.dataset.view === viewName;
+        btn.classList.toggle('bg-primary', active);
+        btn.classList.toggle('text-on-primary', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-muted', !active);
+        btn.classList.toggle('hover:text-primary', !active);
+        btn.classList.toggle('hover:bg-panel', !active);
+        btn.classList.toggle('font-medium', !active);
+      });
+      // Update flow steps
+      document.querySelectorAll('.flow-step').forEach((step) => {
+        const active = step.dataset.view === viewName;
+        step.classList.toggle('bg-primary', active);
+        step.classList.toggle('text-on-primary', active);
+        step.classList.toggle('border-primary', active);
+        step.classList.toggle('bg-panel', !active);
+        step.classList.toggle('border-line', !active);
+        step.querySelectorAll('div').forEach((d) => {
+          if (d.textContent.includes('·')) {
+            d.classList.toggle('text-zinc-300', active);
+            d.classList.toggle('text-muted', !active);
+          }
+        });
+      });
+      if (contextLinks[viewName]) {
+        contextLinkEl.href = contextLinks[viewName].href;
+        contextLinkEl.textContent = contextLinks[viewName].label;
+      }
+    }
+
+    document.querySelectorAll('[data-view]').forEach((el) => {
+      el.addEventListener('click', () => switchView(el.dataset.view));
+    });
+
+    // Invitations actions
+    let pendingInvites = 2;
+    function syncInviteCounts() {
+      document.getElementById('railInviteBadge').textContent = pendingInvites;
+      document.getElementById('tabInviteCount').textContent = pendingInvites;
+      document.getElementById('sideInviteCount').textContent = pendingInvites;
+      document.getElementById('flowInviteCount').textContent = pendingInvites + ' pending offers';
+    }
+    document.querySelectorAll('.accept-invite').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.invite-actions');
+        box.innerHTML = '<span class="px-3 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-semibold">Accepted · Moved to Active Deals</span>';
+        pendingInvites = Math.max(0, pendingInvites - 1);
+        syncInviteCounts();
+        showToast('Invitation from ' + btn.dataset.brand + ' accepted and moved to Active Deals.');
+      });
+    });
+    document.querySelectorAll('.decline-invite').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.invite-actions');
+        box.innerHTML = '<span class="px-3 py-1.5 rounded-full bg-panel border border-line text-muted text-xs font-medium">Declined</span>';
+        pendingInvites = Math.max(0, pendingInvites - 1);
+        syncInviteCounts();
+      });
+    });
+
+    // Applications filter + withdraw
+    const appTabs = document.querySelectorAll('.app-tab');
+    const appRows = document.querySelectorAll('.app-row');
+    appTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const st = tab.dataset.status;
+        appTabs.forEach((t) => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+          t.classList.add('text-muted', 'font-medium');
+        });
+        tab.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+        tab.classList.remove('text-muted', 'font-medium');
+        appRows.forEach((r) => {
+          r.hidden = !(st === 'all' || r.dataset.status === st);
+        });
+      });
+    });
+    document.querySelectorAll('.withdraw-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.textContent = 'Withdrawn';
+        btn.disabled = true;
+        btn.closest('.app-row').classList.add('opacity-60');
+        showToast('Application withdrawn.');
+      });
+    });
+
+    // Saved Campaigns bookmark removal
+    document.querySelectorAll('.remove-saved').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.closest('.saved-card').remove();
+        const remaining = document.querySelectorAll('.saved-card').length;
+        document.getElementById('railSavedBadge').textContent = remaining;
+        document.getElementById('tabSavedCount').textContent = remaining;
+        document.getElementById('flowSavedCount').textContent = remaining + ' bookmarked';
+        document.getElementById('savedEmpty').hidden = remaining > 0;
+        showToast('Removed from Saved Campaigns.');
+      });
+    });
+
+    // Saved Campaigns -> Apply Overlay Modal
+    const campaignData = {
+      solstice: {
+        brand: 'Solstice Botanicals',
+        badge: 'Closes in 3 days',
+        badgeClass: 'px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-semibold',
+        title: 'Spring Rituals 2026 — Serum Launch',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBZgDT9v0ffRAmfBUeg4Obdu9okO7P8Xq7w-mnp4SehEEG-DQ6Lz4Hhq98yLHsILYLlLVDpiRwTxBCgVpABrukWqsWuPG_YtzLeB-BKcvbhtaBlY6jYjBEOveFMBD1-rDIX_4Rgx7YF702YlbDRakNpdpxS-EsE1zKEsuXERH6x-GRcmstyfQSml2J6P7TVh9yAv5h3eeA041aepIxDMyek2eWYH4Q189qXSskRS4w7mAIYsveasGgtbr7FWa1cPOCe',
+        budget: '$2,800 – $3,500',
+        deliverables: '2x IG Reels + 3x Stories',
+        deadline: 'Jan 18, 2027',
+        brief: 'Create an authentic morning skincare routine featuring the new Vitamin C Dew Serum. Natural daylight aesthetic, 60-day paid social usage rights, and raw vertical clips included.',
+        rate: '$3,200',
+        pitch: 'I can film a sunlit morning bathroom routine highlighting the serum texture and 14-day glow results, plus 3 story frames with a direct link sticker.'
+      },
+      norden: {
+        brand: 'Norden Audio',
+        badge: 'Escrow Funded',
+        badgeClass: 'px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-semibold',
+        title: 'Desk Setup & ANC Studio Headphones',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrD9dhSqC_NpvN25eatQgNpbg1pozexZ-rR2E24o02OOt0N4pv8I3kAzvLS8lcAE7RiTsWpRBwp4IAw4LDvTTd1Iw6Yh0VN679hjXwM1knTmNCWG2CiL0oVe4iVb20C1mdNufEL6ELM8bpEntAzgu8u0Ajb1pGb1QK_SKzxzKyp6TE07CTAPqxif_qi337EoopsxSwcBTOmX2o56egpRGdwTPdyqudsIJk4lXScyfy-GqwsMAESqKqLvUaA0oY5qbPM',
+        budget: '$3,200 fixed',
+        deliverables: '1x YouTube Integration',
+        deadline: 'Jan 24, 2027',
+        brief: '60–90 second dedicated mid-roll integration in a calm creative desk setup video. Highlight brushed aluminum build, spatial audio mode, and 40-hour battery life.',
+        rate: '$3,200',
+        pitch: 'I have an upcoming studio desk refresh episode planned for next week—this fits seamlessly into the audio & focus segment.'
+      },
+      atelier: {
+        brand: 'Atelier Lumiere',
+        badge: '3 spots left',
+        badgeClass: 'px-2 py-0.5 rounded-full bg-card border border-line text-muted text-[10px] font-medium',
+        title: 'Mineral SPF Travel Edit',
+        img: null,
+        initial: 'A',
+        budget: '$2,000 – $2,600',
+        deliverables: '1x IG Reel + 1x Carousel',
+        deadline: 'Feb 2, 2027',
+        brief: 'Show how the sheer mineral SPF layers cleanly under makeup during travel. Zero white-cast demonstration in outdoor sunlight required.',
+        rate: '$2,400',
+        pitch: 'I am traveling next weekend and can capture outdoor natural-light application clips showing zero white cast over bare skin and makeup.'
+      }
+    };
+
+    const applyModal = document.getElementById('applyModal');
+    let activeApplyBtn = null;
+    let activeCampaignBrand = '';
+
+    document.querySelectorAll('.open-apply-modal').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = campaignData[btn.dataset.campaign];
+        if (!c) return;
+        activeApplyBtn = btn;
+        activeCampaignBrand = c.brand;
+
+        const avatarEl = document.getElementById('applyModalAvatar');
+        if (c.img) {
+          avatarEl.innerHTML = '<img src="' + c.img + '" alt="' + c.brand + '" class="w-full h-full object-cover" />';
+        } else {
+          avatarEl.textContent = c.initial || c.brand[0];
+        }
+        document.getElementById('applyModalBrand').textContent = c.brand;
+        const badgeEl = document.getElementById('applyModalBadge');
+        badgeEl.textContent = c.badge;
+        badgeEl.className = c.badgeClass;
+        document.getElementById('applyModalTitle').textContent = c.title;
+        document.getElementById('applyModalBudget').textContent = c.budget;
+        document.getElementById('applyModalDeliverables').textContent = c.deliverables;
+        document.getElementById('applyModalDeadline').textContent = c.deadline;
+        document.getElementById('applyModalBrief').textContent = c.brief;
+        document.getElementById('applyRateInput').value = c.rate;
+        document.getElementById('applyPitchNote').value = c.pitch;
+
+        applyModal.hidden = false;
+      });
+    });
+
+    function closeModal() {
+      applyModal.hidden = true;
+    }
+    document.getElementById('closeApplyModal').addEventListener('click', closeModal);
+    document.getElementById('cancelApplyModal').addEventListener('click', closeModal);
+    applyModal.addEventListener('click', (e) => {
+      if (e.target === applyModal) closeModal();
+    });
+
+    document.getElementById('applyModalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeModal();
+      if (activeApplyBtn) {
+        activeApplyBtn.textContent = 'Applied ✓';
+        activeApplyBtn.disabled = true;
+        activeApplyBtn.className = 'px-3.5 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-semibold cursor-default';
+      }
+      const railApp = document.getElementById('railAppBadge');
+      railApp.textContent = String(parseInt(railApp.textContent || '4', 10) + 1);
+      showToast('Application submitted to ' + activeCampaignBrand + '! Track it in My Applications.');
+    });
+  </script>
+
+
+</body></html>

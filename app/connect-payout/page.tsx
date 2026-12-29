@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { PayoutMethod, formatCurrency } from '@/lib/collabs-data';
 import { useCollabs } from '@/components/CollabsProvider';
+import { RoleMismatchGuard } from '@/components/RoleMismatchGuard';
+import { AnimatedCollapse, Reveal } from '@/components/motion/MotionPrimitives';
 
 const RAIL_OPTIONS: Array<{
   type: PayoutMethod['type'];
@@ -16,7 +18,7 @@ const RAIL_OPTIONS: Array<{
 ];
 
 export default function ConnectPayoutPage() {
-  const { addPayoutMethod, ledgerEntries } = useCollabs();
+  const { addPayoutMethod, ledgerEntries, joinedProfile } = useCollabs();
   const [selectedRail, setSelectedRail] = useState<PayoutMethod['type']>('Instant ACH');
   const [holderName, setHolderName] = useState('Maya Lin');
   const [routingNumber, setRoutingNumber] = useState('021000021');
@@ -48,6 +50,16 @@ export default function ConnectPayoutPage() {
     setSaved(true);
   };
 
+  if (joinedProfile?.role === 'brand') {
+    return (
+      <RoleMismatchGuard
+        requiredRole="creator"
+        title="Creator payout rails are for creators"
+        description="Your brand account funds campaigns and approves milestone releases from Billing & Payouts rather than connecting a creator withdrawal bank."
+      />
+    );
+  }
+
   return (
     <div className="pt-12 sm:pt-16 pb-20">
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
@@ -60,7 +72,7 @@ export default function ConnectPayoutPage() {
           </Link>
         </div>
 
-        <div className="mb-10">
+        <Reveal immediate y={16} className="mb-10">
           <span className="text-xs font-semibold tracking-[0.08em] text-ink-muted block mb-3">
             Payout Setup
           </span>
@@ -70,12 +82,13 @@ export default function ConnectPayoutPage() {
           <p className="text-ink-muted">
             Receive 100% of your creator rate with zero platform payout fees.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <Reveal immediate delay={0.08} y={20} className="lg:col-span-7">
           <form
             onSubmit={handleSave}
-            className="lg:col-span-7 bg-card rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6"
+            className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6"
           >
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {RAIL_OPTIONS.map((rail) => {
@@ -148,22 +161,23 @@ export default function ConnectPayoutPage() {
 
             <button
               type="submit"
-              className="bg-ink text-white py-3.5 px-6 rounded-full text-sm font-medium hover:bg-ink/90 transition-colors"
+              className="bg-ink text-white py-3.5 px-6 rounded-full text-sm font-medium hover:bg-ink/90 btn-press"
             >
               Save &amp; Verify Payout Method
             </button>
 
-            {saved && (
+            <AnimatedCollapse open={saved}>
               <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium px-4 py-3 rounded-xl">
                 Payout method connected! Escrow releases will deposit automatically.{' '}
                 <Link href="/payouts" className="underline font-semibold">
                   View Payout Ledger →
                 </Link>
               </div>
-            )}
+            </AnimatedCollapse>
           </form>
+          </Reveal>
 
-          <div className="lg:col-span-5 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-5">
+          <Reveal immediate delay={0.14} y={20} className="lg:col-span-5 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-5">
             <span className="text-xs font-medium text-ink-muted">Escrow Summary</span>
             <div className="bg-card p-5 rounded-2xl border border-hairline flex flex-col gap-3 text-sm">
               <div className="flex justify-between gap-2">
@@ -181,7 +195,7 @@ export default function ConnectPayoutPage() {
                 </span>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

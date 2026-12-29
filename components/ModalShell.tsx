@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PREMIUM_EASE } from './motion/MotionPrimitives';
 
 interface ModalShellProps {
   open: boolean;
@@ -51,15 +52,15 @@ export function ModalShell({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink/40 backdrop-blur-[2px] cursor-default"
+            className="fixed inset-0 bg-ink/40 backdrop-blur-[3px] cursor-default"
           />
           <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.985 }}
+            initial={{ opacity: 0, y: 16, scale: 0.975 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.985 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: 0.26, ease: PREMIUM_EASE }}
             className={cn(
               'relative w-full bg-card border border-hairline rounded-3xl shadow-xl max-h-[90vh] overflow-y-auto',
               maxWidthClass
@@ -81,7 +82,7 @@ export function ModalShell({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="w-9 h-9 rounded-full flex items-center justify-center text-ink-muted hover:text-ink hover:bg-panel transition-colors shrink-0"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-ink-muted hover:text-ink hover:bg-panel btn-press shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>

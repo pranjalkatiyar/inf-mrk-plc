@@ -2,10 +2,19 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { CheckCircle2, Clock, Flag, Star } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { CheckCircle2, Clock, Flag, Lock, Star } from 'lucide-react';
 import { COLLAB_FLOW_STATES } from '@/lib/collabs-data';
 import { useCollabs } from '@/components/CollabsProvider';
 import { ModalShell } from '@/components/ModalShell';
+import { WorkspaceSubNav } from '@/components/WorkspaceSubNav';
+import {
+  AnimatedCollapse,
+  BriefFormSkeleton,
+  PREMIUM_EASE,
+  Reveal,
+  SPRING_SNAPPY,
+} from '@/components/motion/MotionPrimitives';
 
 const ISSUE_OPTIONS = [
   'Out-of-scope request',
@@ -17,10 +26,11 @@ const RATING_TAGS = ['Fast Payout', 'Clear Brief', 'Zero Scope Creep', 'On-Time 
 
 export default function CollabFlowPage() {
   const {
+    hydrated,
+    joinedProfile,
+    openJoinModal,
     collabStep,
     setCollabStep,
-    collabRole,
-    setCollabRole,
     loggedIssues,
     logCollabIssue,
     mutualRatings,
@@ -35,10 +45,12 @@ export default function CollabFlowPage() {
   const [comment, setComment] = useState('');
   const [ratingPublished, setRatingPublished] = useState(false);
 
+  const effectiveRole: 'creator' | 'brand' =
+    joinedProfile?.role === 'brand' ? 'brand' : 'creator';
   const current = COLLAB_FLOW_STATES[collabStep] ?? COLLAB_FLOW_STATES[2];
   const defaultPayout = payoutMethods.find((p) => p.isDefault);
   const ratingTarget =
-    collabRole === 'creator' ? 'Solstice Skincare' : 'Maya Lin (@mayalin)';
+    effectiveRole === 'creator' ? 'Solstice Skincare' : 'Maya Lin (@mayalin)';
 
   const handleAdvance = () => {
     if (collabStep >= COLLAB_FLOW_STATES.length - 1) {
@@ -58,7 +70,7 @@ export default function CollabFlowPage() {
   const handleRatingSubmit = () => {
     submitMutualRating({
       target: ratingTarget,
-      role: collabRole,
+      role: effectiveRole,
       stars,
       tags: selectedTags,
       comment: comment.trim(),
@@ -66,49 +78,86 @@ export default function CollabFlowPage() {
     setRatingPublished(true);
   };
 
+  if (!hydrated) {
+    return (
+      <div className="pt-12 sm:pt-16 pb-20">
+        <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
+          <WorkspaceSubNav />
+          <BriefFormSkeleton />
+        </section>
+      </div>
+    );
+  }
+
+  if (!joinedProfile) {
+    return (
+      <div className="pt-12 sm:pt-16 pb-20">
+        <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
+          <WorkspaceSubNav />
+          <Reveal y={14}>
+            <div className="max-w-xl mx-auto mt-10 bg-card rounded-3xl p-8 sm:p-10 border border-hairline text-center flex flex-col items-center gap-5">
+              <div className="w-12 h-12 rounded-2xl bg-panel border border-hairline flex items-center justify-center text-ink">
+                <Lock className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col gap-2">
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">
+                  Sign in to access Collab Flow
+                </h1>
+                <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                  Track deliverables, escrow protection, issue mediation, and mutual ratings once
+                  you sign in as a creator or brand.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => openJoinModal('creator')}
+                  className="bg-ink text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-ink/90 btn-press whitespace-nowrap"
+                >
+                  Continue as Creator
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openJoinModal('brand')}
+                  className="border border-hairline bg-card text-ink px-5 py-2.5 rounded-full text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
+                >
+                  Continue as Brand
+                </button>
+              </div>
+              <div className="pt-4 border-t border-hairline w-full flex flex-wrap items-center justify-center gap-4 text-xs text-ink-muted">
+                <Link
+                  href="/start-as-creator"
+                  className="hover:text-ink transition-colors nav-link-underline py-0.5"
+                >
+                  New creator? Start here →
+                </Link>
+                <Link
+                  href="/hire-creators"
+                  className="hover:text-ink transition-colors nav-link-underline py-0.5"
+                >
+                  Hiring creators? →
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="pt-12 sm:pt-16 pb-20">
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
-        {/* Perspective Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-hairline">
-          <div className="flex flex-wrap items-center gap-5 text-xs text-ink-muted">
-            <Link href="/creator-deals" className="hover:text-ink transition-colors">
-              Creator Deals
-            </Link>
-            <Link href="/brand-deals" className="hover:text-ink transition-colors">
-              Brand Console
-            </Link>
-            <span className="font-semibold text-ink">Collab Flow</span>
-            <Link href="/payouts" className="hover:text-ink transition-colors">
-              Payouts
-            </Link>
-          </div>
-
-          <div className="flex items-center bg-panel p-1 rounded-full border border-hairline">
-            <button
-              type="button"
-              onClick={() => setCollabRole('creator')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
-                collabRole === 'creator'
-                  ? 'bg-ink text-white'
-                  : 'text-ink-muted hover:text-ink'
-              }`}
-            >
-              Creator View
-            </button>
-            <button
-              type="button"
-              onClick={() => setCollabRole('brand')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
-                collabRole === 'brand'
-                  ? 'bg-ink text-white'
-                  : 'text-ink-muted hover:text-ink'
-              }`}
-            >
-              Brand View
-            </button>
-          </div>
-        </div>
+        {/* Role indicator (locked to signed-in account) */}
+        <WorkspaceSubNav
+          rightSlot={
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-panel border border-hairline text-xs font-semibold text-ink">
+              {effectiveRole === 'creator'
+                ? 'Creator Workspace'
+                : 'Brand Workspace'}
+            </span>
+          }
+        />
 
         {/* DEAL HEADER */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
@@ -132,18 +181,17 @@ export default function CollabFlowPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setIssuePanelOpen((open) => !open)}
-              className="border border-hairline bg-card text-ink px-4 py-2.5 rounded-full text-sm font-medium hover:bg-panel flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            <Link
+              href="/help?dealId=CLB-2094&topic=disputes"
+              className="border border-hairline bg-card text-ink px-4 py-2.5 rounded-full text-sm font-medium hover:bg-panel flex items-center gap-1.5 btn-press whitespace-nowrap"
             >
               <Flag className="w-4 h-4" />
               Report Issue
-            </button>
+            </Link>
             <button
               type="button"
               onClick={handleAdvance}
-              className="bg-ink text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-ink/90 transition-colors whitespace-nowrap"
+              className="bg-ink text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-ink/90 btn-press whitespace-nowrap"
             >
               {collabStep >= 5 ? 'Leave Mutual Rating' : 'Advance to Next State →'}
             </button>
@@ -159,7 +207,7 @@ export default function CollabFlowPage() {
             <span className="text-ink-muted">
               Viewing as:{' '}
               <strong className="text-ink">
-                {collabRole === 'creator'
+                {effectiveRole === 'creator'
                   ? 'Maya Lin (Creator)'
                   : 'Solstice Skincare (Brand)'}
               </strong>
@@ -206,49 +254,59 @@ export default function CollabFlowPage() {
           {/* LEFT 8 COLS */}
           <div className="lg:col-span-8 flex flex-col gap-6">
             {/* Active State Action Card */}
-            <div className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline">
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                <div className="flex items-center gap-3.5">
-                  <span className="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center font-tabular text-sm font-bold shrink-0">
-                    {current.num}
-                  </span>
-                  <div>
-                    <h2 className="font-display text-[22px] font-semibold text-ink">
-                      {current.title}
-                    </h2>
-                    <p className="text-xs text-ink-muted">{current.owner}</p>
-                  </div>
-                </div>
-                <span
-                  className={`text-xs font-semibold ${
-                    current.badgeTone === 'emerald'
-                      ? 'text-emerald-700'
-                      : current.badgeTone === 'amber'
-                        ? 'text-amber-800'
-                        : 'text-ink-muted'
-                  }`}
+            <div className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${collabStep}-${effectiveRole}`}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.24, ease: PREMIUM_EASE }}
                 >
-                  {current.badge}
-                </span>
-              </div>
-
-              <p className="text-sm text-ink-muted leading-relaxed mb-6">{current.desc}</p>
-
-              <div className="bg-panel rounded-2xl p-5 border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div className="text-xs font-semibold text-ink-muted mb-1">Next Action</div>
-                  <div className="text-sm font-medium text-ink">
-                    {collabRole === 'creator' ? current.creatorNext : current.brandNext}
+                  <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <div className="flex items-center gap-3.5">
+                      <span className="w-10 h-10 rounded-full bg-ink text-white flex items-center justify-center font-tabular text-sm font-bold shrink-0">
+                        {current.num}
+                      </span>
+                      <div>
+                        <h2 className="font-display text-[22px] font-semibold text-ink">
+                          {current.title}
+                        </h2>
+                        <p className="text-xs text-ink-muted">{current.owner}</p>
+                      </div>
+                    </div>
+                    <span
+                      className={`text-xs font-semibold ${
+                        current.badgeTone === 'emerald'
+                          ? 'text-emerald-700'
+                          : current.badgeTone === 'amber'
+                            ? 'text-amber-800'
+                            : 'text-ink-muted'
+                      }`}
+                    >
+                      {current.badge}
+                    </span>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleAdvance}
-                  className="bg-ink text-white px-5 py-2.5 rounded-full text-xs font-medium shrink-0 hover:bg-ink/90 transition-colors whitespace-nowrap"
-                >
-                  {collabRole === 'creator' ? current.creatorCta : current.brandCta} →
-                </button>
-              </div>
+
+                  <p className="text-sm text-ink-muted leading-relaxed mb-6">{current.desc}</p>
+
+                  <div className="bg-panel rounded-2xl p-5 border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <div className="text-xs font-semibold text-ink-muted mb-1">Next Action</div>
+                      <div className="text-sm font-medium text-ink">
+                        {effectiveRole === 'creator' ? current.creatorNext : current.brandNext}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAdvance}
+                      className="bg-ink text-white px-5 py-2.5 rounded-full text-xs font-medium shrink-0 hover:bg-ink/90 btn-press whitespace-nowrap"
+                    >
+                      {effectiveRole === 'creator' ? current.creatorCta : current.brandCta} →
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Contracted Deliverables */}
@@ -315,7 +373,7 @@ export default function CollabFlowPage() {
             </div>
 
             {/* Report Issue Panel */}
-            {issuePanelOpen && (
+            <AnimatedCollapse open={issuePanelOpen}>
               <div className="bg-rose-50 border border-rose-200 rounded-3xl p-6">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-semibold text-rose-900">
@@ -339,7 +397,7 @@ export default function CollabFlowPage() {
                       key={issue}
                       type="button"
                       onClick={() => logCollabIssue(issue)}
-                      className="bg-white border border-rose-300 text-rose-900 px-3.5 py-2 rounded-full text-xs font-medium hover:bg-rose-100/60 transition-colors"
+                      className="bg-white border border-rose-300 text-rose-900 px-3.5 py-2 rounded-full text-xs font-medium hover:bg-rose-100/60 btn-press"
                     >
                       {issue}
                     </button>
@@ -351,7 +409,7 @@ export default function CollabFlowPage() {
                   </div>
                 )}
               </div>
-            )}
+            </AnimatedCollapse>
           </div>
 
           {/* RIGHT 4 COLS */}
@@ -394,14 +452,17 @@ export default function CollabFlowPage() {
                 </div>
               </div>
               <Link
-                href="/connect-payout"
+                href={effectiveRole === 'brand' ? '/payouts' : '/connect-payout'}
                 className="text-center border border-hairline bg-card text-ink py-2.5 rounded-full text-xs font-medium hover:bg-canvas transition-colors"
               >
-                Manage Payout Method
+                {effectiveRole === 'brand'
+                  ? 'View Campaign Billing'
+                  : 'Manage Payout Method'}
               </Link>
             </div>
 
-            <div className="bg-card rounded-3xl p-7 border border-hairline flex flex-col gap-4">
+            <Reveal y={14}>
+            <div className="bg-card rounded-3xl p-7 border border-hairline flex flex-col gap-4 card-hover-lift">
               <span className="text-xs font-medium text-ink-muted">Mutual Trust Snapshot</span>
               <div className="flex items-center justify-between text-sm">
                 <div>
@@ -424,6 +485,7 @@ export default function CollabFlowPage() {
                 </div>
               )}
             </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -437,10 +499,13 @@ export default function CollabFlowPage() {
         <div className="flex flex-col gap-5">
           <div className="flex items-center gap-1.5">
             {[1, 2, 3, 4, 5].map((n) => (
-              <button
+              <motion.button
                 key={n}
                 type="button"
                 aria-label={`Rate ${n} stars`}
+                whileHover={{ scale: 1.14 }}
+                whileTap={{ scale: 0.9 }}
+                transition={SPRING_SNAPPY}
                 onClick={() => setStars(n)}
                 className="p-1"
               >
@@ -451,7 +516,7 @@ export default function CollabFlowPage() {
                       : 'text-zinc-300'
                   }`}
                 />
-              </button>
+              </motion.button>
             ))}
             <span className="ml-2 text-xs font-tabular font-semibold text-ink">
               {stars}.0 / 5.0

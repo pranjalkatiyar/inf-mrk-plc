@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   CheckCircle2,
   CreditCard,
@@ -13,6 +14,13 @@ import {
 import { formatCurrency } from '@/lib/collabs-data';
 import { useCollabs } from '@/components/CollabsProvider';
 import { ConnectPayoutModal } from '@/components/ConnectPayoutModal';
+import {
+  AnimatedCollapse,
+  Reveal,
+  SPRING_SNAPPY,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/MotionPrimitives';
 
 const TRUST_PILLARS = [
   {
@@ -37,11 +45,14 @@ const TRUST_PILLARS = [
 
 export default function PayoutsPage() {
   const {
+    joinedProfile,
     ledgerEntries,
     payoutMethods,
     releaseEscrowEntry,
     setDefaultPayoutMethod,
   } = useCollabs();
+  const isBrandUser = joinedProfile?.role === 'brand';
+  const isCreatorUser = joinedProfile?.role === 'creator';
   const [connectOpen, setConnectOpen] = useState(false);
   const [filter, setFilter] = useState<'all' | 'released' | 'locked'>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -63,45 +74,67 @@ export default function PayoutsPage() {
     <div className="pt-14 sm:pt-20 pb-20">
       {/* Hero */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-24 sm:mb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <StaggerGroup
+          immediate
+          stagger={0.08}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+        >
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <span className="text-xs font-semibold tracking-[0.08em] text-ink-muted">
-              Escrow &amp; Payouts
-            </span>
-            <h1 className="font-display text-[clamp(2.6rem,5vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink headline-balance">
-              Escrow-backed payouts in under two minutes
-            </h1>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/connect-payout"
-                className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 transition-colors whitespace-nowrap"
-              >
-                Connect payout method
-              </Link>
-              <Link
-                href="/collab-flow"
-                className="border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-panel transition-colors whitespace-nowrap"
-              >
-                Active collab flow
-              </Link>
-            </div>
+            <StaggerItem y={14}>
+              <span className="text-xs font-semibold tracking-[0.08em] text-ink-muted block">
+                Escrow &amp; Payouts
+              </span>
+            </StaggerItem>
+            <StaggerItem y={20}>
+              <h1 className="font-display text-[clamp(2.6rem,5vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink headline-balance">
+                Escrow-backed payouts in under two minutes
+              </h1>
+            </StaggerItem>
+            <StaggerItem y={16}>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                {isBrandUser ? (
+                  <Link
+                    href="/hire-creators"
+                    className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 btn-press whitespace-nowrap"
+                  >
+                    Launch campaign brief
+                  </Link>
+                ) : (
+                  <Link
+                    href="/connect-payout"
+                    className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 btn-press whitespace-nowrap"
+                  >
+                    Connect payout method
+                  </Link>
+                )}
+                <Link
+                  href="/collab-flow"
+                  className="border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
+                >
+                  Active collab flow
+                </Link>
+              </div>
+            </StaggerItem>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9 lg:pt-10">
+          <StaggerItem y={18} className="lg:col-span-4 lg:col-start-9 lg:pt-10">
             <p className="text-lg leading-[1.6] tracking-[-0.01em] text-ink-muted">
               No net-60 invoices or awkward follow-ups. Brands fund campaign milestones upfront, and
               Collabs releases earnings the moment deliverables are approved.
             </p>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
       </section>
 
       {/* Escrow Ledger Preview */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-20 sm:mb-28">
+        <Reveal scale={0.988} y={20}>
         <div className="bg-panel rounded-3xl p-6 sm:p-10 lg:p-12 border border-hairline">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
             <div>
-              <div className="text-xs font-medium text-ink-muted mb-1">Creator Payout Ledger</div>
+              <div className="text-xs font-medium text-ink-muted mb-1">
+                {isBrandUser ? 'Brand Campaign Funding Ledger' : 'Creator Payout Ledger'}
+              </div>
               <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
                 Recent Milestone Releases
               </h2>
@@ -123,18 +156,28 @@ export default function PayoutsPage() {
                   { id: 'released', label: 'Released' },
                   { id: 'locked', label: 'Escrow Locked' },
                 ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
-                    filter === tab.id ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              ).map((tab) => {
+                const active = filter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setFilter(tab.id)}
+                    className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                      active ? 'text-white' : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="payouts-filter-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-full bg-ink shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="text-xs text-ink-muted font-tabular">
@@ -187,7 +230,7 @@ export default function PayoutsPage() {
                     </div>
                   </button>
 
-                  {isExpanded && (
+                  <AnimatedCollapse open={isExpanded}>
                     <div className="px-5 pb-5 pt-3 border-t border-hairline bg-canvas/40 flex flex-wrap items-center justify-between gap-4 text-xs text-ink-muted">
                       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                         <span>
@@ -203,23 +246,29 @@ export default function PayoutsPage() {
                           Fee: <span className="font-tabular text-ink font-medium">$0.00 (0%)</span>
                         </span>
                       </div>
-                      {entry.status === 'locked' && (
+                      {entry.status === 'locked' && !isCreatorUser && (
                         <button
                           type="button"
                           onClick={() => releaseEscrowEntry(entry.id)}
-                          className="px-4 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-ink/90 transition-colors whitespace-nowrap"
+                          className="px-4 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-ink/90 btn-press whitespace-nowrap"
                         >
                           Approve &amp; release funds
                         </button>
                       )}
+                      {entry.status === 'locked' && isCreatorUser && (
+                        <span className="text-xs font-medium text-amber-800">
+                          Awaiting brand approval
+                        </span>
+                      )}
                     </div>
-                  )}
+                  </AnimatedCollapse>
                 </div>
               );
             })}
           </div>
 
-          {/* Connected Payout Methods Strip */}
+          {/* Connected Payout Methods Strip (creator receiving rails) */}
+          {!isBrandUser && (
           <div className="mt-8 pt-6 border-t border-hairline flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-semibold text-ink">Connected payout rails</span>
@@ -263,28 +312,32 @@ export default function PayoutsPage() {
               ))}
             </div>
           </div>
+          )}
         </div>
+        </Reveal>
       </section>
 
       {/* 3 Trust Pillars */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerGroup stagger={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {TRUST_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div
-                key={pillar.title}
-                className="bg-card rounded-2xl p-8 border border-hairline flex flex-col gap-3"
-              >
-                <Icon className="w-5 h-5 text-ink" strokeWidth={1.75} />
-                <h3 className="font-display text-[20px] font-semibold tracking-tight text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm text-ink-muted leading-relaxed">{pillar.description}</p>
-              </div>
+              <StaggerItem key={pillar.title}>
+                <div className="bg-card rounded-2xl p-8 border border-hairline flex flex-col gap-3 h-full group card-hover-lift">
+                  <Icon
+                    className="w-5 h-5 text-ink transition-transform duration-300 group-hover:scale-110"
+                    strokeWidth={1.75}
+                  />
+                  <h3 className="font-display text-[20px] font-semibold tracking-tight text-ink">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-ink-muted leading-relaxed">{pillar.description}</p>
+                </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </section>
 
       <ConnectPayoutModal open={connectOpen} onClose={() => setConnectOpen(false)} />

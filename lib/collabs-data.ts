@@ -103,6 +103,14 @@ export interface SentBriefRecord {
   sentAt: string;
 }
 
+export interface SyncedChannelMetrics {
+  platform: 'instagram' | 'youtube' | 'tiktok';
+  handle: string;
+  connected: boolean;
+  lastSyncedAt: string;
+  metrics: { label: string; value: string; tone?: 'default' | 'emerald' }[];
+}
+
 export interface JoinedUserProfile {
   role: 'creator' | 'brand';
   name: string;
@@ -110,6 +118,16 @@ export interface JoinedUserProfile {
   handleOrCompany: string;
   niche?: string;
   connectedSocials?: string[];
+  emailVerified?: boolean;
+  verificationStatus?: 'unsubmitted' | 'in_review' | 'approved' | 'rejected';
+  verificationCaseId?: string;
+  igHandle?: string;
+  ytHandle?: string;
+  brandWebsite?: string;
+  brandEin?: string;
+  brandBudget?: string;
+  brandBio?: string;
+  syncedChannels?: SyncedChannelMetrics[];
   joinedAt: string;
 }
 
@@ -250,6 +268,64 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
     startingRate: 4200,
     verified: true,
     platforms: ['YouTube', 'Instagram'],
+  },
+];
+
+export const MARKETPLACE_CREATORS: CreatorProfile[] = [
+  ...INITIAL_CREATORS,
+  {
+    id: 'marcus-vance',
+    initials: 'MV',
+    name: 'Marcus Vance',
+    avatar: '/images/creator-marcus-vance.jpg',
+    niche: 'Food & Lifestyle',
+    nicheLabel: 'Specialty Coffee & Home Rituals',
+    location: 'Chicago',
+    followers: '290K',
+    engagementRate: '5.3%',
+    matchPercent: 91,
+    roas: '4.1x',
+    bio: 'Warm morning espresso routines, pantry staples, and minimalist travel essentials.',
+    deliverableSummary: '2× TikTok + Story Set',
+    startingRate: 2100,
+    verified: true,
+    platforms: ['TikTok', 'Instagram'],
+  },
+  {
+    id: 'chloe-park',
+    initials: 'CP',
+    name: 'Chloe Park',
+    avatar: '/images/creator-chloe-park.jpg',
+    niche: 'Skincare & Beauty',
+    nicheLabel: 'Barrier Care & Quiet Luxury',
+    location: 'Seattle',
+    followers: '340K',
+    engagementRate: '6.4%',
+    matchPercent: 96,
+    roas: '4.6x',
+    bio: 'Dermatologist-inspired product breakdowns and soothing texture-first beauty Reels.',
+    deliverableSummary: '1× IG Reel + 30d Usage',
+    startingRate: 2500,
+    verified: true,
+    platforms: ['Instagram', 'TikTok'],
+  },
+  {
+    id: 'tomas-rivera',
+    initials: 'TR',
+    name: 'Tomas Rivera',
+    avatar: '/images/creator-tomas-rivera.jpg',
+    niche: 'Fitness & Wellness',
+    nicheLabel: 'Hybrid Training & Recovery',
+    location: 'Miami',
+    followers: '245K',
+    engagementRate: '7.1%',
+    matchPercent: 93,
+    roas: '4.5x',
+    bio: 'Strength-and-mobility routines, supplement reviews, and studio recovery guides.',
+    deliverableSummary: '2× TikTok + IG Reel',
+    startingRate: 2250,
+    verified: true,
+    platforms: ['TikTok', 'YouTube', 'Instagram'],
   },
 ];
 

@@ -8,8 +8,10 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2, X } from 'lucide-react';
+import Link from 'next/link';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { ArrowRight, CheckCircle2, LogOut, X } from 'lucide-react';
+import { PREMIUM_EASE, SPRING_SNAPPY } from './motion/MotionPrimitives';
 import {
   BrandBrief,
   CreatorPackage,
@@ -48,6 +50,7 @@ interface PersistedState {
 }
 
 interface CollabsContextValue extends PersistedState {
+  hydrated: boolean;
   openJoinModal: (defaultRole?: 'creator' | 'brand') => void;
   setJoinedProfile: (profile: JoinedUserProfile) => void;
   signOutProfile: () => void;
@@ -422,6 +425,7 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CollabsContextValue>(
     () => ({
       ...state,
+      hydrated,
       openJoinModal,
       setJoinedProfile,
       signOutProfile,
@@ -444,6 +448,7 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       state,
+      hydrated,
       openJoinModal,
       setJoinedProfile,
       signOutProfile,
@@ -467,16 +472,17 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <CollabsContext.Provider value={value}>
-      {children}
+    <MotionConfig reducedMotion="user">
+      <CollabsContext.Provider value={value}>
+        {children}
 
       <ModalShell
         open={joinOpen}
         onClose={() => setJoinOpen(false)}
-        title="Join Collabs"
+        title={state.joinedProfile ? 'Your Account' : 'Join Collabs'}
         subtitle={
           state.joinedProfile
-            ? 'Manage your active workspace profile.'
+            ? 'Go inside your workspace or manage your profile.'
             : 'Start collaborating with vetted creators and modern brands.'
         }
       >
@@ -508,51 +514,103 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
                 <div className="text-xs text-ink-muted">Briefs sent</div>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <Link
+              href="/dashboard"
+              onClick={() => setJoinOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 bg-ink text-white py-3 px-5 rounded-full text-sm font-medium hover:bg-ink/90 btn-press"
+            >
+              <span>
+                Go to {state.joinedProfile.role === 'brand' ? 'Brand' : 'Creator'} Dashboard
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+
+            <div className="grid grid-cols-2 gap-2.5 text-xs font-medium">
+              <Link
+                href="/profile"
+                onClick={() => setJoinOpen(false)}
+                className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-panel border border-hairline text-ink hover:border-ink/40 transition-colors"
+              >
+                <span>My Profile</span>
+                <ArrowRight className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+              </Link>
+              <Link
+                href="/collab-flow"
+                onClick={() => setJoinOpen(false)}
+                className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-panel border border-hairline text-ink hover:border-ink/40 transition-colors"
+              >
+                <span>Collab Flow</span>
+                <ArrowRight className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+              </Link>
+              <Link
+                href="/payouts"
+                onClick={() => setJoinOpen(false)}
+                className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-panel border border-hairline text-ink hover:border-ink/40 transition-colors"
+              >
+                <span>Payouts</span>
+                <ArrowRight className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+              </Link>
+              <Link
+                href="/onboarding/status"
+                onClick={() => setJoinOpen(false)}
+                className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-panel border border-hairline text-ink hover:border-ink/40 transition-colors"
+              >
+                <span>Verification</span>
+                <ArrowRight className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+              </Link>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-hairline">
               <button
                 type="button"
                 onClick={() => {
                   signOutProfile();
                   setJoinOpen(false);
                 }}
-                className="px-5 py-2.5 rounded-full border border-hairline text-sm font-medium text-ink hover:bg-panel transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-hairline text-xs font-medium text-ink-muted hover:text-ink hover:bg-panel transition-colors"
               >
-                Sign out
+                <LogOut className="w-3.5 h-3.5 shrink-0" />
+                <span>Sign out</span>
               </button>
               <button
                 type="button"
                 onClick={() => setJoinOpen(false)}
-                className="px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-ink/90 transition-colors"
+                className="px-4 py-2 rounded-full text-xs font-medium text-ink hover:bg-panel transition-colors"
               >
-                Done
+                Close
               </button>
             </div>
           </div>
         ) : (
           <form onSubmit={handleJoinSubmit} className="flex flex-col gap-5">
-            <div className="grid grid-cols-2 gap-2 p-1 bg-panel rounded-full border border-hairline">
-              <button
-                type="button"
-                onClick={() => setJoinRole('creator')}
-                className={`py-2 px-4 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
-                  joinRole === 'creator'
-                    ? 'bg-ink text-white'
-                    : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                I&apos;m a Creator
-              </button>
-              <button
-                type="button"
-                onClick={() => setJoinRole('brand')}
-                className={`py-2 px-4 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
-                  joinRole === 'brand'
-                    ? 'bg-ink text-white'
-                    : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                I&apos;m a Brand
-              </button>
+            <div className="grid grid-cols-2 gap-1 p-1 bg-panel rounded-full border border-hairline">
+              {(
+                [
+                  { id: 'creator', label: "I'm a Creator" },
+                  { id: 'brand', label: "I'm a Brand" },
+                ] as const
+              ).map((option) => {
+                const active = joinRole === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setJoinRole(option.id)}
+                    className={`relative py-2 px-4 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                      active ? 'text-white' : 'text-ink-muted hover:text-ink'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="join-role-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-full bg-ink shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{option.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -616,28 +674,36 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
       <AnimatePresence>
         {toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-ink text-white px-5 py-3.5 rounded-2xl shadow-lg max-w-md"
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.26, ease: PREMIUM_EASE }}
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-ink text-white px-5 py-3.5 rounded-2xl shadow-[0_20px_48px_-16px_rgba(17,17,17,0.35)] max-w-md"
             role="status"
             aria-live="polite"
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <motion.span
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={SPRING_SNAPPY}
+              className="shrink-0"
+            >
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            </motion.span>
             <span className="text-sm font-medium">{toastMessage}</span>
             <button
               type="button"
               onClick={() => setToastMessage(null)}
               aria-label="Dismiss notification"
-              className="text-white/70 hover:text-white transition-colors ml-1 shrink-0"
+              className="text-white/70 hover:text-white transition-colors ml-1 shrink-0 btn-press"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </motion.div>
         )}
       </AnimatePresence>
-    </CollabsContext.Provider>
+      </CollabsContext.Provider>
+    </MotionConfig>
   );
 }
 

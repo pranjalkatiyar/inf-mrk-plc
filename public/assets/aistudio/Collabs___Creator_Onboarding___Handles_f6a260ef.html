@@ -1,0 +1,273 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs — Creator Onboarding (Handles)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#000000",
+            "on-primary": "#ffffff",
+            "secondary": "#5e5e5e",
+            "on-secondary": "#ffffff",
+            "surface": "#fdf8f8",
+            "on-surface": "#1c1b1b",
+            "on-surface-variant": "#444748",
+            "surface-container": "#f1edec",
+            "surface-container-low": "#f7f3f2",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#747878",
+            "outline-variant": "#c4c7c7",
+            "background": "#F7F7F5"
+          },
+          fontFamily: {
+            "h1": ["Geist", "sans-serif"],
+            "h2": ["Geist", "sans-serif"],
+            "h3": ["Geist", "sans-serif"],
+            "body-md": ["Geist", "sans-serif"],
+            "body-lg": ["Geist", "sans-serif"],
+            "label-caps": ["Geist", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .text-secondary-auralis { color: #6B6B6B; }
+    .bg-panel-auralis { background-color: #F3F2EF; }
+    .bg-card-auralis { background-color: #FCFCFB; }
+    .border-auralis { border-color: #E7E7E4; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-fade-up-1 { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .animate-fade-up-1 { animation: none; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-[15px] overflow-x-hidden">
+
+  <!-- TOP NAVIGATION -->
+  <nav class="fixed top-0 w-full z-50 border-b border-auralis bg-[#F7F7F5]/85 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+      <div class="flex items-center gap-6">
+        <a class="text-[20px] font-bold tracking-tighter text-[#111111]" href="../9d2d79d231624dedba39704130b64c10/index.html">Collabs</a>
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-panel-auralis border border-auralis text-xs font-medium text-secondary-auralis">
+          Creator Onboarding · Step 1 of 2
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="text-xs font-semibold text-secondary-auralis hover:text-[#111111] transition-colors">
+          Skip to Dashboard →
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-[1040px] w-full mx-auto px-8 pt-28 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Form Card -->
+      <section class="lg:col-span-8 bg-card-auralis border border-auralis rounded-3xl p-8 space-y-7 animate-fade-up">
+        <!-- Step Progress -->
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary text-xs font-semibold flex items-center justify-center">1</span>
+            <span class="text-xs font-semibold text-[#111111]">Creator Handles</span>
+            <span class="w-8 h-[1px] bg-auralis"></span>
+            <span class="w-7 h-7 rounded-full bg-panel-auralis border border-auralis text-xs font-semibold text-secondary-auralis flex items-center justify-center">2</span>
+            <span class="text-xs font-medium text-secondary-auralis">Sync Channels</span>
+          </div>
+          <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="text-xs font-medium text-secondary-auralis hover:text-[#111111] underline underline-offset-4">
+            Skip for now
+          </a>
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="text-[32px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#111111]">
+            Add your creator handles
+          </h1>
+          <p class="text-[15px] text-secondary-auralis text-pretty">
+            Enter your Instagram and YouTube handles so brands can verify your reach, engagement, and past collabs in one place.
+          </p>
+        </div>
+
+        <form id="handlesForm" class="space-y-6">
+          <!-- Name & Location -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Creator Name</span>
+              <input id="creatorName" type="text" value="Maya Lin" placeholder="e.g. Maya Lin" class="w-full px-4 py-3 rounded-xl bg-panel-auralis border border-auralis text-sm text-[#111111] focus:bg-card-auralis focus:border-[#111111] focus:ring-0">
+            </label>
+            <label class="block space-y-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Primary Niche</span>
+              <select id="creatorNiche" class="w-full px-4 py-3 rounded-xl bg-panel-auralis border border-auralis text-sm text-[#111111] focus:bg-card-auralis focus:border-[#111111] focus:ring-0">
+                <option value="Skincare &amp; Beauty">Skincare &amp; Beauty</option>
+                <option value="Audio &amp; Tech">Audio &amp; Tech</option>
+                <option value="Home &amp; Design">Home &amp; Design</option>
+                <option value="Travel &amp; Lifestyle">Travel &amp; Lifestyle</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Instagram Handle -->
+          <div class="p-5 rounded-2xl bg-panel-auralis border border-auralis space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-card-auralis border border-auralis flex items-center justify-center text-[#111111]">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-semibold text-[#111111]">Instagram Handle</div>
+                  <div class="text-xs text-secondary-auralis">Required for Reels &amp; Story media kit sync</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-card-auralis border border-auralis text-[11px] font-medium text-secondary-auralis">Recommended</span>
+            </div>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-medium text-secondary-auralis">@</span>
+              <input id="igHandle" type="text" value="mayalin" placeholder="yourhandle" class="w-full pl-9 pr-4 py-3 rounded-xl bg-card-auralis border border-auralis text-sm font-medium text-[#111111] focus:border-[#111111] focus:ring-0">
+            </div>
+            <div class="text-xs text-secondary-auralis">
+              Preview: <span id="igPreview" class="font-medium text-[#111111]">instagram.com/mayalin</span>
+            </div>
+          </div>
+
+          <!-- YouTube Handle -->
+          <div class="p-5 rounded-2xl bg-panel-auralis border border-auralis space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-card-auralis border border-auralis flex items-center justify-center text-[#111111]">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-semibold text-[#111111]">YouTube Channel Handle</div>
+                  <div class="text-xs text-secondary-auralis">For Shorts &amp; long-form brand integrations</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-card-auralis border border-auralis text-[11px] font-medium text-secondary-auralis">Optional</span>
+            </div>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-medium text-secondary-auralis">@</span>
+              <input id="ytHandle" type="text" value="mayalinfilm" placeholder="channelhandle" class="w-full pl-9 pr-4 py-3 rounded-xl bg-card-auralis border border-auralis text-sm font-medium text-[#111111] focus:border-[#111111] focus:ring-0">
+            </div>
+            <div class="text-xs text-secondary-auralis">
+              Preview: <span id="ytPreview" class="font-medium text-[#111111]">youtube.com/@mayalinfilm</span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-card-auralis border border-auralis hover:border-zinc-400 text-sm font-medium text-secondary-auralis hover:text-[#111111] transition-all">
+              Skip for now
+            </a>
+            <a id="continueSyncLink" href="../collabs-creator-onboard-sync/CreatorOnboardSync.html?ig=mayalin&amp;yt=mayalinfilm&amp;name=Maya%20Lin" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-primary hover:bg-zinc-800 text-on-primary text-sm font-semibold transition-all">
+              <span>Continue to Connect &amp; Sync</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Live Card Preview -->
+      <aside class="lg:col-span-4 space-y-5 animate-fade-up-1">
+        <div class="bg-card-auralis border border-auralis rounded-3xl p-6 space-y-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-secondary-auralis">Live Profile Preview</div>
+          <div class="flex items-center gap-3.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpfuRKiI7Nu7ZXPatxFKug91ANohTyMlJ7SIqR_oEQSilUfD8198fyEVUoCMGaYNyKGjoIObwFsP2pxCSpbLGTQYb_sJka9yBzqZjlkTCoTUW3-2U7rQ9F9nCGhXWEvcLYqKsv1mvbVhcFQpKkfJZ3D_fAlgR_1cJGDuzjir8kK_42LCldtZxYwsPmQ_H-N7g1uGPps7YEOSbEupuFUedrgOwqY12MX0zasmmyWJmzyZ4v_r_GrIa42pdKAtsZuPY" alt="Creator Avatar" class="w-14 h-14 rounded-2xl object-cover border border-auralis shrink-0" data-stitch-original-src="a3ed145fce2cda05===../../images/editorial_creator_maya.jpg">
+            <div>
+              <div id="previewName" class="text-base font-semibold text-[#111111]">Maya Lin</div>
+              <div id="previewNiche" class="text-xs text-secondary-auralis">Skincare &amp; Beauty</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-auralis text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-panel-auralis border border-auralis">
+              <span class="inline-flex items-center gap-2 font-medium text-[#111111]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <span id="previewIg">@mayalin</span>
+              </span>
+              <span class="text-secondary-auralis">Next: Sync</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-panel-auralis border border-auralis">
+              <span class="inline-flex items-center gap-2 font-medium text-[#111111]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                <span id="previewYt">@mayalinfilm</span>
+              </span>
+              <span class="text-secondary-auralis">Optional</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-panel-auralis border border-auralis rounded-3xl p-5 space-y-2 text-xs text-secondary-auralis">
+          <div class="flex items-center gap-2 font-semibold text-[#111111]">
+            <span class="material-symbols-outlined text-[16px]">lock</span>
+            <span>Read-only creator verification</span>
+          </div>
+          <p class="text-pretty">
+            Collabs only reads public follower counts and engagement averages. You can skip and connect anytime from your dashboard.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    const creatorName = document.getElementById('creatorName');
+    const creatorNiche = document.getElementById('creatorNiche');
+    const igHandle = document.getElementById('igHandle');
+    const ytHandle = document.getElementById('ytHandle');
+    const igPreview = document.getElementById('igPreview');
+    const ytPreview = document.getElementById('ytPreview');
+    const previewName = document.getElementById('previewName');
+    const previewNiche = document.getElementById('previewNiche');
+    const previewIg = document.getElementById('previewIg');
+    const previewYt = document.getElementById('previewYt');
+    const continueSyncLink = document.getElementById('continueSyncLink');
+
+    function cleanHandle(val, fallback) {
+      const cleaned = val.trim().replace(/^@+/, '');
+      return cleaned || fallback;
+    }
+
+    function updatePreviews() {
+      const ig = cleanHandle(igHandle.value, 'mayalin');
+      const yt = cleanHandle(ytHandle.value, 'mayalinfilm');
+      const name = creatorName.value.trim() || 'Maya Lin';
+      igPreview.textContent = `instagram.com/${ig}`;
+      ytPreview.textContent = `youtube.com/@${yt}`;
+      previewName.textContent = name;
+      previewNiche.textContent = creatorNiche.value;
+      previewIg.textContent = `@${ig}`;
+      previewYt.textContent = `@${yt}`;
+      continueSyncLink.href = `../collabs-creator-onboard-sync/CreatorOnboardSync.html?ig=${encodeURIComponent(ig)}&yt=${encodeURIComponent(yt)}&name=${encodeURIComponent(name)}`;
+    }
+
+    [creatorName, creatorNiche, igHandle, ytHandle].forEach((el) => {
+      el.addEventListener('input', updatePreviews);
+      el.addEventListener('change', updatePreviews);
+    });
+  </script>
+
+
+</body></html>

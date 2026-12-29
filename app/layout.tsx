@@ -4,6 +4,7 @@ import './globals.css';
 import { CollabsProvider } from '@/components/CollabsProvider';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { PageTransition } from '@/components/motion/MotionPrimitives';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -53,7 +54,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col bg-canvas text-ink antialiased" suppressHydrationWarning>
         <CollabsProvider>
           <Navbar />
-          <main className="flex-grow pt-[72px]">{children}</main>
+          <main className="flex-grow pt-[72px]">
+            <PageTransition>{children}</PageTransition>
+          </main>
           <Footer />
         </CollabsProvider>
       </body>

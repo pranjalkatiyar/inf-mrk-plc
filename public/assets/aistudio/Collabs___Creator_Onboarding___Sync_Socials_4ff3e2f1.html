@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collabs — Creator Onboarding (Sync Socials)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#000000",
+            "on-primary": "#ffffff",
+            "secondary": "#5e5e5e",
+            "on-secondary": "#ffffff",
+            "surface": "#fdf8f8",
+            "on-surface": "#1c1b1b",
+            "on-surface-variant": "#444748",
+            "surface-container": "#f1edec",
+            "surface-container-low": "#f7f3f2",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#747878",
+            "outline-variant": "#c4c7c7",
+            "background": "#F7F7F5"
+          },
+          fontFamily: {
+            "h1": ["Geist", "sans-serif"],
+            "h2": ["Geist", "sans-serif"],
+            "h3": ["Geist", "sans-serif"],
+            "body-md": ["Geist", "sans-serif"],
+            "body-lg": ["Geist", "sans-serif"],
+            "label-caps": ["Geist", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .text-secondary-auralis { color: #6B6B6B; }
+    .bg-panel-auralis { background-color: #F3F2EF; }
+    .bg-card-auralis { background-color: #FCFCFB; }
+    .border-auralis { border-color: #E7E7E4; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-spin-once { animation: spinSlow 0.7s linear; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .animate-spin-once { animation: none; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-[15px] overflow-x-hidden">
+
+  <!-- TOP NAVIGATION -->
+  <nav class="fixed top-0 w-full z-50 border-b border-auralis bg-[#F7F7F5]/85 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+      <div class="flex items-center gap-6">
+        <a class="text-[20px] font-bold tracking-tighter text-[#111111]" href="../9d2d79d231624dedba39704130b64c10/index.html">Collabs</a>
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-panel-auralis border border-auralis text-xs font-medium text-secondary-auralis">
+          Creator Onboarding · Step 2 of 2
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="text-xs font-semibold text-secondary-auralis hover:text-[#111111] transition-colors">
+          Skip for now →
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-[920px] w-full mx-auto px-8 pt-28 pb-16">
+    <section class="bg-card-auralis border border-auralis rounded-3xl p-8 space-y-7 animate-fade-up">
+
+      <!-- Step Progress -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="../collabs-creator-onboard-handles/CreatorOnboardHandles.html" class="w-7 h-7 rounded-full bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center">
+            <span class="material-symbols-outlined text-[15px]">check</span>
+          </a>
+          <a href="../collabs-creator-onboard-handles/CreatorOnboardHandles.html" class="text-xs font-medium text-secondary-auralis hover:text-[#111111]">Creator Handles</a>
+          <span class="w-8 h-[1px] bg-auralis"></span>
+          <span class="w-7 h-7 rounded-full bg-primary text-on-primary text-xs font-semibold flex items-center justify-center">2</span>
+          <span class="text-xs font-semibold text-[#111111]">Connect &amp; Sync Socials</span>
+        </div>
+
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="text-xs font-medium text-secondary-auralis hover:text-[#111111] underline underline-offset-4">
+          Skip &amp; finish later
+        </a>
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="text-[32px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#111111]">
+          Connect &amp; sync your channels
+        </h1>
+        <p class="text-[15px] text-secondary-auralis text-pretty">
+          Your Instagram account is connected and synced. You can also connect YouTube now, or skip and finish setup from your dashboard.
+        </p>
+      </div>
+
+      <!-- INSTAGRAM: Connected & Synced UI -->
+      <div class="p-6 rounded-2xl bg-panel-auralis border border-emerald-700/30 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl bg-card-auralis border border-auralis flex items-center justify-center text-[#111111] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-base font-semibold text-[#111111]">Instagram</span>
+                <span id="igHandleDisplay" class="text-sm font-medium text-secondary-auralis">@mayalin</span>
+                <span id="igSyncBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">
+                  <span class="material-symbols-outlined text-[13px]">check_circle</span>
+                  Connected · Synced
+                </span>
+              </div>
+              <div id="igSyncTime" class="text-xs text-secondary-auralis mt-0.5">
+                Last synced just now · Auto-sync enabled for media kit
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="resyncIgBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-card-auralis border border-auralis hover:border-zinc-400 text-xs font-semibold text-[#111111] transition-all self-start sm:self-auto">
+            <span id="resyncIgIcon" class="material-symbols-outlined text-[15px]">sync</span>
+            <span>Re-sync</span>
+          </button>
+        </div>
+
+        <!-- Synced Instagram Metrics Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-card-auralis border border-auralis">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-secondary-auralis">Followers</div>
+            <div class="text-lg font-semibold text-[#111111] tabular-nums mt-0.5">142,400</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-card-auralis border border-auralis">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-secondary-auralis">Engagement</div>
+            <div class="text-lg font-semibold text-emerald-700 tabular-nums mt-0.5">4.8% ER</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-card-auralis border border-auralis">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-secondary-auralis">Avg Reel Views</div>
+            <div class="text-lg font-semibold text-[#111111] tabular-nums mt-0.5">38.4K</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-card-auralis border border-auralis">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-secondary-auralis">Top Audience</div>
+            <div class="text-lg font-semibold text-[#111111] tabular-nums mt-0.5">US · 68%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- YOUTUBE: Connect or Skip -->
+      <div id="ytCard" class="p-6 rounded-2xl bg-panel-auralis border border-auralis space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl bg-card-auralis border border-auralis flex items-center justify-center text-[#111111] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-base font-semibold text-[#111111]">YouTube</span>
+                <span id="ytHandleDisplay" class="text-sm font-medium text-secondary-auralis">@mayalinfilm</span>
+                <span id="ytStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-card-auralis border border-auralis text-[11px] font-medium text-secondary-auralis">
+                  Ready to connect
+                </span>
+              </div>
+              <div id="ytStatusDesc" class="text-xs text-secondary-auralis mt-0.5">
+                Sync Shorts &amp; integration metrics, or skip and connect later.
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="connectYtBtn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-card-auralis border border-auralis hover:border-[#111111] text-xs font-semibold text-[#111111] transition-all self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[15px]">link</span>
+            <span>Connect &amp; Sync YouTube</span>
+          </button>
+        </div>
+
+        <div id="ytMetricsStrip" hidden class="grid grid-cols-3 gap-3 pt-1">
+          <div class="p-3.5 rounded-xl bg-card-auralis border border-auralis">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-secondary-auralis">Subscribers</div>
+            <div class="text-lg font-semibold text-[#111111] tabular-nums mt-0.5">46,200</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-card-auralis border border-auralis">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-secondary-auralis">Avg Engagement</div>
+            <div class="text-lg font-semibold text-emerald-700 tabular-nums mt-0.5">6.1% ER</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-card-auralis border border-auralis">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-secondary-auralis">Avg Short Views</div>
+            <div class="text-lg font-semibold text-[#111111] tabular-nums mt-0.5">52.0K</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions with Explicit Skip -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-auralis">
+        <div class="flex items-center gap-3">
+          <a href="../collabs-creator-onboard-handles/CreatorOnboardHandles.html" class="text-xs font-medium text-secondary-auralis hover:text-[#111111]">
+            ← Back to Handles
+          </a>
+          <span class="text-secondary-auralis">·</span>
+          <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="text-xs font-semibold text-secondary-auralis hover:text-[#111111] underline underline-offset-4">
+            Skip this step
+          </a>
+        </div>
+
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-primary hover:bg-zinc-800 text-on-primary text-sm font-semibold transition-all">
+          <span>Finish &amp; Open Dashboard</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const igParam = params.get('ig');
+    const ytParam = params.get('yt');
+    if (igParam) document.getElementById('igHandleDisplay').textContent = `@${igParam.replace(/^@+/, '')}`;
+    if (ytParam) document.getElementById('ytHandleDisplay').textContent = `@${ytParam.replace(/^@+/, '')}`;
+
+    const resyncIgBtn = document.getElementById('resyncIgBtn');
+    const resyncIgIcon = document.getElementById('resyncIgIcon');
+    const igSyncTime = document.getElementById('igSyncTime');
+
+    resyncIgBtn.addEventListener('click', () => {
+      resyncIgIcon.classList.add('animate-spin-once');
+      igSyncTime.textContent = 'Syncing latest Instagram metrics...';
+      setTimeout(() => {
+        resyncIgIcon.classList.remove('animate-spin-once');
+        igSyncTime.textContent = 'Last synced just now · Auto-sync enabled for media kit';
+      }, 700);
+    });
+
+    const connectYtBtn = document.getElementById('connectYtBtn');
+    const ytCard = document.getElementById('ytCard');
+    const ytStatusBadge = document.getElementById('ytStatusBadge');
+    const ytStatusDesc = document.getElementById('ytStatusDesc');
+    const ytMetricsStrip = document.getElementById('ytMetricsStrip');
+
+    connectYtBtn.addEventListener('click', () => {
+      ytCard.classList.add('border-emerald-700/30');
+      ytStatusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold';
+      ytStatusBadge.innerHTML = '<span class="material-symbols-outlined text-[13px]">check_circle</span> Connected · Synced';
+      ytStatusDesc.textContent = 'Last synced just now · Shorts & integration metrics live';
+      ytMetricsStrip.hidden = false;
+      connectYtBtn.innerHTML = '<span class="material-symbols-outlined text-[15px]">sync</span><span>Synced</span>';
+    });
+  </script>
+</body>
+</html>

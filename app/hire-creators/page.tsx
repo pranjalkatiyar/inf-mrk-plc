@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { NicheCategory, formatCurrency } from '@/lib/collabs-data';
 import { useCollabs } from '@/components/CollabsProvider';
+import { RoleMismatchGuard } from '@/components/RoleMismatchGuard';
+import { AnimatedCollapse, Reveal } from '@/components/motion/MotionPrimitives';
 
 const DELIVERABLE_OPTIONS = ['2× TikTok Videos', '1× IG Reel', '30d Whitelisting'];
 
 export default function HireCreatorsPage() {
-  const { addCampaignBrief } = useCollabs();
+  const { addCampaignBrief, joinedProfile } = useCollabs();
   const [title, setTitle] = useState('Spring Hydration Serum Launch');
   const [niche, setNiche] = useState<Exclude<NicheCategory, 'All Niches'>>('Skincare & Beauty');
   const [budgetInput, setBudgetInput] = useState('2500');
@@ -51,6 +53,16 @@ export default function HireCreatorsPage() {
     setPublished(true);
   };
 
+  if (joinedProfile?.role === 'creator') {
+    return (
+      <RoleMismatchGuard
+        requiredRole="brand"
+        title="Launching briefs is for brands"
+        description="Creator accounts cannot publish campaign briefs or send invites to other creators. Browse open brand briefs to submit your pitch."
+      />
+    );
+  }
+
   return (
     <div className="pt-12 sm:pt-16 pb-20">
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
@@ -63,7 +75,7 @@ export default function HireCreatorsPage() {
           </Link>
         </div>
 
-        <div className="mb-10">
+        <Reveal immediate y={16} className="mb-10">
           <span className="text-xs font-semibold tracking-[0.08em] text-ink-muted block mb-3">
             Brand Campaign Builder
           </span>
@@ -74,13 +86,14 @@ export default function HireCreatorsPage() {
             Define your deliverables, usage rights, and budget per creator. Matched creators receive
             your brief within minutes.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* BRIEF FORM */}
+          <Reveal immediate delay={0.08} y={20} className="lg:col-span-7">
           <form
             onSubmit={handlePublish}
-            className="lg:col-span-7 bg-card rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6"
+            className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6"
           >
             <div className="flex flex-col gap-1.5">
               <label htmlFor="hc-title" className="text-xs font-semibold text-ink-muted">
@@ -187,30 +200,31 @@ export default function HireCreatorsPage() {
             <div className="flex flex-wrap gap-3">
               <button
                 type="submit"
-                className="bg-ink text-white px-6 py-3.5 rounded-full text-sm font-medium hover:bg-ink/90 transition-colors whitespace-nowrap"
+                className="bg-ink text-white px-6 py-3.5 rounded-full text-sm font-medium hover:bg-ink/90 btn-press whitespace-nowrap"
               >
                 Publish Brief &amp; Match Creators
               </button>
               <Link
                 href="/marketplace?tab=creators"
-                className="border border-hairline bg-card text-ink px-6 py-3.5 rounded-full text-sm font-medium hover:bg-panel transition-colors whitespace-nowrap"
+                className="border border-hairline bg-card text-ink px-6 py-3.5 rounded-full text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
               >
                 Browse Vetted Creators
               </Link>
             </div>
 
-            {published && (
+            <AnimatedCollapse open={published}>
               <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium px-4 py-3 rounded-xl">
                 Campaign brief published! 28 matching creators have been notified.{' '}
                 <Link href="/brand-deals" className="underline font-semibold">
                   Review matched creators &amp; ratings →
                 </Link>
               </div>
-            )}
+            </AnimatedCollapse>
           </form>
+          </Reveal>
 
           {/* RIGHT FORECAST PANEL */}
-          <div className="lg:col-span-5 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6">
+          <Reveal immediate delay={0.14} y={20} className="lg:col-span-5 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6">
             <div className="flex justify-between items-center gap-3">
               <span className="text-xs font-medium text-ink-muted">Campaign Forecast</span>
               <span className="text-xs font-semibold text-emerald-700">96% Match Confidence</span>
@@ -250,11 +264,11 @@ export default function HireCreatorsPage() {
 
             <Link
               href="/brand-deals"
-              className="text-sm font-medium text-ink hover:underline underline-offset-4 self-start"
+              className="text-sm font-medium text-ink nav-link-underline py-0.5 self-start"
             >
               Inspect matched creators &amp; delivery ratings →
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

@@ -6,10 +6,16 @@ import { useSearchParams } from 'next/navigation';
 import { BadgeCheck } from 'lucide-react';
 import { formatCurrency } from '@/lib/collabs-data';
 import { useCollabs } from '@/components/CollabsProvider';
+import { RoleMismatchGuard } from '@/components/RoleMismatchGuard';
+import {
+  AnimatedCollapse,
+  BriefFormSkeleton,
+  Reveal,
+} from '@/components/motion/MotionPrimitives';
 
 function PitchBriefContent() {
   const searchParams = useSearchParams();
-  const { briefs, mediaKitProfile, submitPitch, pitches } = useCollabs();
+  const { briefs, mediaKitProfile, submitPitch, pitches, joinedProfile } = useCollabs();
   const briefIdParam = searchParams.get('briefId');
   const brief = briefs.find((b) => b.id === briefIdParam) ?? briefs[0];
   const existing = pitches.find((p) => p.briefId === brief.id);
@@ -38,6 +44,16 @@ function PitchBriefContent() {
     setSent(true);
   };
 
+  if (joinedProfile?.role === 'brand') {
+    return (
+      <RoleMismatchGuard
+        requiredRole="creator"
+        title="Submitting pitches is for creators"
+        description="Brand accounts cannot apply or pitch as creators. Use Brand Console to review incoming creator pitches or publish a new brief."
+      />
+    );
+  }
+
   return (
     <div className="pt-12 sm:pt-16 pb-20">
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
@@ -52,7 +68,7 @@ function PitchBriefContent() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* BRIEF DETAILS */}
-          <div className="lg:col-span-5 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6">
+          <Reveal immediate y={18} className="lg:col-span-5 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6">
             <div className="flex justify-between items-center text-xs gap-3">
               <span className="font-semibold text-ink-muted">{brief.brand}</span>
               <span className="text-emerald-700 font-semibold">{brief.status}</span>
@@ -81,12 +97,13 @@ function PitchBriefContent() {
                 <span className="text-emerald-700 font-medium">Instant upon approval</span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* PITCH FORM */}
+          <Reveal immediate delay={0.1} y={20} className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 bg-card rounded-3xl p-7 sm:p-10 border border-hairline flex flex-col gap-6"
+            className="bg-card rounded-3xl p-7 sm:p-10 border border-hairline flex flex-col gap-6"
           >
             <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
               Submit your pitch
@@ -153,20 +170,21 @@ function PitchBriefContent() {
 
             <button
               type="submit"
-              className="bg-ink text-white py-3.5 px-6 rounded-full text-sm font-medium hover:bg-ink/90 transition-colors"
+              className="bg-ink text-white py-3.5 px-6 rounded-full text-sm font-medium hover:bg-ink/90 btn-press"
             >
               Send Pitch to {brief.brand.split(' ')[0]}
             </button>
 
-            {sent && (
+            <AnimatedCollapse open={sent}>
               <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium px-4 py-3 rounded-xl">
                 Pitch sent! You will be notified as soon as {brief.brand} reviews your concept.{' '}
                 <Link href="/collab-flow" className="underline font-semibold">
                   Preview active collab flow →
                 </Link>
               </div>
-            )}
+            </AnimatedCollapse>
           </form>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -175,13 +193,7 @@ function PitchBriefContent() {
 
 export default function PitchBriefPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="max-w-[1280px] mx-auto px-6 sm:px-8 py-20 text-sm text-ink-muted">
-          Loading brief…
-        </div>
-      }
-    >
+    <Suspense fallback={<BriefFormSkeleton />}>
       <PitchBriefContent />
     </Suspense>
   );

@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { BadgeCheck } from 'lucide-react';
 import { useCollabs } from '@/components/CollabsProvider';
+import { RoleMismatchGuard } from '@/components/RoleMismatchGuard';
 import { SafeImage } from '@/components/SafeImage';
+import { AnimatedCollapse, Reveal } from '@/components/motion/MotionPrimitives';
 
 export default function MediaKitBuilderPage() {
-  const { mediaKitProfile, saveMediaKitProfile } = useCollabs();
+  const { mediaKitProfile, saveMediaKitProfile, joinedProfile } = useCollabs();
   const [displayName, setDisplayName] = useState(mediaKitProfile.displayName);
   const [handle, setHandle] = useState(mediaKitProfile.handle);
   const [taglineLocation, setTaglineLocation] = useState(mediaKitProfile.taglineLocation);
@@ -35,10 +37,20 @@ export default function MediaKitBuilderPage() {
     setSaved(true);
   };
 
+  if (joinedProfile?.role === 'brand') {
+    return (
+      <RoleMismatchGuard
+        requiredRole="creator"
+        title="Media Kit Builder is for creators"
+        description="Creator media kits and rate cards are managed by creator accounts. Use Brand Console to review creator profiles and manage your campaign briefs."
+      />
+    );
+  }
+
   return (
     <div className="pt-12 sm:pt-16 pb-20">
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
-        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <Reveal immediate y={16} className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-semibold tracking-[0.08em] text-ink-muted block mb-3">
               Media Kit Builder
@@ -53,15 +65,15 @@ export default function MediaKitBuilderPage() {
           </div>
           <Link
             href="/marketplace"
-            className="text-sm font-medium text-ink hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            className="text-sm font-medium text-ink nav-link-underline py-0.5 whitespace-nowrap shrink-0"
           >
             Browse Open Briefs →
           </Link>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* EDITOR */}
-          <div className="lg:col-span-5 bg-card rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-5">
+          <Reveal immediate delay={0.08} y={20} className="lg:col-span-5 bg-card rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="mk-input-name" className="text-xs font-semibold text-ink-muted">
                 Display Name
@@ -146,20 +158,20 @@ export default function MediaKitBuilderPage() {
             <button
               type="button"
               onClick={handlePublish}
-              className="bg-ink text-white py-3 px-6 rounded-full text-sm font-medium mt-2 hover:bg-ink/90 transition-colors"
+              className="bg-ink text-white py-3 px-6 rounded-full text-sm font-medium mt-2 hover:bg-ink/90 btn-press"
             >
               Publish Media Kit
             </button>
 
-            {saved && (
+            <AnimatedCollapse open={saved}>
               <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium px-4 py-3 rounded-xl">
                 Media kit published at collabs.io/@{normalizedSlug}
               </div>
-            )}
-          </div>
+            </AnimatedCollapse>
+          </Reveal>
 
           {/* LIVE PREVIEW */}
-          <div className="lg:col-span-7 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6">
+          <Reveal immediate delay={0.14} y={20} className="lg:col-span-7 bg-panel rounded-3xl p-7 sm:p-8 border border-hairline flex flex-col gap-6">
             <div className="flex justify-between items-center text-xs text-ink-muted">
               <span className="font-tabular">collabs.io/@{normalizedSlug}</span>
               <span className="text-emerald-700 font-semibold">Verified Live Stats</span>
@@ -220,7 +232,7 @@ export default function MediaKitBuilderPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

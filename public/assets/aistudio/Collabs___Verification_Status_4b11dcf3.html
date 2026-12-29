@@ -1,0 +1,251 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs | Verification Status</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="33be3e11c5749c9b===../../tailwind.config.js">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffffff',
+        'primary-hover': '#d9d9d9',
+        'on-primary': '#000000',
+        secondary: '#10b981',
+        neutral: '#0f172a',
+        accent: '#3b82f6',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body {
+      background-color: #F7F7F5;
+      color: #111111;
+      font-family: 'Geist', sans-serif;
+    }
+    .font-mono-num {
+      font-family: 'Geist Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="antialiased bg-[#F7F7F5] text-[#111111] min-h-screen flex flex-col">
+  <header class="w-full border-b border-[#E7E7E4] bg-[#F7F7F5]">
+    <div class="max-w-[1280px] mx-auto px-8 h-[72px] flex items-center justify-between">
+      <a href="../collabs-collabstr-landing/CollabstrLanding.html" class="text-[20px] font-bold tracking-tighter text-[#111111]">Collabs</a>
+      <div class="flex items-center gap-4 text-[13px]">
+        <span class="font-mono-num text-[#6B6B6B]">Case #VRF-4821</span>
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="font-medium text-[#111111] hover:text-[#6B6B6B]">Go to Dashboard →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-[640px] bg-[#FCFCFB] border border-[#E7E7E4] rounded-3xl p-8 md:p-10 space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="status-icon-box" class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
+            <span id="status-icon" class="material-symbols-outlined text-[24px]">hourglass_top</span>
+          </div>
+          <div>
+            <h1 id="status-title" class="text-[24px] font-semibold tracking-tight text-[#111111]">Verification in review</h1>
+            <p id="status-sub" class="text-[13px] text-[#6B6B6B]">Estimated review time: under 24 hours</p>
+          </div>
+        </div>
+
+        <!-- Interactive State Preview Toggle -->
+        <div class="inline-flex items-center p-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] self-start">
+          <button type="button" id="btn-pending" class="px-3 py-1 rounded-full text-[12px] font-medium bg-[#111111] text-white">In Review</button>
+          <button type="button" id="btn-approved" class="px-3 py-1 rounded-full text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111]">Approved</button>
+        </div>
+      </div>
+
+      <!-- Verification Checklist -->
+      <div class="divide-y divide-[#E7E7E4] border border-[#E7E7E4] rounded-2xl bg-[#F7F7F5]">
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-emerald-600" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+            <div>
+              <div class="text-[14px] font-medium text-[#111111]">Email address confirmed</div>
+              <div class="text-[12px] text-[#6B6B6B] font-mono-num">maya@atelierlin.co</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-medium">Completed</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-emerald-600" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+            <div>
+              <div class="text-[14px] font-medium text-[#111111]">Social channels &amp; portfolio synced</div>
+              <div class="text-[12px] text-[#6B6B6B] font-mono-num">@mayalin • Instagram &amp; TikTok</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-medium">Completed</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-emerald-600" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+            <div>
+              <div class="text-[14px] font-medium text-[#111111]">Identity &amp; Stripe Connect submitted</div>
+              <div class="text-[12px] text-[#6B6B6B] font-mono-num">Submitted Dec 29, 2026</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-medium">Submitted</span>
+        </div>
+
+        <div class="p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="review-row-icon" class="material-symbols-outlined text-[20px] text-amber-600">pending</span>
+            <div>
+              <div class="text-[14px] font-medium text-[#111111]">Trust &amp; Safety manual review</div>
+              <div id="review-row-desc" class="text-[12px] text-[#6B6B6B]">Verifying engagement authenticity &amp; payout readiness</div>
+            </div>
+          </div>
+          <span id="review-row-badge" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-medium">In Review</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+        <a href="../collabs-profile-editor/ProfileEditor.html" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] hover:border-[#111111] text-[13px] font-medium text-[#111111] transition-colors">
+          Edit Submitted Details
+        </a>
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-[13px] font-medium transition-colors">
+          <span>Continue to Workspace</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const btnPending = document.getElementById('btn-pending');
+    const btnApproved = document.getElementById('btn-approved');
+    const statusIconBox = document.getElementById('status-icon-box');
+    const statusIcon = document.getElementById('status-icon');
+    const statusTitle = document.getElementById('status-title');
+    const statusSub = document.getElementById('status-sub');
+    const reviewRowIcon = document.getElementById('review-row-icon');
+    const reviewRowDesc = document.getElementById('review-row-desc');
+    const reviewRowBadge = document.getElementById('review-row-badge');
+
+    function setState(approved) {
+      btnPending.classList.toggle('bg-[#111111]', !approved);
+      btnPending.classList.toggle('text-white', !approved);
+      btnPending.classList.toggle('text-[#6B6B6B]', approved);
+      btnApproved.classList.toggle('bg-[#111111]', approved);
+      btnApproved.classList.toggle('text-white', approved);
+      btnApproved.classList.toggle('text-[#6B6B6B]', !approved);
+
+      if (approved) {
+        statusIconBox.className = 'w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0';
+        statusIcon.textContent = 'verified';
+        statusTitle.textContent = 'Account verified & active';
+        statusSub.textContent = 'You can now apply to campaigns and receive escrow payouts.';
+        reviewRowIcon.className = 'material-symbols-outlined text-[20px] text-emerald-600';
+        reviewRowIcon.style.fontVariationSettings = "'FILL' 1";
+        reviewRowIcon.textContent = 'check_circle';
+        reviewRowDesc.textContent = 'Approved by Collabs Trust & Safety';
+        reviewRowBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-medium';
+        reviewRowBadge.textContent = 'Approved';
+      } else {
+        statusIconBox.className = 'w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0';
+        statusIcon.textContent = 'hourglass_top';
+        statusTitle.textContent = 'Verification in review';
+        statusSub.textContent = 'Estimated review time: under 24 hours';
+        reviewRowIcon.className = 'material-symbols-outlined text-[20px] text-amber-600';
+        reviewRowIcon.style.fontVariationSettings = "'FILL' 0";
+        reviewRowIcon.textContent = 'pending';
+        reviewRowDesc.textContent = 'Verifying engagement authenticity & payout readiness';
+        reviewRowBadge.className = 'px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-medium';
+        reviewRowBadge.textContent = 'In Review';
+      }
+    }
+
+    btnPending.addEventListener('click', () => setState(false));
+    btnApproved.addEventListener('click', () => setState(true));
+  </script>
+
+
+</body></html>

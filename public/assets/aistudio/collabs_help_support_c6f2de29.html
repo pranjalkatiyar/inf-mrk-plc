@@ -1,0 +1,392 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs | Help &amp; Support</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffffff',
+        'primary-hover': '#d9d9d9',
+        'on-primary': '#000000',
+        secondary: '#10b981',
+        neutral: '#0f172a',
+        accent: '#3b82f6',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .font-mono-geist { font-family: 'Geist Mono', monospace; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-[1024px] flex flex-col text-[14px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP NAVIGATION -->
+  <nav class="w-full border-b border-[#E7E7E4] bg-[#FCFCFB]" aria-label="Primary navigation">
+    <div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[72px]">
+      <div class="flex items-center gap-10">
+        <a class="text-[20px] font-bold tracking-tighter text-[#111111]" href="../collabs-collabstr-landing/CollabstrLanding.html">Collabs</a>
+        <div class="hidden md:flex items-center gap-7">
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-creator-dashboard/CreatorDashboard.html">Creator Dashboard</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-brand-dashboard/BrandDashboard.html">Brand Dashboard</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-search/SearchDirectory.html">Search Directory</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-profile-editor/ProfileEditor.html">Edit Details</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent py-1 transition-colors" href="../collabs-admin-dashboard/AdminDashboard.html">Admin Console</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="../collabs-search/SearchDirectory.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] hover:border-[#111111] text-[12px] font-medium text-[#6B6B6B] hover:text-[#111111] transition-colors">
+          <span class="material-symbols-outlined text-[15px]">search</span>
+          <span>Search</span>
+        </a>
+        <a href="../collabs-notifications/Notifications.html" class="relative w-9 h-9 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] hover:border-[#111111] flex items-center justify-center text-[#111111] transition-colors" aria-label="Notifications">
+          <span class="material-symbols-outlined text-[18px]">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#111111]"></span>
+        </a>
+        <a href="../collabs-profile-editor/ProfileEditor.html" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] hover:border-[#111111] transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5bF968qs-OOH_x-fc_l1MmxZnqAYCasf0DcVRi5HAlRUSYoRCMf1o77B8e2_YnjuS2AzhbiX0d5ajtERK2iNG-whcZaXs_J-fwaEmL2CxoFYA-MT5WbRy8QM0p6nkeVTaaGUg3pGQyY0bdrCJgBswf8JZ4Hsoik9FhxQ5IVLYUXGmjv5EuKxGjxgTk8740nI_yTLm16CtT1FWm6A5icj3g1tzVon5j9RfNiyBm25y8xzhV_InDYEAGFWX5sqvU44" alt="Maya Lin" class="w-6 h-6 rounded-full object-cover">
+          <span class="text-[12px] font-semibold text-[#111111]">@mayalin</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SHARED ACCOUNT SUB-NAV -->
+  <div class="border-b border-[#E7E7E4] bg-[#F7F7F5]">
+    <div class="max-w-[1280px] mx-auto px-8 flex items-center gap-6 overflow-x-auto">
+      <a href="../collabs-creator-view/CreatorProfileForBrands.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Profile</a>
+      <a href="../collabs-profile-editor/ProfileEditor.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Edit profile</a>
+      <a href="../collabs-notifications/Notifications.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Notifications</a>
+      <a href="../collabs-account-settings/AccountSettings.html" class="py-3 text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111] border-b-2 border-transparent whitespace-nowrap">Account settings</a>
+      <a href="HelpAndSupport.html" class="py-3 text-[13px] font-semibold text-[#111111] border-b-2 border-[#111111] whitespace-nowrap">Help &amp; support</a>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 py-8 space-y-8">
+
+    <!-- PAGE HEADER + SEARCH -->
+    <header class="rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-[28px] font-bold tracking-tight text-[#111111]">Help &amp; Support</h1>
+          <p class="text-[13px] text-[#6B6B6B] mt-1">Search escrow policies, campaign workflows, or open a ticket with our trust &amp; safety team.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[12px] font-semibold self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
+          <span>Avg. response under 2 hrs</span>
+        </span>
+      </div>
+
+      <div class="relative">
+        <span class="material-symbols-outlined text-[20px] text-[#6B6B6B] absolute left-4 top-1/2 -translate-y-1/2">search</span>
+        <input id="faqSearch" type="text" placeholder="Search guides, payout rules, escrow timelines, or dispute policies..." class="w-full rounded-full border border-[#D8D8D4] bg-[#F7F7F5] pl-11 pr-5 py-3 text-[14px] text-[#111111] placeholder:text-[#6B6B6B] focus:bg-white focus:border-[#111111] focus:ring-0">
+      </div>
+
+      <!-- 4 CATEGORY PILLS -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <button type="button" data-cat="all" class="cat-card text-left p-3.5 rounded-xl border border-[#111111] bg-[#111111] text-white transition-colors">
+          <div class="text-[13px] font-semibold">All Topics</div>
+          <div class="text-[11px] opacity-80 mt-0.5">Browse full knowledge base</div>
+        </button>
+        <button type="button" data-cat="payouts" class="cat-card text-left p-3.5 rounded-xl border border-[#E7E7E4] bg-[#F7F7F5] hover:border-[#111111] text-[#111111] transition-colors">
+          <div class="text-[13px] font-semibold">Payouts &amp; Escrow</div>
+          <div class="text-[11px] text-[#6B6B6B] mt-0.5">Stripe transfers &amp; W-9 forms</div>
+        </button>
+        <button type="button" data-cat="campaigns" class="cat-card text-left p-3.5 rounded-xl border border-[#E7E7E4] bg-[#F7F7F5] hover:border-[#111111] text-[#111111] transition-colors">
+          <div class="text-[13px] font-semibold">Campaigns &amp; Briefs</div>
+          <div class="text-[11px] text-[#6B6B6B] mt-0.5">Revisions &amp; usage rights</div>
+        </button>
+        <button type="button" data-cat="disputes" class="cat-card text-left p-3.5 rounded-xl border border-[#E7E7E4] bg-[#F7F7F5] hover:border-[#111111] text-[#111111] transition-colors">
+          <div class="text-[13px] font-semibold">Disputes &amp; Safety</div>
+          <div class="text-[11px] text-[#6B6B6B] mt-0.5">Mediation &amp; account reports</div>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN 2-COL GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT (7 cols): FAQ ACCORDION + OPEN TICKETS -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- FAQ SECTION -->
+        <section class="rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E7E7E4] pb-3">
+            <h2 class="text-[16px] font-semibold text-[#111111]">Frequently Asked Questions</h2>
+            <span id="faqCount" class="font-mono-geist text-[12px] text-[#6B6B6B]">4 articles</span>
+          </div>
+
+          <div class="divide-y divide-[#E7E7E4]" id="faqList">
+            <div class="faq-item py-3.5" data-cat="payouts">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+                <span class="text-[14px] font-semibold text-[#111111]">When are escrow funds released after deliverable approval?</span>
+                <span class="material-symbols-outlined text-[18px] text-[#6B6B6B] shrink-0">expand_more</span>
+              </button>
+              <p class="faq-body text-[13px] text-[#6B6B6B] mt-2 leading-relaxed">Once the brand marks your final deliverable as approved (or 72 hours after submission without revision requests), Collabs automatically releases funds to your connected Stripe Express account.</p>
+            </div>
+
+            <div class="faq-item py-3.5" data-cat="campaigns">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+                <span class="text-[14px] font-semibold text-[#111111]">How many revision rounds are included in standard briefs?</span>
+                <span class="material-symbols-outlined text-[18px] text-[#6B6B6B] shrink-0">expand_more</span>
+              </button>
+              <p class="faq-body hidden text-[13px] text-[#6B6B6B] mt-2 leading-relaxed">Every standard Collabs brief includes up to 2 rounds of creative revisions aligned with the original brief. Additional reshoots or scope changes require an add-on milestone.</p>
+            </div>
+
+            <div class="faq-item py-3.5" data-cat="disputes">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+                <span class="text-[14px] font-semibold text-[#111111]">What happens if a brand or creator stops responding mid-campaign?</span>
+                <span class="material-symbols-outlined text-[18px] text-[#6B6B6B] shrink-0">expand_more</span>
+              </button>
+              <p class="faq-body hidden text-[13px] text-[#6B6B6B] mt-2 leading-relaxed">Open a dispute ticket referencing the Deal ID. Our mediation team reviews timestamped chat logs and draft uploads within 24 hours to determine pro-rata escrow release or refund.</p>
+            </div>
+
+            <div class="faq-item py-3.5" data-cat="payouts">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4">
+                <span class="text-[14px] font-semibold text-[#111111]">Does Collabs issue annual 1099-NEC / tax summaries?</span>
+                <span class="material-symbols-outlined text-[18px] text-[#6B6B6B] shrink-0">expand_more</span>
+              </button>
+              <p class="faq-body hidden text-[13px] text-[#6B6B6B] mt-2 leading-relaxed">Yes. Quarterly payout statements are generated in Account Settings, and Stripe Express delivers annual tax forms to eligible creators by January 31.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- OPEN TICKETS & DISPUTES -->
+        <section class="rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E7E7E4] pb-3">
+            <h2 class="text-[16px] font-semibold text-[#111111]">Your Support Tickets</h2>
+            <span class="font-mono-geist text-[12px] text-[#6B6B6B]">Last 30 days</span>
+          </div>
+
+          <div id="ticketList" class="divide-y divide-[#E7E7E4]">
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono-geist text-[12px] font-semibold text-[#111111]">TKT-4092</span>
+                  <span class="text-[13px] font-semibold text-[#111111]">Escrow release timing for DEAL-8790</span>
+                </div>
+                <div class="font-mono-geist text-[11px] text-[#6B6B6B] mt-0.5">Payouts &amp; Escrow · Updated 3h ago</div>
+              </div>
+              <span class="self-start sm:self-auto px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">In Review</span>
+            </div>
+
+            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono-geist text-[12px] font-semibold text-[#111111]">TKT-3981</span>
+                  <span class="text-[13px] font-medium text-[#111111]">Whitelisting usage rights clarification</span>
+                </div>
+                <div class="font-mono-geist text-[11px] text-[#6B6B6B] mt-0.5">Campaigns &amp; Briefs · Closed Apr 16</div>
+              </div>
+              <span class="self-start sm:self-auto px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Resolved</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT (5 cols): SUBMIT REQUEST FORM -->
+      <aside class="lg:col-span-5 rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] p-6 space-y-5">
+        <div class="border-b border-[#E7E7E4] pb-4">
+          <h2 class="text-[16px] font-semibold text-[#111111]">Submit a Support Request</h2>
+          <p class="text-[12px] text-[#6B6B6B] mt-0.5">Need help with a campaign, payout, or account report? Send us the details.</p>
+        </div>
+
+        <form id="supportForm" class="space-y-4">
+          <div>
+            <label for="ticketCategory" class="block text-[12px] font-medium text-[#6B6B6B] mb-1.5">Topic</label>
+            <select id="ticketCategory" class="w-full rounded-xl border border-[#D8D8D4] bg-white px-3.5 py-2.5 text-[13px] font-medium text-[#111111] focus:border-[#111111] focus:ring-0">
+              <option>Payouts &amp; Escrow</option>
+              <option>Campaigns &amp; Briefs</option>
+              <option>Disputes &amp; Safety</option>
+              <option>Account &amp; Verification</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="dealIdInput" class="block text-[12px] font-medium text-[#6B6B6B] mb-1.5">Related Deal ID (optional)</label>
+            <input id="dealIdInput" type="text" placeholder="e.g. DEAL-8841" class="font-mono-geist w-full rounded-xl border border-[#D8D8D4] bg-white px-3.5 py-2.5 text-[13px] text-[#111111] placeholder:text-[#6B6B6B] focus:border-[#111111] focus:ring-0">
+          </div>
+
+          <div>
+            <label for="ticketSubject" class="block text-[12px] font-medium text-[#6B6B6B] mb-1.5">Subject</label>
+            <input id="ticketSubject" type="text" required placeholder="Brief summary of your issue" class="w-full rounded-xl border border-[#D8D8D4] bg-white px-3.5 py-2.5 text-[13px] text-[#111111] placeholder:text-[#6B6B6B] focus:border-[#111111] focus:ring-0">
+          </div>
+
+          <div>
+            <label for="ticketMessage" class="block text-[12px] font-medium text-[#6B6B6B] mb-1.5">Details</label>
+            <textarea id="ticketMessage" rows="4" required placeholder="Include dates, deliverables, or screenshots context..." class="w-full rounded-xl border border-[#D8D8D4] bg-white px-3.5 py-2.5 text-[13px] text-[#111111] placeholder:text-[#6B6B6B] focus:border-[#111111] focus:ring-0"></textarea>
+          </div>
+
+          <div id="ticketSuccess" hidden class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[12px] font-semibold flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px]">check_circle</span>
+            <span>Ticket created and added to your support queue.</span>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#111111] hover:bg-zinc-800 text-[13px] font-semibold text-white transition-colors">Send Support Request</button>
+        </form>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      let activeCat = 'all';
+      const searchInput = document.getElementById('faqSearch');
+      const catCards = document.querySelectorAll('.cat-card');
+      const faqItems = document.querySelectorAll('.faq-item');
+      const faqCount = document.getElementById('faqCount');
+
+      function filterFaqs() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        faqItems.forEach((item) => {
+          const cat = item.getAttribute('data-cat');
+          const text = item.textContent.toLowerCase();
+          const show = (activeCat === 'all' || cat === activeCat) && (!q || text.includes(q));
+          item.hidden = !show;
+          if (show) visible++;
+        });
+        faqCount.textContent = visible + (visible === 1 ? ' article' : ' articles');
+      }
+
+      catCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          activeCat = card.getAttribute('data-cat');
+          catCards.forEach((c) => {
+            c.classList.remove('border-[#111111]', 'bg-[#111111]', 'text-white');
+            c.classList.add('border-[#E7E7E4]', 'bg-[#F7F7F5]', 'text-[#111111]');
+            const sub = c.querySelector('div:last-child');
+            if (sub) { sub.classList.remove('opacity-80'); sub.classList.add('text-[#6B6B6B]'); }
+          });
+          card.classList.add('border-[#111111]', 'bg-[#111111]', 'text-white');
+          card.classList.remove('border-[#E7E7E4]', 'bg-[#F7F7F5]', 'text-[#111111]');
+          const sub = card.querySelector('div:last-child');
+          if (sub) { sub.classList.add('opacity-80'); sub.classList.remove('text-[#6B6B6B]'); }
+          filterFaqs();
+        });
+      });
+
+      searchInput.addEventListener('input', filterFaqs);
+
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const body = trigger.parentElement.querySelector('.faq-body');
+          const icon = trigger.querySelector('.material-symbols-outlined');
+          const isHidden = body.classList.contains('hidden');
+          body.classList.toggle('hidden', !isHidden);
+          icon.textContent = isHidden ? 'expand_less' : 'expand_more';
+        });
+      });
+
+      const form = document.getElementById('supportForm');
+      const ticketList = document.getElementById('ticketList');
+      const ticketSuccess = document.getElementById('ticketSuccess');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cat = document.getElementById('ticketCategory').value;
+        const subject = document.getElementById('ticketSubject').value.trim();
+        if (!subject) return;
+        const idNum = Math.floor(4100 + Math.random() * 800);
+        const row = document.createElement('div');
+        row.className = 'py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        row.innerHTML =
+          '<div>' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="font-mono-geist text-[12px] font-semibold text-[#111111]">TKT-' + idNum + '</span>' +
+              '<span class="text-[13px] font-semibold text-[#111111]"></span>' +
+            '</div>' +
+            '<div class="font-mono-geist text-[11px] text-[#6B6B6B] mt-0.5"></div>' +
+          '</div>' +
+          '<span class="self-start sm:self-auto px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">Open</span>';
+        row.querySelector('span.text-\\[13px\\]').textContent = subject;
+        row.querySelector('div.font-mono-geist').textContent = cat + ' · Just now';
+        ticketList.prepend(row);
+        form.reset();
+        ticketSuccess.hidden = false;
+        setTimeout(() => { ticketSuccess.hidden = true; }, 4000);
+      });
+    })();
+  </script>
+
+
+</body></html>
