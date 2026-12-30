@@ -1,0 +1,378 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs | Explore Brands &amp; Creators</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: { primary: "#111111", "on-primary": "#ffffff", background: "#F7F7F5", card: "#FCFCFB", panel: "#F3F2EF", line: "#E7E7E4", muted: "#6B6B6B" },
+          fontFamily: { sans: ["Geist", "sans-serif"], mono: ["Geist Mono", "monospace"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-[1024px] flex flex-col bg-background text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- PINTEREST + LINKEDIN STICKY SEARCH HEADER -->
+  <header class="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto px-8 h-[72px] flex items-center justify-between gap-6">
+      <a href="../9d2d79d231624dedba39704130b64c10/index.html" class="text-[20px] font-bold tracking-tighter shrink-0">Collabs</a>
+
+      <!-- Unified Pill Search -->
+      <div class="flex-1 max-w-2xl relative">
+        <span class="material-symbols-outlined text-[18px] text-muted absolute left-4 top-1/2 -translate-y-1/2">search</span>
+        <input id="globalSearch" type="text" placeholder="Search creators, brands, @handles, or niches (e.g. skincare, audio, NYC)..." class="w-full pl-11 pr-4 py-2.5 rounded-full bg-panel border border-line text-sm focus:outline-none focus:border-primary">
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="hidden md:inline-block text-xs font-medium text-muted hover:text-primary">Creator</a>
+        <a href="../collabs-brand-dashboard/BrandDashboard.html" class="hidden md:inline-block text-xs font-medium text-muted hover:text-primary">Brand</a>
+        <a href="../collabs-creator-view/CreatorProfileForBrands.html" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-panel border border-line">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5bF968qs-OOH_x-fc_l1MmxZnqAYCasf0DcVRi5HAlRUSYoRCMf1o77B8e2_YnjuS2AzhbiX0d5ajtERK2iNG-whcZaXs_J-fwaEmL2CxoFYA-MT5WbRy8QM0p6nkeVTaaGUg3pGQyY0bdrCJgBswf8JZ4Hsoik9FhxQ5IVLYUXGmjv5EuKxGjxgTk8740nI_yTLm16CtT1FWm6A5icj3g1tzVon5j9RfNiyBm25y8xzhV_InDYEAGFWX5sqvU44" alt="Maya Lin" class="w-7 h-7 rounded-full object-cover">
+          <span class="text-xs font-semibold">Maya Lin</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Filter & View Switcher Bar -->
+    <div class="border-t border-line bg-card">
+      <div class="max-w-[1280px] mx-auto px-8 h-12 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 overflow-x-auto">
+          <button type="button" data-type="all" class="type-pill px-3.5 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold whitespace-nowrap">All (8)</button>
+          <button type="button" data-type="creator" class="type-pill px-3.5 py-1 rounded-full bg-panel border border-line text-muted hover:text-primary text-xs font-medium whitespace-nowrap">Creators (5)</button>
+          <button type="button" data-type="brand" class="type-pill px-3.5 py-1 rounded-full bg-panel border border-line text-muted hover:text-primary text-xs font-medium whitespace-nowrap">Brands (3)</button>
+          <span class="h-4 w-px bg-line mx-1"></span>
+          <button type="button" data-niche="all" class="niche-pill px-3 py-1 rounded-full bg-panel text-primary text-xs font-semibold whitespace-nowrap">All Niches</button>
+          <button type="button" data-niche="skincare" class="niche-pill px-3 py-1 rounded-full text-muted hover:text-primary text-xs font-medium whitespace-nowrap">Skincare</button>
+          <button type="button" data-niche="tech" class="niche-pill px-3 py-1 rounded-full text-muted hover:text-primary text-xs font-medium whitespace-nowrap">Tech &amp; Audio</button>
+          <button type="button" data-niche="home" class="niche-pill px-3 py-1 rounded-full text-muted hover:text-primary text-xs font-medium whitespace-nowrap">Home &amp; Design</button>
+        </div>
+
+        <!-- Pinterest Masonry vs LinkedIn List Toggle -->
+        <div class="inline-flex items-center p-0.5 rounded-full bg-panel border border-line shrink-0">
+          <button type="button" id="viewPinBtn" class="px-3 py-1 rounded-full bg-card text-primary shadow-xs text-xs font-semibold flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">grid_view</span>
+            <span>Pinterest Grid</span>
+          </button>
+          <button type="button" id="viewListBtn" class="px-3 py-1 rounded-full text-muted hover:text-primary text-xs font-medium flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">view_list</span>
+            <span>LinkedIn List</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 py-8 space-y-6">
+
+    <!-- PINTEREST-STYLE MASONRY GRID -->
+    <section id="pinterestGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+
+      <!-- 1. Creator: Maya Lin -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="creator" data-niche="skincare" data-search="maya lin mayalin skincare brooklyn creator" data-title="Maya Lin" data-sub="@mayalin · Brooklyn, NY · Creator" data-badge="4.95 ★ · 148K" data-bio="Editorial short-form filmmaker crafting high-retention skincare routines, clean beauty reels, and lifestyle UGC." data-meta1="From $1,800 / Reel" data-meta2="5.8% Engagement" data-meta3="100% On-Time" data-img="../../images/editorial_creator_maya.jpg" data-href="../collabs-creator-view-visual/CreatorProfileVisualGrid.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5bF968qs-OOH_x-fc_l1MmxZnqAYCasf0DcVRi5HAlRUSYoRCMf1o77B8e2_YnjuS2AzhbiX0d5ajtERK2iNG-whcZaXs_J-fwaEmL2CxoFYA-MT5WbRy8QM0p6nkeVTaaGUg3pGQyY0bdrCJgBswf8JZ4Hsoik9FhxQ5IVLYUXGmjv5EuKxGjxgTk8740nI_yTLm16CtT1FWm6A5icj3g1tzVon5j9RfNiyBm25y8xzhV_InDYEAGFWX5sqvU44" alt="Maya Lin" class="w-full h-72 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary/90 text-white text-[11px] font-semibold">Creator</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold tabular-nums">From $1,800</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Maya Lin</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">4.95 ★</span>
+          </div>
+          <p class="text-xs text-muted">Skincare &amp; Beauty · 148K followers · Brooklyn, NY</p>
+        </div>
+      </article>
+
+      <!-- 2. Brand: Solstice Skincare -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="brand" data-niche="skincare" data-search="solstice skincare brand los angeles serum" data-title="Solstice Skincare" data-sub="@solsticeskin · Los Angeles, CA · Brand" data-badge="4.9 ★ · 3 Open Briefs" data-bio="Clean botanical skincare brand funding fast-turnaround Reels and TikToks. Average escrow release in 42 minutes." data-meta1="$2,000–$3,000 Briefs" data-meta2="38 Creator Reviews" data-meta3="42m Payout Speed" data-img="../../images/editorial_brand_solstice.jpg" data-href="../collabs-brand-view/BrandProfileForCreators.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHZXDDoycjCvInIn4SQ35Rf3TkGZ0Q8T4AxfjEaq_XqO_q_K0S8T0v5sOm9JT-zobkZb0rN8DuVSriZVFUZDP4LtIbvxZvAOvFUKHiYI-52QCPSxNERpw0Jix3LAVRTLzElKZKRSO3J44HApA97wvvBQmEVH2_fw0kYSKygvyY9YZQSWPgeUzL3rUemQEt01mw0MPfGQPwQF004aatmbFiHzTYl-Cgf6XEPGHet7YmB-8atJPnPQGuV71Bxl3nwjV0" alt="Solstice Skincare" class="w-full h-52 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Brand · Hiring</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold">3 Briefs</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Solstice Skincare</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">4.9 ★</span>
+          </div>
+          <p class="text-xs text-muted">Clean Beauty Brand · Escrow Funded · LA</p>
+        </div>
+      </article>
+
+      <!-- 3. Creator: Tiki Vance -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="creator" data-niche="tech" data-search="tiki vance tikivance tech audio austin creator" data-title="Tiki Vance" data-sub="@tikivance · Austin, TX · Creator" data-badge="4.9 ★ · 210K" data-bio="Minimal desk setups, studio audio unboxings, and crisp 4K YouTube Shorts for hardware &amp; audio brands." data-meta1="From $2,400 / Video" data-meta2="4.9% Engagement" data-meta3="98% On-Time" data-img="../../images/creator_tiki_portrait.jpg" data-href="../collabs-brand-creator-details/BrandCreatorDetails.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWO-J7JidDf0FhwQO5PS-8-r_Yja_eMBQfq4wff9T7FxOl3bdVnX4PSBqwjF3ElteVUqzMtP3DyQUUWhBX0R1d70-q6afGN2pTo1ER0ks7hUfnPZIic73quCLdai8EUOzDJPqwCKaLR9Hz8sxm0cCuXvRMbY4pCBQGfO6BAEjSW9SdySzKahq_Xw-VS-UbXn8szK-VuBssjrxgXmcGO4F-Db179l0S8utga0jx2poF7pAUMzaLARyw2xdlKXIaTw" alt="Tiki Vance" class="w-full h-60 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary/90 text-white text-[11px] font-semibold">Creator</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold tabular-nums">From $2,400</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Tiki Vance</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">4.9 ★</span>
+          </div>
+          <p class="text-xs text-muted">Tech &amp; Audio · 210K followers · Austin, TX</p>
+        </div>
+      </article>
+
+      <!-- 4. Brand: Norden Audio -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="brand" data-niche="tech" data-search="norden audio brand headphones tech copenhagen" data-title="Norden Audio" data-sub="@nordenaudio · Copenhagen · Brand" data-badge="4.8 ★ · 2 Open Briefs" data-bio="Scandinavian acoustic studio hiring tech &amp; lifestyle creators for ANC headphone unboxings and desk setup series." data-meta1="$3,000–$4,500 Briefs" data-meta2="24 Creator Reviews" data-meta3="1h Payout Speed" data-img="../../images/editorial_audio_norden.jpg" data-href="../collabs-brand-view/BrandProfileForCreators.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfpWZurK3Tv_OUn_0V76Bu5eGErYGOE8wpdPe-sEk9UJR-NKIZXzNucsy-QM2R77gsg5v-CEaMdhFean0cuDNNzsACcGfoW5FmJ_8E4jeB1syCrATzbetQj8wOrLYW4pPTpBEd7QwaS8WfRTybnH-7E8BrvlZWo7EN1xBRRBJ5tHHZofWyyQxKPaZOLvxtMk4R4Z6GlzYIytk7W7vPmXBPVrGiUTg47PjZYrP9Uf8lYtwqie4witLVF7NJ2Sgn9f4" alt="Norden Audio" class="w-full h-72 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Brand · Hiring</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold">2 Briefs</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Norden Audio</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">4.8 ★</span>
+          </div>
+          <p class="text-xs text-muted">Consumer Audio Brand · Escrow Funded</p>
+        </div>
+      </article>
+
+      <!-- 5. Creator: Allee Chen -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="creator" data-niche="home" data-search="allee chen alleechen home design ceramics seattle creator" data-title="Allee Chen" data-sub="@alleechen · Seattle, WA · Creator" data-badge="5.0 ★ · 92K" data-bio="Slow living, ceramics, warm interior styling, and aesthetic product storytelling for homeware brands." data-meta1="From $1,450 / Reel" data-meta2="6.4% Engagement" data-meta3="100% On-Time" data-img="../../images/creator_allee_portrait.jpg" data-href="../collabs-brand-creator-details/BrandCreatorDetails.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDASn3g3vwJXrm2U62uNnFvt6kjqZdP01o3nROi2SbXv1X6uOV0AFNm-l6wqfC5ZOr0m2nnMV-t30NEi0VTv4gVdP95cZG3zm9jnXqhp-NixmICDX51Wpqp3g96C_36TZSeUBjYHQ3jthpsPTJlEzKc4rQAcmffjUaELAhj1bgVmm1J291ASf8UGJOWAHI-Vhfe9lLfacA6Oci3I0c_OepBhKq9BbELP3z_Ll_SQY_1Y1C7dK3kARxpYegvm0sGzjE" alt="Allee Chen" class="w-full h-56 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary/90 text-white text-[11px] font-semibold">Creator</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold tabular-nums">From $1,450</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Allee Chen</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">5.0 ★</span>
+          </div>
+          <p class="text-xs text-muted">Home &amp; Design · 92K followers · Seattle, WA</p>
+        </div>
+      </article>
+
+      <!-- 6. Brand: Kanso Home -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="brand" data-niche="home" data-search="kanso home brand ceramics pour over portland" data-title="Kanso Home" data-sub="@kansohome · Portland, OR · Brand" data-badge="4.8 ★ · 2 Open Briefs" data-bio="Architectural homeware &amp; pour-over coffee studio collaborating with visual storytellers." data-meta1="$1,600–$2,400 Briefs" data-meta2="21 Creator Reviews" data-meta3="1h 15m Payout" data-img="../../images/editorial_home_kanso.jpg" data-href="../collabs-brand-view/BrandProfileForCreators.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_QO118l3Y23-NFmjraCATDwzMC9NtAU1IBbUF8XGOZ7_tg8vE--iOTXwDWTS5SdNaVC28B42oBbqz6dQc4z7NJeZN1sfduZ5rOYNKKPf-blfmo8_0wbdz6k3bh6SRmv9L3VcuM4T92WlfxifGOYGMB-wZ5RcpVR8CYeMVfMK-IAfTljafIVS-8BXeRPbri5o7so7GPxEhtRiB0dIbVWXi3Glc93v4bTZb-HKtgHRab4nF8zaaLrcHEJ4kyeY" alt="Kanso Home" class="w-full h-56 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Brand · Hiring</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold">2 Briefs</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Kanso Home</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">4.8 ★</span>
+          </div>
+          <p class="text-xs text-muted">Homeware &amp; Ceramics · Escrow Funded</p>
+        </div>
+      </article>
+
+      <!-- 7. Creator: Chelsea Wu -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="creator" data-niche="skincare" data-search="chelsea wu chelseawu skincare spf los angeles creator" data-title="Chelsea Wu" data-sub="@chelseawu · Los Angeles, CA · Creator" data-badge="4.9 ★ · 320K" data-bio="Ingredient-first skincare educator specializing in SPF tests, clinical breakdowns, and GRWM series." data-meta1="From $2,900 / Video" data-meta2="5.1% Engagement" data-meta3="100% On-Time" data-img="../../images/creator_chelsea_portrait.jpg" data-href="../collabs-brand-creator-details/BrandCreatorDetails.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTyEvfgp5U04M52zi88_HsVL4hjEh2SMqcyi3wVjOREM7EJLDbgZLLdQYU2XFW3cscDTVAn-NIe_yocPdEaUYUzIJDtePakyigXHPvvvC7gKnBOALu-Ba1df7d-gj3XWIYAoloj14GkcwsAw87bcv7a6DjMVST7K1dvIOJR4ZEvzfAxahsXLl4350Kc7znWz9a_BMpnVKCy6D3RpxQatIhRTb3onB5czUwq_mGKj7BJTREtiIp0-rW_VyMWn2Z6nnQ" alt="Chelsea Wu" class="w-full h-64 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary/90 text-white text-[11px] font-semibold">Creator</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold tabular-nums">From $2,900</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Chelsea Wu</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">4.9 ★</span>
+          </div>
+          <p class="text-xs text-muted">Skincare Education · 320K followers · LA</p>
+        </div>
+      </article>
+
+      <!-- 8. Creator: Jordy Park -->
+      <article class="dir-item break-inside-avoid bg-card border border-line rounded-2xl overflow-hidden hover:border-zinc-400 transition-all cursor-pointer group" data-type="creator" data-niche="tech" data-search="jordy park jordypark tech camera sf creator" data-title="Jordy Park" data-sub="@jordypark · San Francisco, CA · Creator" data-badge="4.8 ★ · 175K" data-bio="Camera gear reviews, travel tech carry-ons, and cinematic b-roll packages for modern hardware teams." data-meta1="From $2,100 / Reel" data-meta2="4.7% Engagement" data-meta3="99% On-Time" data-img="../../images/creator_jordy_portrait.jpg" data-href="../collabs-brand-creator-details/BrandCreatorDetails.html">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0KZ17Hyu9CpRQ_-7H0bgoADRKHWvo4divOXJeA8g8gwsWm1wGMsrMyGgP-hGLjpPGpJJgEtNPmDNNJzE_tcZuZngTnc1yUxZU2x5dmqy1QKO7gTvVaEqatrUV3tdvkODof26s9QdbW8nJrzWEwvkocA3Sjh_hn8u0hBuv6g8fUryuY9rhVQ7ouzVGgdVtwwt-tp_eGHTTLHz7fzm31kydDCHeDQMKfARZhA4b1V4vp4ZzNGSeqrICerkS6deiLXg" alt="Jordy Park" class="w-full h-52 object-cover">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary/90 text-white text-[11px] font-semibold">Creator</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-primary text-[11px] font-semibold tabular-nums">From $2,100</span>
+        </div>
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <h2 class="text-base font-semibold group-hover:underline">Jordy Park</h2>
+              <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+            </div>
+            <span class="text-xs font-mono text-muted">4.8 ★</span>
+          </div>
+          <p class="text-xs text-muted">Tech &amp; Film · 175K followers · SF</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- LINKEDIN-STYLE STRUCTURED LIST VIEW (TOGGLED) -->
+    <section id="linkedinList" hidden class="bg-card border border-line rounded-2xl divide-y divide-line">
+      <!-- Populated dynamically from the same items so both views stay 100% synced -->
+    </section>
+
+  </main>
+
+  <!-- QUICK PROFILE PREVIEW MODAL (ON CLICK) -->
+  <div id="profileModal" hidden class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-card border border-line rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="relative h-48">
+        <img id="mImg" src="https://lh3.googleusercontent.com/aida/ALJJyrB5bF968qs-OOH_x-fc_l1MmxZnqAYCasf0DcVRi5HAlRUSYoRCMf1o77B8e2_YnjuS2AzhbiX0d5ajtERK2iNG-whcZaXs_J-fwaEmL2CxoFYA-MT5WbRy8QM0p6nkeVTaaGUg3pGQyY0bdrCJgBswf8JZ4Hsoik9FhxQ5IVLYUXGmjv5EuKxGjxgTk8740nI_yTLm16CtT1FWm6A5icj3g1tzVon5j9RfNiyBm25y8xzhV_InDYEAGFWX5sqvU44" alt="Profile cover" class="w-full h-full object-cover">
+        <button type="button" id="closeModalBtn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-primary flex items-center justify-center shadow-sm hover:bg-white">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+        <span id="mBadge" class="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-primary/90 text-white text-xs font-semibold">4.95 ★</span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="mTitle" class="text-xl font-semibold">Maya Lin</h3>
+          <div id="mSub" class="text-xs font-mono text-muted mt-0.5">@mayalin · Brooklyn, NY</div>
+        </div>
+        <p id="mBio" class="text-sm text-muted leading-relaxed"></p>
+        <div class="grid grid-cols-3 gap-2 bg-panel border border-line rounded-xl p-3 text-center text-xs">
+          <div id="mMeta1" class="font-semibold"></div>
+          <div id="mMeta2" class="font-semibold"></div>
+          <div id="mMeta3" class="font-semibold text-emerald-700"></div>
+        </div>
+        <div class="flex items-center gap-3 pt-2">
+          <a id="mHref" href="../collabs-creator-view-visual/CreatorProfileVisualGrid.html" class="flex-1 text-center py-3 rounded-full bg-primary hover:bg-zinc-800 text-on-primary text-xs font-semibold transition-colors">
+            Check Full Profile →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const items = Array.from(document.querySelectorAll('.dir-item'));
+    const pinGrid = document.getElementById('pinterestGrid');
+    const listView = document.getElementById('linkedinList');
+    let activeType = 'all';
+    let activeNiche = 'all';
+
+    function renderList() {
+      listView.innerHTML = '';
+      items.forEach(item => {
+        if (item.hidden) return;
+        const row = document.createElement('div');
+        row.className = 'p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-panel/60 transition-colors cursor-pointer';
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <img src="${item.dataset.img}" alt="${item.dataset.title}" class="w-14 h-14 rounded-full object-cover border border-line shrink-0" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-semibold">${item.dataset.title}</span>
+                <span class="px-2 py-0.5 rounded-full ${item.dataset.type === 'brand' ? 'bg-emerald-700 text-white' : 'bg-panel border border-line text-primary'} text-[11px] font-semibold">${item.dataset.type === 'brand' ? 'Brand' : 'Creator'}</span>
+              </div>
+              <div class="text-xs font-mono text-muted mt-0.5">${item.dataset.sub}</div>
+              <div class="text-xs text-muted mt-1 line-clamp-1">${item.dataset.bio}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs font-semibold font-mono">${item.dataset.meta1}</span>
+            <button type="button" class="px-4 py-2 rounded-full bg-primary text-on-primary text-xs font-semibold">Check Profile</button>
+          </div>
+        `;
+        row.addEventListener('click', () => openProfile(item));
+        listView.appendChild(row);
+      });
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('globalSearch').value.toLowerCase();
+      items.forEach(el => {
+        const tOk = activeType === 'all' || el.dataset.type === activeType;
+        const nOk = activeNiche === 'all' || el.dataset.niche === activeNiche;
+        const qOk = !q || el.dataset.search.includes(q);
+        el.hidden = !(tOk && nOk && qOk);
+      });
+      renderList();
+    }
+
+    function openProfile(el) {
+      document.getElementById('mImg').src = el.dataset.img;
+      document.getElementById('mTitle').textContent = el.dataset.title;
+      document.getElementById('mSub').textContent = el.dataset.sub;
+      document.getElementById('mBadge').textContent = el.dataset.badge;
+      document.getElementById('mBio').textContent = el.dataset.bio;
+      document.getElementById('mMeta1').textContent = el.dataset.meta1;
+      document.getElementById('mMeta2').textContent = el.dataset.meta2;
+      document.getElementById('mMeta3').textContent = el.dataset.meta3;
+      document.getElementById('mHref').href = el.dataset.href;
+      document.getElementById('profileModal').hidden = false;
+    }
+
+    items.forEach(el => el.addEventListener('click', () => openProfile(el)));
+    document.getElementById('closeModalBtn').addEventListener('click', () => { document.getElementById('profileModal').hidden = true; });
+    document.getElementById('globalSearch').addEventListener('input', applyFilters);
+
+    document.querySelectorAll('.type-pill').forEach(p => p.addEventListener('click', () => {
+      activeType = p.dataset.type;
+      document.querySelectorAll('.type-pill').forEach(b => {
+        b.className = b === p
+          ? 'type-pill px-3.5 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold whitespace-nowrap'
+          : 'type-pill px-3.5 py-1 rounded-full bg-panel border border-line text-muted hover:text-primary text-xs font-medium whitespace-nowrap';
+      });
+      applyFilters();
+    }));
+
+    document.querySelectorAll('.niche-pill').forEach(p => p.addEventListener('click', () => {
+      activeNiche = p.dataset.niche;
+      document.querySelectorAll('.niche-pill').forEach(b => {
+        b.className = b === p
+          ? 'niche-pill px-3 py-1 rounded-full bg-panel text-primary text-xs font-semibold whitespace-nowrap'
+          : 'niche-pill px-3 py-1 rounded-full text-muted hover:text-primary text-xs font-medium whitespace-nowrap';
+      });
+      applyFilters();
+    }));
+
+    const viewPinBtn = document.getElementById('viewPinBtn');
+    const viewListBtn = document.getElementById('viewListBtn');
+    viewPinBtn.addEventListener('click', () => {
+      pinGrid.hidden = false;
+      listView.hidden = true;
+      viewPinBtn.className = 'px-3 py-1 rounded-full bg-card text-primary shadow-xs text-xs font-semibold flex items-center gap-1';
+      viewListBtn.className = 'px-3 py-1 rounded-full text-muted hover:text-primary text-xs font-medium flex items-center gap-1';
+    });
+    viewListBtn.addEventListener('click', () => {
+      pinGrid.hidden = true;
+      listView.hidden = false;
+      viewListBtn.className = 'px-3 py-1 rounded-full bg-card text-primary shadow-xs text-xs font-semibold flex items-center gap-1';
+      viewPinBtn.className = 'px-3 py-1 rounded-full text-muted hover:text-primary text-xs font-medium flex items-center gap-1';
+      renderList();
+    });
+
+    renderList();
+  </script>
+
+
+</body></html>

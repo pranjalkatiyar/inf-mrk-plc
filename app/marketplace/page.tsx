@@ -2,32 +2,61 @@
 
 import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
-import { BadgeCheck, ChevronDown, ChevronUp, Search } from 'lucide-react';
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Briefcase,
+  Compass,
+  LayoutGrid,
+  List,
+  Rows3,
+  SearchX,
+} from 'lucide-react';
 import {
   BrandBrief,
   CreatorProfile,
   MARKETPLACE_CREATORS,
-  NICHE_FILTERS,
-  NicheCategory,
   formatCurrency,
 } from '@/lib/collabs-data';
+import {
+  EXPLORE_NICHE_FILTERS,
+  ExploreDirectoryItem,
+  ExploreNicheId,
+  MOCK_EXPLORE_DIRECTORY,
+} from '@/lib/mock-data';
 import { useCollabs } from '@/components/CollabsProvider';
 import { SafeImage } from '@/components/SafeImage';
+import { ModalShell } from '@/components/ModalShell';
 import { BriefPitchModal } from '@/components/BriefPitchModal';
 import { SendBriefModal } from '@/components/SendBriefModal';
 import {
+  SearchFilterBar,
+  SearchSortOption,
+  SearchViewOption,
+} from '@/components/ui/search-filter-bar';
+import {
   MarketplaceSkeleton,
   PREMIUM_EASE,
-  Reveal,
-  SPRING_SNAPPY,
-  StaggerGroup,
-  StaggerItem,
 } from '@/components/motion/MotionPrimitives';
+import { cn } from '@/lib/utils';
 
-const INITIAL_VISIBLE_COUNT = 3;
-const LOAD_MORE_STEP = 3;
+type TypeFilter = 'all' | 'brand' | 'creator' | 'briefs';
+type SortMode = 'rating' | 'reviews' | 'speed';
+type ViewMode = 'cards' | 'pinterest' | 'linkedin';
+
+const DIRECTORY_VIEW_OPTIONS: readonly SearchViewOption<ViewMode>[] = [
+  { id: 'cards', label: 'Trust Cards', icon: Rows3 },
+  { id: 'pinterest', label: 'Pinterest Grid', icon: LayoutGrid },
+  { id: 'linkedin', label: 'LinkedIn List', icon: List },
+];
+
+const DIRECTORY_SORT_OPTIONS: readonly SearchSortOption<SortMode>[] = [
+  { value: 'rating', label: 'Sort: Highest Rated ★' },
+  { value: 'reviews', label: 'Sort: Most Reviews' },
+  { value: 'speed', label: 'Sort: Fastest Payout / Delivery' },
+];
 
 function MarketplaceContent() {
   const searchParams = useSearchParams();
@@ -36,453 +65,741 @@ function MarketplaceContent() {
 
   const isBrandUser = joinedProfile?.role === 'brand';
   const isCreatorUser = joinedProfile?.role === 'creator';
+
   const tabParam = searchParams.get('tab');
-  const mode: 'briefs' | 'creators' =
+  const typeFilter: TypeFilter =
     tabParam === 'creators'
-      ? 'creators'
-      : tabParam === 'briefs'
-        ? 'briefs'
-        : isBrandUser
-          ? 'creators'
-          : 'briefs';
-  const [activeNiche, setActiveNiche] = useState<NicheCategory>('All Niches');
+      ? 'creator'
+      : tabParam === 'brands'
+        ? 'brand'
+        : tabParam === 'briefs'
+          ? 'briefs'
+          : tabParam === 'all'
+            ? 'all'
+            : isBrandUser
+              ? 'creator'
+              : isCreatorUser
+                ? 'brand'
+                : 'all';
+
+  const [activeNiche, setActiveNiche] = useState<ExploreNicheId>('all');
   const [query, setQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [sortMode, setSortMode] = useState<SortMode>('rating');
+  const [viewMode, setViewMode] = useState<ViewMode>('cards');
+  const [previewItem, setPreviewItem] = useState<ExploreDirectoryItem | null>(null);
   const [selectedBrief, setSelectedBrief] = useState<BrandBrief | null>(null);
   const [selectedCreator, setSelectedCreator] = useState<CreatorProfile | null>(null);
 
-  const handleModeChange = (nextMode: 'briefs' | 'creators') => {
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-    router.replace(
-      nextMode === 'creators' ? '/marketplace?tab=creators' : '/marketplace?tab=briefs',
-      { scroll: false }
-    );
+  const handleTypeChange = (next: TypeFilter) => {
+    const queryMap: Record<TypeFilter, string> = {
+      all: '/marketplace',
+      brand: '/marketplace?tab=brands',
+      creator: '/marketplace?tab=creators',
+      briefs: '/marketplace?tab=briefs',
+    };
+    router.replace(queryMap[next], { scroll: false });
   };
 
-  const handleNicheChange = (niche: NicheCategory) => {
-    setActiveNiche(niche);
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
+  const brandCount = useMemo(
+    () => MOCK_EXPLORE_DIRECTORY.filter((item) => item.type === 'brand').length,
+    []
+  );
+  const creatorCount = useMemo(
+    () => MOCK_EXPLORE_DIRECTORY.filter((item) => item.type === 'creator').length,
+    []
+  );
 
-  const handleQueryChange = (value: string) => {
-    setQuery(value);
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
+  const filteredDirectory = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = MOCK_EXPLORE_DIRECTORY.filter((item) => {
+      const matchesType = typeFilter === 'all' || typeFilter === item.type;
+      const matchesNiche = activeNiche === 'all' || item.niche === activeNiche;
+      const matchesQuery =
+        !q ||
+        item.searchText.includes(q) ||
+        item.name.toLowerCase().includes(q) ||
+        item.handle.toLowerCase().includes(q) ||
+        item.nicheLabel.toLowerCase().includes(q) ||
+        item.location.toLowerCase().includes(q) ||
+        item.bio.toLowerCase().includes(q);
+      return matchesType && matchesNiche && matchesQuery;
+    });
 
-  const handleResetFilters = () => {
-    setActiveNiche('All Niches');
-    setQuery('');
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
-  };
+    return [...list].sort((a, b) => {
+      if (sortMode === 'reviews') return b.reviewCount - a.reviewCount;
+      if (sortMode === 'speed') return a.speedMinutes - b.speedMinutes;
+      return b.ratingValue - a.ratingValue;
+    });
+  }, [typeFilter, activeNiche, query, sortMode]);
 
   const filteredBriefs = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return briefs.filter((brief) => {
-      const matchesNiche = activeNiche === 'All Niches' || brief.niche === activeNiche;
+    const list = briefs.filter((brief) => {
+      const briefNiche = brief.niche.toLowerCase();
+      const matchesNiche =
+        activeNiche === 'all' ||
+        (activeNiche === 'skincare' && briefNiche.includes('skincare')) ||
+        (activeNiche === 'tech' &&
+          (briefNiche.includes('tech') || briefNiche.includes('audio'))) ||
+        (activeNiche === 'home' &&
+          (briefNiche.includes('food') ||
+            briefNiche.includes('lifestyle') ||
+            briefNiche.includes('home')));
       const matchesQuery =
         !q ||
         brief.title.toLowerCase().includes(q) ||
         brief.brand.toLowerCase().includes(q) ||
-        brief.description.toLowerCase().includes(q);
+        brief.description.toLowerCase().includes(q) ||
+        brief.niche.toLowerCase().includes(q);
       return matchesNiche && matchesQuery;
     });
-  }, [briefs, activeNiche, query]);
 
-  const filteredCreators = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return MARKETPLACE_CREATORS.filter((creator) => {
-      const matchesNiche = activeNiche === 'All Niches' || creator.niche === activeNiche;
-      const matchesQuery =
-        !q ||
-        creator.name.toLowerCase().includes(q) ||
-        creator.niche.toLowerCase().includes(q) ||
-        creator.bio.toLowerCase().includes(q);
-      return matchesNiche && matchesQuery;
+    return [...list].sort((a, b) => {
+      if (sortMode === 'reviews') return b.spotsFilled - a.spotsFilled;
+      if (sortMode === 'speed') return a.spotsTotal - a.spotsFilled - (b.spotsTotal - b.spotsFilled);
+      return b.budget - a.budget;
     });
-  }, [activeNiche, query]);
+  }, [briefs, activeNiche, query, sortMode]);
 
-  const visibleBriefs = filteredBriefs.slice(0, visibleCount);
-  const visibleCreators = filteredCreators.slice(0, visibleCount);
-  const hasFilters = activeNiche !== 'All Niches' || query.trim().length > 0;
-  const activeTotal = mode === 'briefs' ? filteredBriefs.length : filteredCreators.length;
-  const activeVisible = mode === 'briefs' ? visibleBriefs.length : visibleCreators.length;
-  const remainingCount = Math.max(0, activeTotal - activeVisible);
-  const isExpanded = activeTotal > INITIAL_VISIBLE_COUNT && remainingCount === 0;
+  const handleResetFilters = () => {
+    setActiveNiche('all');
+    setQuery('');
+    setSortMode('rating');
+    handleTypeChange('all');
+  };
 
-  const handleViewAll = () => {
-    if (isExpanded && !hasFilters) {
-      setVisibleCount(INITIAL_VISIBLE_COUNT);
+  const handlePreviewPrimaryAction = (item: ExploreDirectoryItem) => {
+    setPreviewItem(null);
+    if (item.type === 'creator' && !isCreatorUser) {
+      const match =
+        MARKETPLACE_CREATORS.find((c) => c.id === item.creatorId) ??
+        MARKETPLACE_CREATORS[0];
+      setSelectedCreator(match);
       return;
     }
-    const nextTotal = mode === 'briefs' ? briefs.length : MARKETPLACE_CREATORS.length;
-    setActiveNiche('All Niches');
-    setQuery('');
-    setVisibleCount(nextTotal);
+    if (item.type === 'brand' && !isBrandUser) {
+      const match =
+        briefs.find((b) => b.id === item.briefId) ??
+        briefs.find((b) =>
+          b.brand.toLowerCase().includes(item.name.split(' ')[0].toLowerCase())
+        ) ??
+        briefs[0];
+      setSelectedBrief(match);
+    }
   };
 
-  const handleLoadMore = () => {
-    setVisibleCount((prev) => prev + LOAD_MORE_STEP);
-  };
+  const showBriefsMode = typeFilter === 'briefs';
+  const hasActiveFilters = Boolean(
+    query.trim() || activeNiche !== 'all' || typeFilter !== 'all'
+  );
+
+  const primaryFilters = useMemo(
+    () =>
+      [
+        { id: 'all' as const, label: 'All', count: MOCK_EXPLORE_DIRECTORY.length },
+        { id: 'brand' as const, label: 'Brands', count: brandCount },
+        { id: 'creator' as const, label: 'Creators', count: creatorCount },
+        { id: 'briefs' as const, label: 'Open Briefs', count: briefs.length },
+      ] as const,
+    [brandCount, creatorCount, briefs.length]
+  );
+
+  const resultCountLabel = showBriefsMode
+    ? `Showing ${filteredBriefs.length} open ${filteredBriefs.length === 1 ? 'brief' : 'briefs'}`
+    : `Showing ${filteredDirectory.length} verified ${filteredDirectory.length === 1 ? 'profile' : 'profiles'}`;
+
+  const canSendBriefToCreator = (item: ExploreDirectoryItem) =>
+    item.type === 'creator' && !isCreatorUser;
+  const canPitchBrand = (item: ExploreDirectoryItem) =>
+    item.type === 'brand' && !isBrandUser;
 
   return (
-    <div className="pt-14 sm:pt-20 pb-20">
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-10">
-        <StaggerGroup
-          immediate
-          stagger={0.08}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10"
-        >
-          <StaggerItem y={18}>
-            <span className="text-xs font-semibold tracking-[0.08em] text-ink-muted block mb-3">
-              Marketplace
-            </span>
-            <h1 className="font-display text-[clamp(2.4rem,4.5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink headline-balance">
-              Open briefs &amp; vetted talent
-            </h1>
-          </StaggerItem>
-          <StaggerItem y={16}>
-            <p className="text-lg leading-[1.6] text-ink-muted max-w-md">
-              Switch between live pre-funded brand campaigns and verified creators ready to
-              collaborate.
-            </p>
-          </StaggerItem>
-        </StaggerGroup>
+    <div className="min-h-[calc(100vh-72px)] bg-canvas pb-20">
+      <div className="max-w-[1280px] w-full mx-auto px-6 sm:px-8 py-8 space-y-6">
+        {/* REUSABLE UNIFIED SEARCH & FILTER BAR */}
+        <SearchFilterBar<TypeFilter, ExploreNicheId, SortMode, ViewMode>
+          variant="card"
+          layoutIdPrefix="marketplace-directory"
+          eyebrow="Unified Marketplace Directory · Verified Reviews & Payout Speeds"
+          eyebrowIcon={Compass}
+          title="Search & Explore Brands & Creators"
+          description="Switch between Marketplace Trust Cards, Pinterest Visual Grid, or LinkedIn List View — click any profile to inspect verified reviews, rates, and open briefs."
+          query={query}
+          onQueryChange={setQuery}
+          searchPlaceholder="Search by brand, creator @handle, niche (skincare, audio, home), or deliverable..."
+          searchAriaLabel="Search brands, creators, handles, niches, or deliverables"
+          sortOptions={DIRECTORY_SORT_OPTIONS}
+          sortValue={sortMode}
+          onSortChange={setSortMode}
+          sortAriaLabel="Sort directory results"
+          viewOptions={DIRECTORY_VIEW_OPTIONS}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          viewAriaLabel="Choose directory view"
+          primaryFilters={primaryFilters}
+          primaryValue={typeFilter}
+          onPrimaryChange={handleTypeChange}
+          primaryAriaLabel="Entity type"
+          secondaryLabel="Niche:"
+          secondaryFilters={EXPLORE_NICHE_FILTERS}
+          secondaryValue={activeNiche}
+          onSecondaryChange={setActiveNiche}
+          secondaryAriaLabel="Filter by niche"
+          resultCountLabel={resultCountLabel}
+          hasActiveFilters={hasActiveFilters}
+          onResetFilters={handleResetFilters}
+        />
 
-        {/* Interactive Filter Bar */}
-        <Reveal immediate delay={0.12} y={14}>
-          <div className="flex flex-col gap-4 bg-panel p-3.5 sm:p-4 rounded-2xl border border-hairline">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-center gap-1 bg-card p-1 rounded-full border border-hairline self-start">
-                {(
-                  [
-                    { id: 'briefs', label: 'Open Brand Briefs' },
-                    { id: 'creators', label: 'Vetted Creators' },
-                  ] as const
-                ).map((tab) => {
-                  const active = mode === tab.id;
-                  return (
+        {/* DYNAMIC RESULTS CONTAINER */}
+        <div aria-live="polite">
+          <AnimatePresence mode="wait">
+            {showBriefsMode ? (
+              <motion.section
+                key={`briefs-${activeNiche}-${viewMode}-${sortMode}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: PREMIUM_EASE }}
+              >
+                {filteredBriefs.length === 0 ? (
+                  <div className="rounded-3xl border border-hairline bg-card p-12 text-center space-y-3">
+                    <Briefcase className="w-9 h-9 text-ink-muted mx-auto" />
+                    <h2 className="font-display text-lg font-semibold text-ink">
+                      No open briefs match your filter
+                    </h2>
+                    <p className="text-sm text-ink-muted">
+                      Try clearing your search query or switching back to All niches.
+                    </p>
                     <button
-                      key={tab.id}
                       type="button"
-                      onClick={() => handleModeChange(tab.id)}
-                      className={`relative px-5 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
-                        active ? 'text-white' : 'text-ink-muted hover:text-ink'
-                      }`}
+                      onClick={handleResetFilters}
+                      className="px-5 py-2 rounded-full bg-ink text-white text-xs font-semibold btn-press cursor-pointer"
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="marketplace-mode-pill"
-                          transition={SPRING_SNAPPY}
-                          className="absolute inset-0 rounded-full bg-ink shadow-xs"
-                        />
-                      )}
-                      <span className="relative z-10">{tab.label}</span>
+                      Reset Filters
                     </button>
-                  );
-                })}
-              </div>
-
-              <div className="relative w-full md:w-72">
-                <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => handleQueryChange(e.target.value)}
-                  placeholder={
-                    mode === 'briefs' ? 'Search briefs or brands...' : 'Search creators or niches...'
-                  }
-                  aria-label="Search marketplace"
-                  className="w-full rounded-full border border-hairline bg-card pl-10 pr-4 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ink focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-hairline/70">
-              {NICHE_FILTERS.map((niche) => {
-                const isSelected = activeNiche === niche;
-                return (
-                  <button
-                    key={niche}
-                    type="button"
-                    onClick={() => handleNicheChange(niche)}
-                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors whitespace-nowrap btn-press ${
-                      isSelected
-                        ? 'bg-ink text-white border-ink'
-                        : 'bg-card text-ink-muted border-hairline hover:text-ink'
-                    }`}
-                  >
-                    {niche}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Results Header Bar */}
-      {activeTotal > 0 && (
-        <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-5">
-          <div className="flex items-center justify-between gap-4">
-            <p className="text-sm text-ink-muted">
-              Showing <span className="font-tabular font-semibold text-ink">{activeVisible}</span>{' '}
-              of <span className="font-tabular font-semibold text-ink">{activeTotal}</span>{' '}
-              {mode === 'briefs'
-                ? activeTotal === 1
-                  ? 'open brief'
-                  : 'open briefs'
-                : activeTotal === 1
-                  ? 'vetted creator'
-                  : 'vetted creators'}
-            </p>
-            <button
-              type="button"
-              onClick={handleViewAll}
-              className="px-4 py-1.5 rounded-full border border-hairline bg-card text-xs font-semibold text-ink hover:bg-panel transition-colors whitespace-nowrap"
-            >
-              {isExpanded && !hasFilters ? 'Show less' : 'View all'}
-            </button>
-          </div>
-        </section>
-      )}
-
-      {/* Briefs & Creators Grids with smooth mode transitions */}
-      <AnimatePresence mode="wait">
-        {mode === 'briefs' ? (
-          <motion.section
-            key={`briefs-${activeNiche}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: PREMIUM_EASE }}
-            className="max-w-[1280px] mx-auto px-6 sm:px-8"
-          >
-            {filteredBriefs.length === 0 ? (
-              <div className="bg-card border border-hairline rounded-2xl p-12 text-center">
-                <p className="font-display text-lg font-semibold text-ink">
-                  No briefs match your current filter
-                </p>
-                <p className="text-sm text-ink-muted mt-1.5 mb-5">
-                  Try switching categories or clearing your search query.
-                </p>
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium btn-press"
-                >
-                  Reset filters
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {visibleBriefs.map((brief, idx) => {
-                  const alreadyPitched = pitches.some((p) => p.briefId === brief.id);
-                  return (
-                    <motion.div
-                      key={brief.id}
-                      initial={{ opacity: 0, y: 14, scale: 0.99 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{
-                        duration: 0.34,
-                        delay: Math.min(idx * 0.04, 0.24),
-                        ease: PREMIUM_EASE,
-                      }}
-                      className="bg-card rounded-2xl p-6 border border-hairline flex flex-col justify-between gap-6 card-hover-lift"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-3 mb-4 text-xs">
-                          <span className="font-semibold text-ink-muted truncate">{brief.brand}</span>
-                          <span className="text-emerald-700 font-semibold whitespace-nowrap shrink-0">
-                            {alreadyPitched ? 'Pitch Sent' : brief.status}
-                          </span>
-                        </div>
-                        <h2 className="font-display text-[20px] font-semibold tracking-tight text-ink mb-2">
-                          {brief.title}
-                        </h2>
-                        <p className="text-sm text-ink-muted leading-relaxed">{brief.description}</p>
-                        <div className="mt-4 text-xs text-ink-muted">
-                          {brief.niche} · {brief.spotsFilled} of {brief.spotsTotal} filled
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-hairline flex items-center justify-between gap-4">
-                        <div>
-                          <div className="font-tabular font-bold text-ink">
-                            {formatCurrency(brief.budget)}
+                  </div>
+                ) : viewMode === 'linkedin' ? (
+                  <div className="space-y-3">
+                    {filteredBriefs.map((brief) => {
+                      const alreadyPitched = pitches.some((p) => p.briefId === brief.id);
+                      return (
+                        <article
+                          key={brief.id}
+                          className="rounded-2xl border border-hairline bg-card hover:border-ink/40 transition-colors p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                        >
+                          <div className="min-w-0 space-y-1 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h2 className="text-base font-semibold text-ink">{brief.title}</h2>
+                              <span className="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-semibold uppercase tracking-wider">
+                                {brief.brand}
+                              </span>
+                            </div>
+                            <p className="text-[13px] text-ink-muted line-clamp-1">
+                              {brief.description}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-3 text-xs font-tabular text-ink-muted">
+                              <span>{brief.niche}</span>
+                              <span>·</span>
+                              <span>{brief.deliverables}</span>
+                              <span>·</span>
+                              <span className="text-emerald-700 font-semibold">
+                                {brief.spotsFilled}/{brief.spotsTotal} filled
+                              </span>
+                            </div>
                           </div>
-                          <div className="text-xs text-ink-muted">{brief.deliverables}</div>
-                        </div>
-                        {isBrandUser ? (
-                          <Link
-                            href="/brand-deals"
-                            className="px-4 py-2 rounded-full border border-hairline bg-panel text-ink-muted hover:text-ink text-xs font-medium whitespace-nowrap shrink-0 transition-colors"
-                          >
-                            Brand View
-                          </Link>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setSelectedBrief(brief)}
-                            className={`px-4 py-2 rounded-full text-xs font-medium btn-press whitespace-nowrap shrink-0 ${
-                              alreadyPitched
-                                ? 'border border-hairline bg-panel text-ink hover:bg-canvas'
-                                : 'bg-ink text-white hover:bg-ink/90'
-                            }`}
-                          >
-                            {alreadyPitched ? 'Edit Pitch' : 'Pitch Brief'}
-                          </button>
-                        )}
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            )}
-          </motion.section>
-        ) : (
-          <motion.section
-            key={`creators-${activeNiche}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: PREMIUM_EASE }}
-            className="max-w-[1280px] mx-auto px-6 sm:px-8"
-          >
-            {filteredCreators.length === 0 ? (
-              <div className="bg-card border border-hairline rounded-2xl p-12 text-center">
-                <p className="font-display text-lg font-semibold text-ink">
-                  No creators match your current filter
-                </p>
-                <p className="text-sm text-ink-muted mt-1.5 mb-5">
-                  Try selecting All Niches or clearing your search query.
+                          <div className="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-hairline shrink-0">
+                            <div className="text-left md:text-right">
+                              <div className="font-tabular text-[15px] font-bold text-ink">
+                                {formatCurrency(brief.budget)}
+                              </div>
+                              <div className="text-[11px] font-tabular text-ink-muted">
+                                {alreadyPitched ? 'Pitch Sent' : brief.status}
+                              </div>
+                            </div>
+                            {isBrandUser ? (
+                              <Link
+                                href="/brand-deals"
+                                className="px-4 py-2 rounded-full border border-hairline bg-panel text-ink-muted hover:text-ink text-xs font-medium whitespace-nowrap transition-colors"
+                              >
+                                Brand View
+                              </Link>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setSelectedBrief(brief)}
+                                className="px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-zinc-800 btn-press whitespace-nowrap cursor-pointer"
+                              >
+                                {alreadyPitched ? 'Edit Pitch' : 'Pitch Brief'}
+                              </button>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div
+                    className={cn(
+                      'grid gap-6',
+                      viewMode === 'cards'
+                        ? 'grid-cols-1 md:grid-cols-2'
+                        : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+                    )}
+                  >
+                    {filteredBriefs.map((brief) => {
+                      const alreadyPitched = pitches.some((p) => p.briefId === brief.id);
+                      return (
+                        <article
+                          key={brief.id}
+                          className="rounded-3xl border border-hairline bg-card p-6 flex flex-col justify-between gap-5 hover:border-ink/40 transition-colors"
+                        >
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between gap-3 text-xs">
+                              <span className="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-semibold uppercase tracking-wider truncate">
+                                {brief.brand}
+                              </span>
+                              <span className="text-emerald-700 font-semibold font-tabular whitespace-nowrap">
+                                {alreadyPitched ? 'Pitch Sent' : brief.status}
+                              </span>
+                            </div>
+                            <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
+                              {brief.title}
+                            </h2>
+                            <p className="text-[13px] text-ink-muted leading-relaxed">
+                              {brief.description}
+                            </p>
+                            <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-panel border border-hairline text-xs">
+                              <div>
+                                <span className="text-ink-muted block text-[11px]">Budget</span>
+                                <span className="font-semibold text-ink font-tabular">
+                                  {formatCurrency(brief.budget)}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="text-ink-muted block text-[11px]">Niche</span>
+                                <span className="font-semibold text-ink truncate block">
+                                  {brief.niche}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="text-ink-muted block text-[11px]">Spots</span>
+                                <span className="font-semibold text-emerald-700 font-tabular">
+                                  {brief.spotsFilled}/{brief.spotsTotal}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between pt-3 border-t border-hairline gap-3">
+                            <span className="text-xs text-ink-muted truncate">
+                              {brief.deliverables}
+                            </span>
+                            {isBrandUser ? (
+                              <Link
+                                href="/brand-deals"
+                                className="px-4 py-2 rounded-full border border-hairline bg-panel text-ink-muted hover:text-ink text-xs font-medium whitespace-nowrap transition-colors"
+                              >
+                                Brand View
+                              </Link>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setSelectedBrief(brief)}
+                                className={cn(
+                                  'px-4 py-2 rounded-full text-xs font-semibold btn-press whitespace-nowrap cursor-pointer',
+                                  alreadyPitched
+                                    ? 'border border-hairline bg-panel text-ink hover:bg-canvas'
+                                    : 'bg-ink text-white hover:bg-zinc-800'
+                                )}
+                              >
+                                {alreadyPitched ? 'Edit Pitch' : 'Pitch Brief'}
+                              </button>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
+              </motion.section>
+            ) : filteredDirectory.length === 0 ? (
+              <motion.section
+                key="explore-empty"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                className="rounded-3xl border border-hairline bg-card p-12 text-center space-y-3"
+              >
+                <SearchX className="w-9 h-9 text-ink-muted mx-auto" />
+                <h2 className="font-display text-lg font-semibold text-ink">
+                  No matching profiles found
+                </h2>
+                <p className="text-sm text-ink-muted">
+                  Try clearing your search query or switching back to All Niches.
                 </p>
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium btn-press"
+                  className="px-5 py-2 rounded-full bg-ink text-white text-xs font-semibold btn-press cursor-pointer"
                 >
-                  Reset filters
+                  Reset Filters
                 </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {visibleCreators.map((creator, idx) => (
-                  <motion.div
-                    key={creator.id}
-                    initial={{ opacity: 0, y: 14, scale: 0.99 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{
-                      duration: 0.34,
-                      delay: Math.min(idx * 0.04, 0.24),
-                      ease: PREMIUM_EASE,
-                    }}
-                    className="bg-card rounded-2xl p-6 border border-hairline flex flex-col justify-between gap-6 group card-hover-lift"
+              </motion.section>
+            ) : viewMode === 'cards' ? (
+              /* VIEW 1: MARKETPLACE TRUST CARDS */
+              <motion.section
+                key={`cards-${typeFilter}-${activeNiche}-${sortMode}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: PREMIUM_EASE }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                aria-label="Explore brands and creators trust cards"
+              >
+                {filteredDirectory.map((item) => (
+                  <article
+                    key={item.id}
+                    onClick={() => setPreviewItem(item)}
+                    className="cursor-pointer rounded-3xl border border-hairline bg-card p-6 flex flex-col justify-between gap-5 hover:border-ink/50 transition-all card-hover-lift"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-3 mb-5">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="relative w-12 h-12 rounded-full overflow-hidden border border-hairline bg-panel shrink-0">
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-hairline bg-panel shrink-0">
                             <SafeImage
-                              src={creator.avatar}
-                              alt={creator.name}
+                              src={item.image}
+                              alt={item.name}
                               fill
-                              sizes="48px"
-                              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                              fallbackLabel={creator.initials}
+                              sizes="56px"
+                              className="object-cover object-top"
+                              fallbackLabel={item.initials}
                             />
                           </div>
                           <div className="min-w-0">
-                            <div className="flex items-center gap-1">
-                              <span className="font-semibold text-sm text-ink truncate">
-                                {creator.name}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span
+                                className={cn(
+                                  'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',
+                                  item.type === 'brand'
+                                    ? 'bg-emerald-700 text-white'
+                                    : 'bg-panel border border-hairline text-ink-muted'
+                                )}
+                              >
+                                {item.type}
                               </span>
-                              <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                              <h2 className="text-[17px] font-semibold text-ink truncate">
+                                {item.name}
+                              </h2>
+                              <span className="text-xs font-tabular text-ink-muted">
+                                {item.handle}
+                              </span>
                             </div>
-                            <div className="text-xs text-ink-muted truncate">
-                              {creator.niche.split(' ')[0]} · {creator.followers}
-                            </div>
+                            <p className="text-xs text-ink-muted mt-0.5 truncate">
+                              {item.nicheLabel} · {item.location}
+                            </p>
                           </div>
                         </div>
-                        <span className="font-tabular text-xs font-medium text-ink-muted whitespace-nowrap shrink-0">
-                          {creator.engagementRate} eng.
+
+                        <div className="text-right shrink-0">
+                          <span className="inline-block px-2.5 py-1 rounded-md bg-emerald-700 text-white text-xs font-semibold font-tabular">
+                            {item.rating}
+                          </span>
+                          <div className="text-[11px] text-ink-muted mt-1 font-tabular">
+                            {item.reviewCount} reviews
+                          </div>
+                        </div>
+                      </div>
+
+                      <p className="text-[13px] text-ink-muted leading-relaxed">
+                        {item.bio}
+                      </p>
+
+                      <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-panel border border-hairline text-xs">
+                        <div>
+                          <span className="text-ink-muted block text-[11px]">
+                            {item.meta1Label}
+                          </span>
+                          <span className="font-semibold text-ink font-tabular">
+                            {item.meta1}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-ink-muted block text-[11px]">
+                            {item.meta2Label}
+                          </span>
+                          <span className="font-semibold text-ink font-tabular">
+                            {item.meta2}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-ink-muted block text-[11px]">
+                            {item.meta3Label}
+                          </span>
+                          <span className="font-semibold text-emerald-700 font-tabular">
+                            {item.meta3}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-hairline">
+                      <span className="text-xs text-ink-muted">
+                        Click card for quick view
+                      </span>
+                      <Link
+                        href={item.profileHref}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
+                      >
+                        <span>Open Profile</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </motion.section>
+            ) : viewMode === 'pinterest' ? (
+              /* VIEW 2: PINTEREST VISUAL GRID */
+              <motion.section
+                key={`pinterest-${typeFilter}-${activeNiche}-${sortMode}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: PREMIUM_EASE }}
+                className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5"
+                aria-label="Explore brands and creators visual grid"
+              >
+                {filteredDirectory.map((item) => (
+                  <article
+                    key={item.id}
+                    onClick={() => setPreviewItem(item)}
+                    className="break-inside-avoid cursor-pointer rounded-2xl border border-hairline bg-card overflow-hidden hover:border-ink/50 transition-all group"
+                  >
+                    <div
+                      className={cn(
+                        'relative w-full overflow-hidden bg-panel',
+                        item.imageHeightClass
+                      )}
+                    >
+                      <SafeImage
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                        fallbackLabel={item.initials}
+                      />
+                      <span
+                        className={cn(
+                          'absolute top-3 left-3 px-2.5 py-1 rounded-full text-white text-[11px] font-semibold uppercase tracking-wider',
+                          item.type === 'brand' ? 'bg-emerald-700' : 'bg-ink/90'
+                        )}
+                      >
+                        {item.badgeLeft}
+                      </span>
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-ink text-[11px] font-semibold font-tabular">
+                        {item.meta1}
+                      </span>
+                    </div>
+                    <div className="p-4 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <h2 className="text-[15px] font-semibold text-ink group-hover:underline truncate">
+                            {item.name}
+                          </h2>
+                          <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                        </div>
+                        <span className="text-xs font-tabular font-semibold text-ink shrink-0">
+                          {item.rating}
                         </span>
                       </div>
-                      <p className="text-sm text-ink-muted leading-relaxed">{creator.bio}</p>
-                      <div className="mt-4 text-xs text-ink-muted">
-                        {creator.platforms.join(' · ')} · {creator.roas} avg. ROAS
-                      </div>
+                      <p className="text-xs text-ink-muted truncate">
+                        {item.nicheLabel} · {item.location}
+                      </p>
                     </div>
-
-                    <div className="pt-4 border-t border-hairline flex items-center justify-between gap-4">
-                      <div>
-                        <div className="font-tabular font-bold text-ink">
-                          {formatCurrency(creator.startingRate)}
-                        </div>
-                        <div className="text-xs text-ink-muted">Starting package</div>
-                      </div>
-                      {isCreatorUser ? (
-                        <Link
-                          href="/profile"
-                          className="px-4 py-2 rounded-full border border-hairline bg-panel text-ink hover:bg-canvas text-xs font-medium whitespace-nowrap shrink-0 transition-colors"
-                        >
-                          View Portfolio
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCreator(creator)}
-                          className="bg-ink text-white px-4 py-2 rounded-full text-xs font-medium hover:bg-ink/90 btn-press whitespace-nowrap shrink-0"
-                        >
-                          Send Brief
-                        </button>
-                      )}
-                    </div>
-                  </motion.div>
+                  </article>
                 ))}
-              </div>
-            )}
-          </motion.section>
-        )}
-      </AnimatePresence>
-
-      {/* Bottom More & View All Controls */}
-      {activeTotal > 0 && (remainingCount > 0 || activeTotal > INITIAL_VISIBLE_COUNT) && (
-        <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mt-10">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {remainingCount > 0 ? (
-              <>
-                <button
-                  type="button"
-                  onClick={handleLoadMore}
-                  className="group px-6 py-2.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-ink/90 btn-press inline-flex items-center gap-2 whitespace-nowrap"
-                >
-                  <span>More</span>
-                  <span className="font-tabular text-white/75 text-xs">
-                    +{Math.min(LOAD_MORE_STEP, remainingCount)}
-                  </span>
-                  <ChevronDown className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleViewAll}
-                  className="px-6 py-2.5 rounded-full border border-hairline bg-card text-ink text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
-                >
-                  View all ({activeTotal})
-                </button>
-              </>
+              </motion.section>
             ) : (
-              <button
-                type="button"
-                onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
-                className="group px-6 py-2.5 rounded-full border border-hairline bg-card text-ink text-sm font-medium hover:bg-panel btn-press inline-flex items-center gap-2 whitespace-nowrap"
+              /* VIEW 3: LINKEDIN STRUCTURED LIST */
+              <motion.section
+                key={`linkedin-${typeFilter}-${activeNiche}-${sortMode}`}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: PREMIUM_EASE }}
+                className="space-y-3"
+                aria-label="Explore brands and creators list"
               >
-                <span>Show less</span>
-                <ChevronUp className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" />
-              </button>
+                {filteredDirectory.map((item) => (
+                  <article
+                    key={item.id}
+                    onClick={() => setPreviewItem(item)}
+                    className="cursor-pointer rounded-2xl border border-hairline bg-card hover:border-ink/50 transition-all p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-4 flex-1 min-w-0">
+                      <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-hairline bg-panel shrink-0">
+                        <SafeImage
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          sizes="56px"
+                          className="object-cover object-top"
+                          fallbackLabel={item.initials}
+                        />
+                      </div>
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h2 className="text-base font-semibold text-ink">
+                            {item.name}
+                          </h2>
+                          <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                          <span
+                            className={cn(
+                              'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',
+                              item.type === 'brand'
+                                ? 'bg-emerald-700 text-white'
+                                : 'bg-panel border border-hairline text-ink-muted'
+                            )}
+                          >
+                            {item.type}
+                          </span>
+                          <span className="text-xs font-tabular text-ink-muted">
+                            {item.handle}
+                          </span>
+                        </div>
+                        <p className="text-[13px] text-ink-muted truncate">
+                          {item.bio}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-3 text-xs font-tabular text-ink-muted">
+                          <span>{item.location}</span>
+                          <span>·</span>
+                          <span>{item.meta2}</span>
+                          <span>·</span>
+                          <span className="text-emerald-700 font-semibold">
+                            {item.meta3}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-hairline shrink-0">
+                      <div className="text-left md:text-right">
+                        <div className="font-tabular text-[15px] font-bold text-ink">
+                          {item.meta1}
+                        </div>
+                        <div className="text-[11px] font-tabular text-ink-muted">
+                          {item.rating} ({item.reviewCount} reviews)
+                        </div>
+                      </div>
+                      <Link
+                        href={item.profileHref}
+                        onClick={(e) => e.stopPropagation()}
+                        className="px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
+                      >
+                        View Profile
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </motion.section>
             )}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* QUICK PROFILE PREVIEW MODAL */}
+      <ModalShell
+        open={Boolean(previewItem)}
+        onClose={() => setPreviewItem(null)}
+        title={previewItem?.name ?? 'Profile Preview'}
+        subtitle={
+          previewItem
+            ? `${previewItem.handle} · ${previewItem.location} · ${previewItem.rating} (${previewItem.reviewCount} reviews)`
+            : undefined
+        }
+      >
+        {previewItem && (
+          <div className="space-y-4">
+            <div className="relative h-48 w-full rounded-2xl overflow-hidden border border-hairline bg-panel">
+              <SafeImage
+                src={previewItem.image}
+                alt={previewItem.name}
+                fill
+                sizes="520px"
+                className="object-cover object-top"
+                fallbackLabel={previewItem.initials}
+              />
+              <span
+                className={cn(
+                  'absolute bottom-3 left-3 px-3 py-1 rounded-full text-white text-xs font-semibold uppercase tracking-wider',
+                  previewItem.type === 'brand' ? 'bg-emerald-700' : 'bg-ink/90'
+                )}
+              >
+                {previewItem.type} · {previewItem.rating}
+              </span>
+            </div>
+
+            <p className="text-sm text-ink-muted leading-relaxed">{previewItem.bio}</p>
+
+            <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-canvas border border-hairline text-xs">
+              <div>
+                <span className="text-ink-muted block text-[11px]">
+                  {previewItem.meta1Label}
+                </span>
+                <strong className="text-ink font-tabular text-[13px]">
+                  {previewItem.meta1}
+                </strong>
+              </div>
+              <div>
+                <span className="text-ink-muted block text-[11px]">
+                  {previewItem.meta2Label}
+                </span>
+                <strong className="text-ink font-tabular text-[13px]">
+                  {previewItem.meta2}
+                </strong>
+              </div>
+              <div>
+                <span className="text-ink-muted block text-[11px]">
+                  {previewItem.meta3Label}
+                </span>
+                <strong className="text-emerald-700 font-tabular text-[13px]">
+                  {previewItem.meta3}
+                </strong>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-hairline">
+              <Link
+                href={previewItem.profileHref}
+                onClick={() => setPreviewItem(null)}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
+              >
+                <span>Open Full Profile</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+              {canSendBriefToCreator(previewItem) && (
+                <button
+                  type="button"
+                  onClick={() => handlePreviewPrimaryAction(previewItem)}
+                  className="px-5 py-3 rounded-full border border-hairline bg-card hover:border-ink text-ink text-xs font-semibold transition-colors btn-press whitespace-nowrap cursor-pointer"
+                >
+                  Send Brief
+                </button>
+              )}
+              {canPitchBrand(previewItem) && (
+                <button
+                  type="button"
+                  onClick={() => handlePreviewPrimaryAction(previewItem)}
+                  className="px-5 py-3 rounded-full border border-hairline bg-card hover:border-ink text-ink text-xs font-semibold transition-colors btn-press whitespace-nowrap cursor-pointer"
+                >
+                  Pitch Brief
+                </button>
+              )}
+            </div>
           </div>
-        </section>
-      )}
+        )}
+      </ModalShell>
 
       {!isBrandUser && (
         <BriefPitchModal brief={selectedBrief} onClose={() => setSelectedBrief(null)} />

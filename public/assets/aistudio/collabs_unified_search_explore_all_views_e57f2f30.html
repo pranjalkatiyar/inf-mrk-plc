@@ -1,0 +1,666 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs | Unified Search &amp; Explore Directory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffffff',
+        'primary-hover': '#d9d9d9',
+        'on-primary': '#000000',
+        secondary: '#10b981',
+        neutral: '#0f172a',
+        accent: '#3b82f6',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .font-mono-geist { font-family: 'Geist Mono', monospace; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-[1024px] flex flex-col text-[14px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- STICKY TOP NAVIGATION -->
+  <nav class="sticky top-0 z-40 w-full border-b border-[#E7E7E4] bg-[#F7F7F5]/90 backdrop-blur-md">
+    <div class="max-w-[1280px] mx-auto px-8 flex justify-between items-center h-[68px]">
+      <div class="flex items-center gap-8">
+        <a class="text-[20px] font-bold tracking-tighter text-[#111111]" href="../collabs-collabstr-landing/CollabstrLanding.html">Collabs</a>
+        <div class="hidden md:flex items-center gap-6">
+          <a class="text-[13px] font-semibold text-[#111111] border-b-2 border-[#111111] pb-1" href="UnifiedDirectory.html">Explore &amp; Search</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111]" href="../collabs-creator-dashboard/CreatorDashboard.html">Creator Dashboard</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111]" href="../collabs-brand-dashboard/BrandDashboard.html">Brand Dashboard</a>
+          <a class="text-[13px] font-medium text-[#6B6B6B] hover:text-[#111111]" href="../collabs-creator-view-visual/CreatorProfileVisualGrid.html">@mayalin</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[12px] font-medium text-[#111111]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+          <span>0% Creator Fee</span>
+        </span>
+        <a href="../collabs-creator-dashboard/CreatorDashboard.html" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[#FCFCFB] border border-[#E7E7E4] hover:border-[#111111] transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDROl7SK2-uMjJefSd7GxAB0MlELB9zbXgiiokJGKcMDzuFKxCQIdf1u8rGceDMicsVAlQH5vJqjH3Xx_wO6jqLUlEJYylf7fSAxBgtmb8GlASnwZPSeXwq5LrNK4YCeUNp4etYoqZeGAJHhoAA1jihZqcbAuEToBigH19zhgLRamcf8WK55df-h6jwL1jkYEHUPorCJP5mrH6uQBfkr2crNiLlfPS4qy2Kz4ZfMTyq7UI68iEaLwux1KTCXZRhnBs" alt="Maya Lin" class="w-7 h-7 rounded-full object-cover">
+          <span class="text-[12px] font-semibold text-[#111111]">Maya Lin</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 py-8 space-y-6">
+
+    <!-- UNIFIED SEARCH + 3-VIEW SWITCHER HERO -->
+    <section class="rounded-3xl border border-[#E7E7E4] bg-[#FCFCFB] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[11px] font-mono-geist uppercase tracking-wider text-[#6B6B6B]">
+            <span class="material-symbols-outlined text-[14px] text-[#111111]">travel_explore</span>
+            <span>Unified Marketplace Directory · Verified Reviews &amp; Payout Speeds</span>
+          </div>
+          <h1 class="text-[32px] font-bold tracking-tight text-[#111111]">Search &amp; Explore Brands &amp; Creators</h1>
+          <p class="text-[14px] text-[#6B6B6B] max-w-2xl">Switch between Marketplace Trust Cards, Pinterest Visual Grid, or LinkedIn List View — click any profile to inspect verified reviews, rates, and open briefs.</p>
+        </div>
+
+        <!-- 3-WAY VIEW SWITCHER -->
+        <div class="inline-flex items-center p-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] shrink-0 self-start lg:self-auto" role="group" aria-label="Choose directory view">
+          <button type="button" data-view="cards" class="view-switch px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[12px] font-semibold flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[15px]">view_agenda</span>
+            <span>Trust Cards</span>
+          </button>
+          <button type="button" data-view="pinterest" class="view-switch px-3.5 py-1.5 rounded-full text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[15px]">grid_view</span>
+            <span>Pinterest Grid</span>
+          </button>
+          <button type="button" data-view="linkedin" class="view-switch px-3.5 py-1.5 rounded-full text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[15px]">view_list</span>
+            <span>LinkedIn List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SEARCH + SORT BAR -->
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined text-[20px] text-[#6B6B6B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input id="searchInput" type="text" placeholder="Search by brand, creator @handle, niche (skincare, audio, home), or deliverable..." class="w-full pl-11 pr-10 py-3 rounded-2xl bg-[#F3F2EF] border border-[#E7E7E4] text-[14px] text-[#111111] placeholder:text-[#6B6B6B] focus:bg-white focus:border-[#111111] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] transition-colors">
+          <button type="button" id="clearSearchBtn" hidden aria-label="Clear search" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6B6B6B] hover:text-[#111111] p-1">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <select id="sortSelect" aria-label="Sort results" class="px-4 py-3 rounded-2xl bg-[#F3F2EF] border border-[#E7E7E4] text-[13px] font-medium text-[#111111] focus:border-[#111111] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] cursor-pointer">
+          <option value="rating">Sort: Highest Rated ★</option>
+          <option value="reviews">Sort: Most Reviews</option>
+          <option value="speed">Sort: Fastest Payout / Delivery</option>
+        </select>
+      </div>
+
+      <!-- ENTITY TYPE + NICHE FILTERS -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-3 border-t border-[#E7E7E4]">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Entity type">
+          <button type="button" data-type="all" class="type-pill px-4 py-1.5 rounded-full bg-[#111111] text-white text-[12px] font-semibold">All (8)</button>
+          <button type="button" data-type="brand" class="type-pill px-4 py-1.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium">Brands (4)</button>
+          <button type="button" data-type="creator" class="type-pill px-4 py-1.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium">Creators (4)</button>
+          <span class="text-[12px] font-mono-geist text-[#6B6B6B] ml-2" id="resultCountLabel">Showing 8 verified profiles</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[12px] font-medium text-[#6B6B6B] mr-1">Niche:</span>
+          <button type="button" data-niche="all" class="niche-pill px-3 py-1 rounded-full bg-[#111111] text-white text-[12px] font-medium">All</button>
+          <button type="button" data-niche="skincare" class="niche-pill px-3 py-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium">Skincare &amp; Beauty</button>
+          <button type="button" data-niche="tech" class="niche-pill px-3 py-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium">Tech &amp; Audio</button>
+          <button type="button" data-niche="home" class="niche-pill px-3 py-1 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B] hover:text-[#111111] text-[12px] font-medium">Home &amp; Design</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC RESULTS CONTAINER (RENDERS ACTIVE VIEW: TRUST CARDS / PINTEREST GRID / LINKEDIN LIST) -->
+    <section id="resultsContainer" aria-live="polite"></section>
+
+    <!-- EMPTY STATE -->
+    <section id="emptyState" hidden class="rounded-3xl border border-[#E7E7E4] bg-[#FCFCFB] p-12 text-center space-y-3">
+      <span class="material-symbols-outlined text-[36px] text-[#6B6B6B]">search_off</span>
+      <h2 class="text-[18px] font-semibold text-[#111111]">No matching profiles found</h2>
+      <p class="text-[13px] text-[#6B6B6B]">Try clearing your search query or switching back to All Niches.</p>
+      <button type="button" id="resetFiltersBtn" class="px-5 py-2 rounded-full bg-[#111111] text-white text-[12px] font-semibold">Reset Filters</button>
+    </section>
+
+  </main>
+
+  <!-- QUICK PROFILE PREVIEW MODAL -->
+  <div id="profileModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-[560px] rounded-3xl border border-[#E7E7E4] bg-white p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img id="modalImg" src="https://lh3.googleusercontent.com/aida/ALJJyrDROl7SK2-uMjJefSd7GxAB0MlELB9zbXgiiokJGKcMDzuFKxCQIdf1u8rGceDMicsVAlQH5vJqjH3Xx_wO6jqLUlEJYylf7fSAxBgtmb8GlASnwZPSeXwq5LrNK4YCeUNp4etYoqZeGAJHhoAA1jihZqcbAuEToBigH19zhgLRamcf8WK55df-h6jwL1jkYEHUPorCJP5mrH6uQBfkr2crNiLlfPS4qy2Kz4ZfMTyq7UI68iEaLwux1KTCXZRhnBs" alt class="w-16 h-16 rounded-2xl object-cover border border-[#E7E7E4] shrink-0">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modalEntity" class="px-2 py-0.5 rounded-full bg-[#F3F2EF] border border-[#E7E7E4] text-[10px] font-semibold uppercase tracking-wider text-[#6B6B6B]">Creator</span>
+              <h2 id="modalTitle" class="text-[20px] font-bold text-[#111111]">Maya Lin</h2>
+            </div>
+            <div id="modalSub" class="text-[13px] text-[#6B6B6B] mt-0.5">@mayalin · Brooklyn, NY</div>
+          </div>
+        </div>
+        <button type="button" id="closeModalBtn" aria-label="Close preview" class="w-9 h-9 rounded-full bg-[#F3F2EF] hover:bg-[#E7E7E4] flex items-center justify-center text-[#111111]">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <p id="modalBio" class="text-[14px] text-[#6B6B6B] leading-relaxed"></p>
+
+      <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-[#F7F7F5] border border-[#E7E7E4] text-[12px]">
+        <div>
+          <span id="modalLabel1" class="text-[#6B6B6B] block text-[11px]">Rate / Brief</span>
+          <strong id="modalVal1" class="text-[#111111] font-mono-geist text-[13px]"></strong>
+        </div>
+        <div>
+          <span id="modalLabel2" class="text-[#6B6B6B] block text-[11px]">Engagement / Collabs</span>
+          <strong id="modalVal2" class="text-[#111111] font-mono-geist text-[13px]"></strong>
+        </div>
+        <div>
+          <span id="modalLabel3" class="text-[#6B6B6B] block text-[11px]">Trust / Speed</span>
+          <strong id="modalVal3" class="text-emerald-700 font-mono-geist text-[13px]"></strong>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2 border-t border-[#E7E7E4]">
+        <button type="button" id="modalDismissBtn" class="px-4 py-2 rounded-full bg-[#F3F2EF] hover:bg-[#E7E7E4] text-[13px] font-medium text-[#111111]">Close</button>
+        <a id="modalProfileLink" href="../collabs-creator-view-visual/CreatorProfileVisualGrid.html" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-[13px] font-semibold transition-colors">
+          <span>Open Full Profile</span>
+          <span class="material-symbols-outlined text-[15px]">arrow_outward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="3dd18a3f16be38f8===../../images/editorial_brand_solstice.jpg|||ca93d5da857e40a5===../../images/editorial_creator_maya.jpg|||24f3533f9c536425===../../images/editorial_audio_norden.jpg|||40250ff4325fbf62===../../images/creator_tiki_portrait.jpg|||f33f2275f013f302===../../images/editorial_home_kanso.jpg|||e7b26aa7f72fa0fa===../../images/creator_allee_portrait.jpg|||8ca6d84ac7bc5551===../../images/creator_chelsea_portrait.jpg|||5687f1cbd0986efe===../../images/collabs_studio_backdrop.jpg">
+    (function () {
+      const PROFILES = [
+        {
+          id: 'solstice',
+          entity: 'brand',
+          niche: 'skincare',
+          name: 'Solstice Skincare',
+          handle: '@solsticeskin',
+          location: 'Los Angeles, CA',
+          nicheLabel: 'Clean Beauty & Skincare',
+          rating: 4.9,
+          reviews: 38,
+          speed: 42,
+          bio: 'Clean botanical skincare brand funding fast-turnaround Reels and TikToks. Average escrow release in 42 minutes.',
+          m1Label: 'Top Brief', m1Val: '$2,400 / Reel',
+          m2Label: 'Open Collabs', m2Val: '3 funded',
+          m3Label: 'Avg Payout', m3Val: '42m release',
+          pinHeight: 'h-56',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDaVKUoJeZ_ZCwrr5rU532HIhn4w6x5h6pApoVZdUxEfSsfDwoav6wai79LUe8Bifwn_pZUj7PU72pPZHYmKT1AM5G1oWVmTk2qMM71f3ljME0DLU_oDb33KnylQD7S5XhI_4RLZuixKlnUQeQ8wGoboi9uGKN40n9_kEu_p1pY2nL8mmJEXX-POpcOlA4HY5HEQwAJGZiCYg71GReZPIWRH-4ykQhFpzapTOZcvET_uWSSajX30gAk33hu71VyDN4m',
+          href: '../collabs-brand-view/BrandProfileForCreators.html'
+        },
+        {
+          id: 'maya',
+          entity: 'creator',
+          niche: 'skincare',
+          name: 'Maya Lin',
+          handle: '@mayalin',
+          location: 'Brooklyn, NY',
+          nicheLabel: 'Skincare & Analog Film',
+          rating: 4.95,
+          reviews: 19,
+          speed: 10,
+          bio: 'Beauty, Skincare & Analog Film Creator. Direct-to-brand short-form storytelling shot on 35mm and cinema glass.',
+          m1Label: 'Starting Rate', m1Val: 'From $950+',
+          m2Label: 'Avg Engagement', m2Val: '5.1% · 286K',
+          m3Label: 'Reliability', m3Val: '100% On-Time',
+          pinHeight: 'h-72',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDROl7SK2-uMjJefSd7GxAB0MlELB9zbXgiiokJGKcMDzuFKxCQIdf1u8rGceDMicsVAlQH5vJqjH3Xx_wO6jqLUlEJYylf7fSAxBgtmb8GlASnwZPSeXwq5LrNK4YCeUNp4etYoqZeGAJHhoAA1jihZqcbAuEToBigH19zhgLRamcf8WK55df-h6jwL1jkYEHUPorCJP5mrH6uQBfkr2crNiLlfPS4qy2Kz4ZfMTyq7UI68iEaLwux1KTCXZRhnBs',
+          href: '../collabs-creator-view-visual/CreatorProfileVisualGrid.html'
+        },
+        {
+          id: 'norden',
+          entity: 'brand',
+          niche: 'tech',
+          name: 'Norden Audio',
+          handle: '@nordenaudio',
+          location: 'Copenhagen, DK',
+          nicheLabel: 'Consumer Audio & Tech',
+          rating: 4.8,
+          reviews: 24,
+          speed: 60,
+          bio: 'Scandinavian acoustic studio hiring tech & lifestyle creators for ANC headphone unboxings and desk setup series.',
+          m1Label: 'Top Brief', m1Val: '$3,200 / Short',
+          m2Label: 'Open Collabs', m2Val: '2 funded',
+          m3Label: 'Avg Payout', m3Val: '1h release',
+          pinHeight: 'h-64',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCCnTSqkmY6gTeYdJto4bVzxQ554IsfitlbZkkfSOUNQwIfnqvCU-leJfFxCEOLIw2urEkHC-bDAWZDYBvEyqnlOLOIIkpH0H9-alq4WMGX5gjknK3l1Dv8elHzIaCpAHmjcVrkxENBMfowjvDsMP5XlbbXKy8YUXcVNFVQlivV4GL4aD6RYyEvXmu6gvwmyaWoRT8dRrnjKzpN7i6uHICV_-9v32Woj5GzW4MGbuF6n5-1ne10Xbi8t5icMLCh0w0',
+          href: '../collabs-brand-view/BrandProfileForCreators.html'
+        },
+        {
+          id: 'tiki',
+          entity: 'creator',
+          niche: 'tech',
+          name: 'Tiki Vance',
+          handle: '@tikivance',
+          location: 'Austin, TX',
+          nicheLabel: 'Tech & Studio Audio',
+          rating: 4.9,
+          reviews: 27,
+          speed: 18,
+          bio: 'Minimal desk setups, studio audio unboxings, and crisp 4K YouTube Shorts for hardware & audio brands.',
+          m1Label: 'Starting Rate', m1Val: 'From $2,400',
+          m2Label: 'Avg Engagement', m2Val: '4.9% · 210K',
+          m3Label: 'Reliability', m3Val: '98% On-Time',
+          pinHeight: 'h-60',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAP6DndapytnND3sARF9blwMBlskrKuH2p6NlISHCb2g4S_9xcJaEHWgCcY66HNBGfbTYt6-3Rl045WV5qDO7p09-zGGBLnZqisCpSpPjWhOZmZWLwXiZc7QdHjRS9e1b1Y_76KpIY1G1zq7f4K0aR7wik0e_yTFPRpqd0uJmtuRdMrF6g7ScH8YP-dIF6aYp6EjuNzwiXR9dsuUqaydbjywzeLECvtEG41gfjQZ71W3H-vvE7N6PCSZxGM1bcqew',
+          href: '../collabs-brand-creator-details/BrandCreatorDetails.html'
+        },
+        {
+          id: 'kanso',
+          entity: 'brand',
+          niche: 'home',
+          name: 'Kanso Home',
+          handle: '@kansohome',
+          location: 'Portland, OR',
+          nicheLabel: 'Homeware & Ceramics',
+          rating: 4.8,
+          reviews: 21,
+          speed: 75,
+          bio: 'Architectural homeware & pour-over coffee studio collaborating with visual storytellers on 35mm and TikTok.',
+          m1Label: 'Top Brief', m1Val: '$1,850 / Reel',
+          m2Label: 'Open Collabs', m2Val: '2 funded',
+          m3Label: 'Avg Payout', m3Val: '1h 15m release',
+          pinHeight: 'h-56',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD85nYMa_hNFfKva_un0vBuNUcc9_kak-vchirJ_axJUKVvqfodzJGbHVZ2wqk8zC-GsSB7hL6KXAtoHoRtxc0ftQkTCDWKMJB9HRbLXzZbHI9Wku_tVMjY6QuouUxLXmkQQpjAB4TGQ6tiNpfhCw6JsSB23KHtmEHov6pEDgBswsQhGOg9vzNofn21_SKuJFf3gGGWev3oG5FlmJEYpSly94pEJ55wBwDG6URNkbuZsn3HEfP86RcvvkdldIM',
+          href: '../collabs-brand-view/BrandProfileForCreators.html'
+        },
+        {
+          id: 'allee',
+          entity: 'creator',
+          niche: 'home',
+          name: 'Allee Chen',
+          handle: '@alleechen',
+          location: 'Seattle, WA',
+          nicheLabel: 'Home & Interior Design',
+          rating: 5.0,
+          reviews: 16,
+          speed: 12,
+          bio: 'Slow living, ceramics, warm interior styling, and aesthetic product storytelling for homeware brands.',
+          m1Label: 'Starting Rate', m1Val: 'From $1,450',
+          m2Label: 'Avg Engagement', m2Val: '6.4% · 92K',
+          m3Label: 'Reliability', m3Val: '100% On-Time',
+          pinHeight: 'h-64',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3P9E6a1JXOI_44VkTU1ZXxUjU7-xW7G1PZYnoxw0zL31tOEHFLWx9Uhq6nvB8aKJnayYTFWgHORmSp4bMkkPqNCepZ-LAd-A522AoOaGLB5a6Nv6H6PECuGhzRyHbTDeX-lAWg44RzjoFqU58Y7KwwLGV6CakgPusR0lFUrAjmPPvnEZHZEQL4OTIh7uaVF8d_VGWf7N7PLylX3xJ6tuXWrcoABWVM8fQdmQEpSppnyd7r_D2J8gqav8ZHjCHyhE',
+          href: '../collabs-brand-creator-details/BrandCreatorDetails.html'
+        },
+        {
+          id: 'chelsea',
+          entity: 'creator',
+          niche: 'skincare',
+          name: 'Chelsea Wu',
+          handle: '@chelseawu',
+          location: 'Los Angeles, CA',
+          nicheLabel: 'Clinical Skincare & SPF',
+          rating: 4.9,
+          reviews: 31,
+          speed: 20,
+          bio: 'Ingredient-first skincare educator specializing in SPF tests, clinical breakdowns, and GRWM series.',
+          m1Label: 'Starting Rate', m1Val: 'From $2,900',
+          m2Label: 'Avg Engagement', m2Val: '5.1% · 320K',
+          m3Label: 'Reliability', m3Val: '100% On-Time',
+          pinHeight: 'h-72',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDlptoCIE_XVxDrO1pXHxznFhUFkOLJ2K-DxIkTHCjsWURjlt6pIHGnEDW5IIblJl-1CwFsQ4-ormr5AJcWgaFskCk5TWNFRgYicHnyLEcM7oUWFIyty-LvH2WUT05AS4KBn7bP3NSGkUM1M2F9sr8rlbc-HZR2fa-1DaVX3GwSrOIM_DxplVBOnmghkqmpx9DDjuOf3RkGGHOE-HH87iupikGvQ2ZVpa61Jd2-R0nyeb-PXYCwtIGgnovnxSENso4_',
+          href: '../collabs-brand-creator-details/BrandCreatorDetails.html'
+        },
+        {
+          id: 'studio',
+          entity: 'brand',
+          niche: 'home',
+          name: 'Atelier Lumiere',
+          handle: '@atelierlumiere',
+          location: 'New York, NY',
+          nicheLabel: 'Lifestyle & Daylight SPF',
+          rating: 4.85,
+          reviews: 14,
+          speed: 50,
+          bio: 'Editorial lifestyle & suncare collective commissioning 35mm carousels and natural-light video lookbooks.',
+          m1Label: 'Top Brief', m1Val: '$2,100 / Set',
+          m2Label: 'Open Collabs', m2Val: '2 funded',
+          m3Label: 'Avg Payout', m3Val: '50m release',
+          pinHeight: 'h-56',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAc-T5OzD73nkzrWI8DzGgyyZYqJXP1xrwMbEWU-u5LTnkcWTb4b6TsYwXeLYutWdYSy9Oe_2AZzk-tH8WkXv2gxazROesG4W3UiXa6AkiTwxu5VgRENKk6GfY_nAtjMpNEAam2lh3Ehuj7oQ0Yq6s4KGSzHy7LQc0ouU3SiBtNw6oUYNR28JsIuNMyFb6LhLZTaucBw1RGbm6m9STtvo_Z3NO_-3Rts3rnXyZXrYaLR9nmqm-cD9-b0CMMoJwE-Qcg',
+          href: '../collabs-brand-view/BrandProfileForCreators.html'
+        }
+      ];
+
+      let state = {
+        view: 'cards',
+        entity: 'all',
+        niche: 'all',
+        query: '',
+        sort: 'rating'
+      };
+
+      const resultsContainer = document.getElementById('resultsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const resultCountLabel = document.getElementById('resultCountLabel');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const sortSelect = document.getElementById('sortSelect');
+
+      const profileModal = document.getElementById('profileModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDismissBtn = document.getElementById('modalDismissBtn');
+
+      function openModal(item) {
+        document.getElementById('modalImg').src = item.img;
+        document.getElementById('modalImg').alt = item.name;
+        document.getElementById('modalEntity').textContent = item.entity === 'brand' ? 'Brand' : 'Creator';
+        document.getElementById('modalTitle').textContent = item.name;
+        document.getElementById('modalSub').textContent = `${item.handle} · ${item.location} · ${item.rating} ★ (${item.reviews} reviews)`;
+        document.getElementById('modalBio').textContent = item.bio;
+        document.getElementById('modalLabel1').textContent = item.m1Label;
+        document.getElementById('modalVal1').textContent = item.m1Val;
+        document.getElementById('modalLabel2').textContent = item.m2Label;
+        document.getElementById('modalVal2').textContent = item.m2Val;
+        document.getElementById('modalLabel3').textContent = item.m3Label;
+        document.getElementById('modalVal3').textContent = item.m3Val;
+        document.getElementById('modalProfileLink').href = item.href;
+        profileModal.hidden = false;
+      }
+
+      closeModalBtn.addEventListener('click', () => { profileModal.hidden = true; });
+      modalDismissBtn.addEventListener('click', () => { profileModal.hidden = true; });
+      profileModal.addEventListener('click', (e) => {
+        if (e.target === profileModal) profileModal.hidden = true;
+      });
+
+      function getFiltered() {
+        const q = state.query.trim().toLowerCase();
+        const filtered = PROFILES.filter((p) => {
+          if (state.entity !== 'all' && p.entity !== state.entity) return false;
+          if (state.niche !== 'all' && p.niche !== state.niche) return false;
+          if (q) {
+            const hay = `${p.name} ${p.handle} ${p.location} ${p.nicheLabel} ${p.bio}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (state.sort === 'reviews') return b.reviews - a.reviews;
+          if (state.sort === 'speed') return a.speed - b.speed;
+          return b.rating - a.rating;
+        });
+
+        return filtered;
+      }
+
+      function render() {
+        const items = getFiltered();
+        resultCountLabel.textContent = `Showing ${items.length} verified profile${items.length === 1 ? '' : 's'}`;
+        emptyState.hidden = items.length > 0;
+        resultsContainer.hidden = items.length === 0;
+        if (items.length === 0) {
+          resultsContainer.innerHTML = '';
+          return;
+        }
+
+        if (state.view === 'cards') {
+          resultsContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+          resultsContainer.innerHTML = items.map((p) => `
+            <article data-id="${p.id}" class="profile-trigger cursor-pointer rounded-3xl border border-[#E7E7E4] bg-[#FCFCFB] p-6 flex flex-col justify-between gap-5 hover:border-[#111111]/50 transition-all">
+              <div class="space-y-4">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <img src="${p.img}" alt="${p.name}" class="w-14 h-14 rounded-2xl object-cover border border-[#E7E7E4] shrink-0" />
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full ${p.entity === 'brand' ? 'bg-emerald-700 text-white' : 'bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B]'} text-[10px] font-semibold uppercase tracking-wider">${p.entity}</span>
+                        <h2 class="text-[17px] font-semibold text-[#111111]">${p.name}</h2>
+                        <span class="text-[12px] font-mono-geist text-[#6B6B6B]">${p.handle}</span>
+                      </div>
+                      <p class="text-[12px] text-[#6B6B6B] mt-0.5">${p.nicheLabel} · ${p.location}</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-700 text-white text-[12px] font-semibold font-mono-geist">${p.rating} ★</span>
+                    <div class="text-[11px] text-[#6B6B6B] mt-1">${p.reviews} reviews</div>
+                  </div>
+                </div>
+                <p class="text-[13px] text-[#6B6B6B] leading-relaxed">${p.bio}</p>
+                <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#F3F2EF] border border-[#E7E7E4] text-[12px]">
+                  <div>
+                    <span class="text-[#6B6B6B] block text-[11px]">${p.m1Label}</span>
+                    <span class="font-semibold text-[#111111] font-mono-geist">${p.m1Val}</span>
+                  </div>
+                  <div>
+                    <span class="text-[#6B6B6B] block text-[11px]">${p.m2Label}</span>
+                    <span class="font-semibold text-[#111111] font-mono-geist">${p.m2Val}</span>
+                  </div>
+                  <div>
+                    <span class="text-[#6B6B6B] block text-[11px]">${p.m3Label}</span>
+                    <span class="font-semibold text-emerald-700 font-mono-geist">${p.m3Val}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-[#E7E7E4]">
+                <span class="text-[12px] text-[#6B6B6B]">Click card for quick view</span>
+                <a href="${p.href}" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-[12px] font-semibold transition-colors">
+                  <span>Open Profile</span>
+                  <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+                </a>
+              </div>
+            </article>
+          `).join('');
+        } else if (state.view === 'pinterest') {
+          resultsContainer.className = 'columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5';
+          resultsContainer.innerHTML = items.map((p) => `
+            <article data-id="${p.id}" class="profile-trigger break-inside-avoid cursor-pointer rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] overflow-hidden hover:border-[#111111]/50 transition-all group">
+              <div class="relative overflow-hidden">
+                <img src="${p.img}" alt="${p.name}" class="w-full ${p.pinHeight} object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${p.entity === 'brand' ? 'bg-emerald-700 text-white' : 'bg-[#111111]/90 text-white'} text-[11px] font-semibold uppercase tracking-wider">${p.entity === 'brand' ? 'Brand · Hiring' : 'Creator'}</span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 text-[#111111] text-[11px] font-semibold font-mono-geist">${p.m1Val}</span>
+              </div>
+              <div class="p-4 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <h2 class="text-[15px] font-semibold text-[#111111] group-hover:underline">${p.name}</h2>
+                    <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+                  </div>
+                  <span class="text-[12px] font-mono-geist font-semibold text-[#111111]">${p.rating} ★</span>
+                </div>
+                <p class="text-[12px] text-[#6B6B6B]">${p.nicheLabel} · ${p.location}</p>
+              </div>
+            </article>
+          `).join('');
+        } else {
+          resultsContainer.className = 'space-y-3';
+          resultsContainer.innerHTML = items.map((p) => `
+            <article data-id="${p.id}" class="profile-trigger cursor-pointer rounded-2xl border border-[#E7E7E4] bg-[#FCFCFB] hover:border-[#111111]/50 transition-all p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-center gap-4 flex-1 min-w-0">
+                <img src="${p.img}" alt="${p.name}" class="w-14 h-14 rounded-2xl object-cover border border-[#E7E7E4] shrink-0" />
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-[16px] font-semibold text-[#111111]">${p.name}</h2>
+                    <span class="material-symbols-outlined fill text-[15px] text-emerald-700">verified</span>
+                    <span class="px-2 py-0.5 rounded-full ${p.entity === 'brand' ? 'bg-emerald-700 text-white' : 'bg-[#F3F2EF] border border-[#E7E7E4] text-[#6B6B6B]'} text-[10px] font-semibold uppercase tracking-wider">${p.entity}</span>
+                    <span class="text-[12px] font-mono-geist text-[#6B6B6B]">${p.handle}</span>
+                  </div>
+                  <p class="text-[13px] text-[#6B6B6B] truncate">${p.bio}</p>
+                  <div class="flex flex-wrap items-center gap-3 text-[12px] font-mono-geist text-[#6B6B6B]">
+                    <span>${p.location}</span>
+                    <span>·</span>
+                    <span>${p.m2Val}</span>
+                    <span>·</span>
+                    <span class="text-emerald-700 font-semibold">${p.m3Val}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-[#E7E7E4] shrink-0">
+                <div class="text-left md:text-right">
+                  <div class="font-mono-geist text-[15px] font-bold text-[#111111]">${p.m1Val}</div>
+                  <div class="text-[11px] font-mono-geist text-[#6B6B6B]">${p.rating} ★ (${p.reviews} reviews)</div>
+                </div>
+                <a href="${p.href}" onclick="event.stopPropagation()" class="px-4 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-[12px] font-semibold transition-colors">View Profile</a>
+              </div>
+            </article>
+          `).join('');
+        }
+
+        document.querySelectorAll('.profile-trigger').forEach((el) => {
+          el.addEventListener('click', () => {
+            const found = PROFILES.find((p) => p.id === el.getAttribute('data-id'));
+            if (found) openModal(found);
+          });
+        });
+      }
+
+      document.querySelectorAll('.view-switch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.view = btn.getAttribute('data-view');
+          document.querySelectorAll('.view-switch').forEach((b) => {
+            b.classList.remove('bg-[#111111]', 'text-white', 'font-semibold');
+            b.classList.add('text-[#6B6B6B]', 'font-medium');
+          });
+          btn.classList.remove('text-[#6B6B6B]', 'font-medium');
+          btn.classList.add('bg-[#111111]', 'text-white', 'font-semibold');
+          render();
+        });
+      });
+
+      document.querySelectorAll('.type-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.entity = btn.getAttribute('data-type');
+          document.querySelectorAll('.type-pill').forEach((b) => {
+            b.classList.remove('bg-[#111111]', 'text-white', 'font-semibold');
+            b.classList.add('bg-[#F3F2EF]', 'border', 'border-[#E7E7E4]', 'text-[#6B6B6B]', 'font-medium');
+          });
+          btn.classList.remove('bg-[#F3F2EF]', 'border', 'border-[#E7E7E4]', 'text-[#6B6B6B]', 'font-medium');
+          btn.classList.add('bg-[#111111]', 'text-white', 'font-semibold');
+          render();
+        });
+      });
+
+      document.querySelectorAll('.niche-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.niche = btn.getAttribute('data-niche');
+          document.querySelectorAll('.niche-pill').forEach((b) => {
+            b.classList.remove('bg-[#111111]', 'text-white');
+            b.classList.add('bg-[#F3F2EF]', 'border', 'border-[#E7E7E4]', 'text-[#6B6B6B]');
+          });
+          btn.classList.remove('bg-[#F3F2EF]', 'border', 'border-[#E7E7E4]', 'text-[#6B6B6B]');
+          btn.classList.add('bg-[#111111]', 'text-white');
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value;
+        clearSearchBtn.hidden = state.query.length === 0;
+        render();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.query = '';
+        clearSearchBtn.hidden = true;
+        render();
+      });
+
+      sortSelect.addEventListener('change', () => {
+        state.sort = sortSelect.value;
+        render();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.entity = 'all';
+        state.niche = 'all';
+        state.query = '';
+        searchInput.value = '';
+        clearSearchBtn.hidden = true;
+        document.querySelector('.type-pill[data-type="all"]').click();
+        document.querySelector('.niche-pill[data-niche="all"]').click();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

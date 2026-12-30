@@ -16,14 +16,12 @@ interface ProfileSubpageHeaderProps {
   profile: ProfilePortfolioData;
   activeTab: ProfileSubpageTab;
   summaryLine: string;
-  onRoleChange: (role: 'creator' | 'brand') => void;
 }
 
 export function ProfileSubpageHeader({
   profile,
   activeTab,
   summaryLine,
-  onRoleChange,
 }: ProfileSubpageHeaderProps) {
   const { joinedProfile, showToast } = useCollabs();
   const [inviteSent, setInviteSent] = useState(false);
@@ -57,39 +55,7 @@ export function ProfileSubpageHeader({
 
   return (
     <div className="space-y-6">
-      {/* Role Switcher Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
-        <div className="inline-flex items-center p-1 rounded-full bg-panel border border-hairline">
-          {(['creator', 'brand'] as const).map((r) => {
-            const active = profile.role === r;
-            return (
-              <button
-                key={r}
-                type="button"
-                onClick={() => {
-                  setInviteSent(false);
-                  onRoleChange(r);
-                }}
-                className={cn(
-                  'relative px-3.5 py-1 rounded-full text-xs transition-colors capitalize',
-                  active
-                    ? 'text-white font-semibold'
-                    : 'text-ink-muted hover:text-ink font-medium'
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId={`profile-sub-role-${activeTab}`}
-                    transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-full bg-ink"
-                  />
-                )}
-                <span className="relative z-10">{r} View</span>
-              </button>
-            );
-          })}
-        </div>
-
+      <div className="flex flex-wrap items-center justify-end gap-3 pb-4 border-b border-hairline">
         <Link
           href="/profile"
           className="px-3.5 py-1.5 rounded-full bg-[#F7F7F5] border border-hairline hover:border-ink text-xs font-medium text-ink transition-colors"
