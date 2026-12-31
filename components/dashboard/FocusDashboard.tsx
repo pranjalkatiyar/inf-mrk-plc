@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Bell,
@@ -51,15 +52,32 @@ function formatMoney(amount: number, decimals = 0): string {
   });
 }
 
-export function FocusDashboard() {
+function FocusDashboardInner() {
   const { hydrated, joinedProfile, openJoinModal, showToast } = useCollabs();
+  const searchParams = useSearchParams();
+  const viewParam = searchParams.get('view');
 
   const role: 'creator' | 'brand' =
     joinedProfile?.role === 'brand' ? 'brand' : 'creator';
 
   const [data, setData] = useState<DashboardPayload | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeView, setActiveView] = useState<WorkspaceView>('deals');
+  const [activeView, setActiveView] = useState<WorkspaceView>(() =>
+    viewParam === 'invitations' || viewParam === 'applications' || viewParam === 'saved'
+      ? viewParam
+      : 'deals'
+  );
+
+  useEffect(() => {
+    if (
+      viewParam === 'deals' ||
+      viewParam === 'invitations' ||
+      viewParam === 'applications' ||
+      viewParam === 'saved'
+    ) {
+      setActiveView(viewParam);
+    }
+  }, [viewParam]);
   const [appFilter, setAppFilter] = useState<AppFilter>('all');
   const [copiedLink, setCopiedLink] = useState(false);
   const [withdrawn, setWithdrawn] = useState(false);
@@ -86,7 +104,6 @@ export function FocusDashboard() {
         setApplications(response.data.applications);
         setSavedItems(response.data.saved);
         setWithdrawn(false);
-        setActiveView('deals');
         setAppFilter('all');
       })
       .finally(() => {
@@ -266,184 +283,28 @@ export function FocusDashboard() {
 
   const contextLink =
     activeView === 'deals'
-      ? { href: data.labels.dealsAllHref, label: 'View all →' }
+      ? {
+          href: role === 'brand' ? '/dashboard/brand-deals' : '/dashboard/creator-deals',
+          label: 'View all →',
+        }
       : activeView === 'invitations'
-        ? { href: role === 'brand' ? '/brand-deals' : '/creator-deals', label: 'Full page →' }
+        ? {
+            href: role === 'brand' ? '/dashboard/brand-deals' : '/dashboard/creator-deals',
+            label: 'Full page →',
+          }
         : activeView === 'applications'
-          ? { href: '/collab-flow', label: 'Open Collab Flow →' }
-          : { href: '/marketplace', label: 'Browse more →' };
+          ? { href: '/dashboard/collab-flow', label: 'Open Collab Flow →' }
+          : { href: '/dashboard/find-creators', label: 'Browse more →' };
+
+  const viewTabs: Array<{ id: WorkspaceView; label: string; count?: number }> = [
+    { id: 'deals', label: data.labels.navPrimary },
+    { id: 'invitations', label: data.labels.navInvites, count: pendingInvites },
+    { id: 'applications', label: data.labels.navApps, count: applications.length },
+    { id: 'saved', label: data.labels.navSaved, count: savedItems.length },
+  ];
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-56px)] lg:h-[calc(100vh-56px)] lg:overflow-hidden bg-canvas">
-      {/* LEFT APP RAIL */}
-      <aside className="lg:w-60 shrink-0 bg-card border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between p-5 lg:h-full lg:overflow-y-auto">
-        <div className="space-y-6">
-          {/* Workspace role badge (locked to signed-in account role) */}
-          <div className="flex items-center justify-between px-1 gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted font-tabular">
-              {role === 'brand' ? 'Brand Workspace' : 'Creator Workspace'}
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-panel border border-hairline text-[10px] font-semibold font-tabular text-ink">
-              {role === 'brand' ? 'Brand' : 'Creator'}
-            </span>
-          </div>
-
-          {/* Dynamic Profile Chip -> /profile */}
-          <Link
-            href="/profile"
-            className="flex items-center gap-3 p-2.5 rounded-2xl bg-panel border border-hairline hover:border-ink/40 transition-colors"
-          >
-            <div className="relative w-9 h-9 rounded-full overflow-hidden border border-hairline shrink-0 bg-card">
-              <SafeImage
-                src={avatarSrc}
-                alt={displayName}
-                fill
-                sizes="36px"
-                className="object-cover object-top"
-                fallbackLabel={displayName.slice(0, 2).toUpperCase()}
-              />
-            </div>
-            <div className="min-w-0">
-              <div className="text-sm font-semibold text-ink truncate">{displayName}</div>
-              <div className="text-xs font-tabular text-ink-muted truncate">
-                {handleOrCompany} · 4.9 ★
-              </div>
-            </div>
-          </Link>
-
-          {/* Nav items */}
-          <nav
-            className="flex lg:flex-col gap-1 overflow-x-auto no-scrollbar text-sm pb-1 lg:pb-0"
-            aria-label="Dashboard workspace"
-          >
-            <button
-              type="button"
-              onClick={() => setActiveView('deals')}
-              className={cn(
-                'shrink-0 lg:w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-colors gap-2',
-                activeView === 'deals'
-                  ? 'bg-ink text-white font-semibold'
-                  : 'text-ink-muted hover:text-ink hover:bg-panel font-medium'
-              )}
-            >
-              <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <LayoutDashboard className="w-4 h-4 shrink-0" />
-                <span>{data.labels.navPrimary}</span>
-              </span>
-            </button>
-
-            <Link
-              href={data.labels.exploreHref}
-              className="shrink-0 lg:w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-ink-muted hover:text-ink hover:bg-panel font-medium transition-colors"
-            >
-              <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <Compass className="w-4 h-4 shrink-0" />
-                <span>{data.labels.navExplore}</span>
-              </span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setActiveView('invitations')}
-              className={cn(
-                'shrink-0 lg:w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-colors gap-2',
-                activeView === 'invitations'
-                  ? 'bg-ink text-white font-semibold'
-                  : 'text-ink-muted hover:text-ink hover:bg-panel font-medium'
-              )}
-            >
-              <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <Mail className="w-4 h-4 shrink-0" />
-                <span>{data.labels.navInvites}</span>
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold font-tabular">
-                {pendingInvites}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveView('applications')}
-              className={cn(
-                'shrink-0 lg:w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-colors gap-2',
-                activeView === 'applications'
-                  ? 'bg-ink text-white font-semibold'
-                  : 'text-ink-muted hover:text-ink hover:bg-panel font-medium'
-              )}
-            >
-              <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <Send className="w-4 h-4 shrink-0" />
-                <span>{data.labels.navApps}</span>
-              </span>
-              <span
-                className={cn(
-                  'text-xs font-tabular',
-                  activeView === 'applications' ? 'text-zinc-300' : 'text-ink-muted'
-                )}
-              >
-                {applications.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveView('saved')}
-              className={cn(
-                'shrink-0 lg:w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-colors gap-2',
-                activeView === 'saved'
-                  ? 'bg-ink text-white font-semibold'
-                  : 'text-ink-muted hover:text-ink hover:bg-panel font-medium'
-              )}
-            >
-              <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <Bookmark className="w-4 h-4 shrink-0" />
-                <span>{data.labels.navSaved}</span>
-              </span>
-              <span
-                className={cn(
-                  'text-xs font-tabular',
-                  activeView === 'saved' ? 'text-zinc-300' : 'text-ink-muted'
-                )}
-              >
-                {savedItems.length}
-              </span>
-            </button>
-
-            <Link
-              href="/payouts"
-              className="shrink-0 lg:w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-ink-muted hover:text-ink hover:bg-panel font-medium transition-colors"
-            >
-              <span className="flex items-center gap-2.5 whitespace-nowrap">
-                <Wallet className="w-4 h-4 shrink-0" />
-                <span>{data.labels.navPayouts}</span>
-              </span>
-            </Link>
-          </nav>
-        </div>
-
-        {/* Bottom Utility */}
-        <div className="hidden lg:flex flex-col gap-2 pt-4 border-t border-hairline">
-          <Link
-            href={role === 'brand' ? '/payouts' : '/connect-payout'}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-ink-muted hover:text-ink hover:bg-panel transition-colors"
-          >
-            <Settings className="w-4 h-4 shrink-0" />
-            <span>{role === 'brand' ? 'Billing & Payouts' : 'Settings & Payouts'}</span>
-          </Link>
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-panel border border-hairline hover:border-ink/40 text-xs font-semibold text-ink transition-colors btn-press"
-          >
-            <Link2 className="w-3.5 h-3.5 shrink-0" />
-            <span>{copiedLink ? 'Copied Link!' : data.labels.copyLabel}</span>
-          </button>
-        </div>
-      </aside>
-
-      {/* MAIN WORKSPACE */}
-      <div className="flex-1 min-w-0 lg:h-full lg:overflow-y-auto">
-        <div className="px-6 sm:px-8 py-8 max-w-[1080px] mx-auto w-full flex flex-col gap-6">
+    <div className="px-6 sm:px-8 py-8 max-w-[1080px] mx-auto w-full flex flex-col gap-6">
         {/* Top Greeting Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -464,13 +325,55 @@ export function FocusDashboard() {
               </span>
             </Link>
             <Link
-              href={data.labels.exploreHref}
+              href={role === 'brand' ? '/dashboard/find-creators' : '/dashboard/find-creators?tab=briefs'}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink hover:bg-ink/90 text-white text-xs font-semibold btn-press whitespace-nowrap"
             >
               <Search className="w-3.5 h-3.5 shrink-0" />
               <span>{data.labels.exploreCta}</span>
             </Link>
           </div>
+        </div>
+
+        {/* Inline View Switcher Tabs */}
+        <div
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          role="tablist"
+          aria-label="Dashboard sections"
+        >
+          {viewTabs.map((tab) => {
+            const active = activeView === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveView(tab.id)}
+                className={cn(
+                  'shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors border',
+                  active
+                    ? 'bg-ink text-white border-ink'
+                    : 'bg-card text-ink-muted border-hairline hover:text-ink hover:border-ink/40'
+                )}
+              >
+                <span>{tab.label}</span>
+                {typeof tab.count === 'number' && (
+                  <span
+                    className={cn(
+                      'px-1.5 py-0.5 rounded-full text-[10px] font-tabular',
+                      active
+                        ? 'bg-white/20 text-white'
+                        : tab.id === 'invitations' && tab.count > 0
+                          ? 'bg-emerald-700 text-white'
+                          : 'bg-panel text-ink-muted'
+                    )}
+                  >
+                    {tab.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* 3-NUMBER SUMMARY STRIP */}
@@ -1153,8 +1056,6 @@ export function FocusDashboard() {
             </section>
           </aside>
         </div>
-        </div>
-      </div>
 
       {/* Quick Apply / Send Offer Modal */}
       <ModalShell
@@ -1255,5 +1156,13 @@ export function FocusDashboard() {
         )}
       </ModalShell>
     </div>
+  );
+}
+
+export function FocusDashboard() {
+  return (
+    <Suspense fallback={<div className="px-6 sm:px-8 py-8 max-w-[1080px] mx-auto" />}>
+      <FocusDashboardInner />
+    </Suspense>
   );
 }

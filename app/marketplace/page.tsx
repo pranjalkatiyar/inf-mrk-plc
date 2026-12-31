@@ -1,8 +1,8 @@
 'use client';
 
-import { Suspense, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -49,9 +49,9 @@ type SortMode = 'rating' | 'reviews' | 'speed';
 type ViewMode = 'cards' | 'pinterest' | 'linkedin';
 
 const DIRECTORY_VIEW_OPTIONS: readonly SearchViewOption<ViewMode>[] = [
-  { id: 'cards', label: 'Trust Cards', icon: Rows3 },
-  { id: 'pinterest', label: 'Pinterest Grid', icon: LayoutGrid },
-  { id: 'linkedin', label: 'LinkedIn List', icon: List },
+  { id: 'cards', label: 'Cards', icon: Rows3 },
+  { id: 'pinterest', label: 'Grid', icon: LayoutGrid },
+  { id: 'linkedin', label: 'List', icon: List },
 ];
 
 const DIRECTORY_SORT_OPTIONS: readonly SearchSortOption<SortMode>[] = [
@@ -60,8 +60,27 @@ const DIRECTORY_SORT_OPTIONS: readonly SearchSortOption<SortMode>[] = [
   { value: 'speed', label: 'Sort: Fastest Payout / Delivery' },
 ];
 
+const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+
+function isNewWithin3Days(joinedAt?: string): boolean {
+  if (!joinedAt) return false;
+  const ts = Date.parse(joinedAt);
+  if (Number.isNaN(ts)) return false;
+  const age = Date.now() - ts;
+  return age >= 0 && age < THREE_DAYS_MS;
+}
+
+function isItemVerified(item: ExploreDirectoryItem): boolean {
+  if (item.id.startsWith('user-')) {
+    return item.badgeRight === 'Verified';
+  }
+  return item.type === 'brand' || item.type === 'creator';
+}
+
 function mapJoinedProfileToExploreItem(profile: JoinedUserProfile): ExploreDirectoryItem {
   const isCreator = profile.role === 'creator';
+  const isNew = isNewWithin3Days(profile.joinedAt);
+  const isVerified = profile.verificationStatus === 'approved';
   const nicheLower = (profile.niche || '').toLowerCase();
   const niche: Exclude<ExploreNicheId, 'all'> = nicheLower.includes('skincare')
     ? 'skincare'
@@ -90,14 +109,26 @@ function mapJoinedProfileToExploreItem(profile: JoinedUserProfile): ExploreDirec
     name,
     handle,
     location: 'Remote',
-    subtitle: isCreator ? 'New Creator Profile' : 'New Brand Workspace',
-    cardMeta: isCreator ? 'Just joined · Open for briefs' : 'Just joined · Hiring creators',
+    subtitle: isNew
+      ? isCreator
+        ? 'New Creator Profile'
+        : 'New Brand Workspace'
+      : isCreator
+        ? 'Creator Profile'
+        : 'Brand Workspace',
+    cardMeta: isNew
+      ? isCreator
+        ? 'Just joined · Open for briefs'
+        : 'Just joined · Hiring creators'
+      : isCreator
+        ? 'Open for briefs'
+        : 'Hiring creators',
     rating: '5.0 ★',
     ratingValue: 5.0,
     reviewCount: 0,
     speedMinutes: 60,
-    badgeLeft: 'New',
-    badgeRight: isCreator ? 'Creator' : 'Brand',
+    badgeLeft: isNew ? 'New' : isVerified ? 'Verified' : isCreator ? 'Creator' : 'Brand',
+    badgeRight: isVerified ? 'Verified' : isCreator ? 'Creator' : 'Brand',
     bio: isCreator
       ? `${name} (${handle}) joined Collabs to collaborate with brands.`
       : profile.brandBio || `${name} joined Collabs to launch creator campaigns.`,
@@ -126,6 +157,7 @@ function getProfileHref(item: ExploreDirectoryItem): string {
 
 function MarketplaceContent() {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const router = useRouter();
   const { briefs, pitches, joinedProfile, profiles } = useCollabs();
 
@@ -148,20 +180,35 @@ function MarketplaceContent() {
                 ? 'brand'
                 : 'all';
 
+  const sortParam = searchParams.get('sort');
   const [activeNiche, setActiveNiche] = useState<ExploreNicheId>('all');
   const [query, setQuery] = useState('');
-  const [sortMode, setSortMode] = useState<SortMode>('rating');
+  const [sortMode, setSortMode] = useState<SortMode>(() =>
+    sortParam === 'reviews' || sortParam === 'speed' ? sortParam : 'rating'
+  );
+
+  useEffect(() => {
+    if (sortParam === 'reviews' || sortParam === 'rating' || sortParam === 'speed') {
+      setSortMode(sortParam);
+    }
+  }, [sortParam]);
   const [viewMode, setViewMode] = useState<ViewMode>('cards');
   const [previewItem, setPreviewItem] = useState<ExploreDirectoryItem | null>(null);
   const [selectedBrief, setSelectedBrief] = useState<BrandBrief | null>(null);
   const [selectedCreator, setSelectedCreator] = useState<CreatorProfile | null>(null);
 
   const handleTypeChange = (next: TypeFilter) => {
+    const basePath =
+      pathname === '/dashboard/find-creators' || pathname === '/dashboard/marketplace'
+        ? pathname
+        : joinedProfile
+          ? '/dashboard/marketplace'
+          : '/marketplace';
     const queryMap: Record<TypeFilter, string> = {
-      all: '/marketplace?tab=all',
-      brand: '/marketplace?tab=brands',
-      creator: '/marketplace?tab=creators',
-      briefs: '/marketplace?tab=briefs',
+      all: `${basePath}?tab=all`,
+      brand: `${basePath}?tab=brands`,
+      creator: `${basePath}?tab=creators`,
+      briefs: `${basePath}?tab=briefs`,
     };
     router.replace(queryMap[next], { scroll: false });
   };
@@ -621,6 +668,17 @@ function MarketplaceContent() {
                                 <h2 className="text-[17px] font-semibold text-ink truncate">
                                   {item.name}
                                 </h2>
+                                {isItemVerified(item) && (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold shrink-0">
+                                    <BadgeCheck className="w-3 h-3 shrink-0" />
+                                    <span>Verified</span>
+                                  </span>
+                                )}
+                                {item.badgeLeft === 'New' && (
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-ink text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                                    New
+                                  </span>
+                                )}
                                 <span className="text-xs font-tabular text-ink-muted">
                                   {item.handle}
                                 </span>
@@ -780,7 +838,14 @@ function MarketplaceContent() {
                           <h2 className="text-[15px] font-semibold text-ink group-hover:underline truncate">
                             {item.name}
                           </h2>
-                          <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                          {isItemVerified(item) && (
+                            <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                          )}
+                          {item.badgeLeft === 'New' && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-ink text-white text-[9px] font-semibold uppercase tracking-wider shrink-0">
+                              New
+                            </span>
+                          )}
                         </div>
                         <span className="text-xs font-tabular font-semibold text-ink shrink-0">
                           {item.rating}
@@ -833,7 +898,17 @@ function MarketplaceContent() {
                             <h2 className="text-base font-semibold text-ink">
                               {item.name}
                             </h2>
-                            <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                            {isItemVerified(item) && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold shrink-0">
+                                <BadgeCheck className="w-3 h-3 shrink-0" />
+                                <span>Verified</span>
+                              </span>
+                            )}
+                            {item.badgeLeft === 'New' && (
+                              <span className="px-2 py-0.5 rounded-full bg-ink text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                                New
+                              </span>
+                            )}
                             <span
                               className={cn(
                                 'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',

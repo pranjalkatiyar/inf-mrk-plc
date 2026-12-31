@@ -5,6 +5,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { PageTransition } from './motion/MotionPrimitives';
 import { useCollabs } from './CollabsProvider';
+import { DashboardShell } from './dashboard/DashboardShell';
 
 export function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -19,6 +20,8 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
     pathname === '/landing-page-3' || pathname.startsWith('/landing-page-3/');
   const isDashboardRoute =
     pathname === '/dashboard' || pathname.startsWith('/dashboard/');
+  const isMarketplaceRoute =
+    pathname === '/marketplace' || pathname.startsWith('/marketplace/');
   const isLandingRoute =
     isHomeRoute || isForCreatorsRoute || isLanding2Route || isLanding3Route;
 
@@ -34,6 +37,17 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       <>
         <Navbar />
         <div className={isLanding3Route ? 'pt-[56px]' : undefined}>{children}</div>
+      </>
+    );
+  }
+
+  if (isMarketplaceRoute && joinedProfile) {
+    return (
+      <>
+        <Navbar />
+        <main className="flex-grow pt-[56px] bg-canvas">
+          <DashboardShell>{children}</DashboardShell>
+        </main>
       </>
     );
   }

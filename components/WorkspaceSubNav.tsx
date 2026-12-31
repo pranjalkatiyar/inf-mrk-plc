@@ -13,26 +13,29 @@ export interface WorkspaceNavItem {
 }
 
 export const WORKSPACE_LINKS: WorkspaceNavItem[] = [
-  { label: 'Creator Deals', href: '/creator-deals' },
-  { label: 'Brand Console', href: '/brand-deals' },
-  { label: 'Collab Flow', href: '/collab-flow', requiresAuth: true },
+  { label: 'Creator Deals', href: '/dashboard/creator-deals' },
+  { label: 'Brand Console', href: '/dashboard/brand-deals' },
+  { label: 'Reviews', href: '/dashboard/marketplace?sort=reviews' },
+  { label: 'Collab Flow', href: '/dashboard/collab-flow', requiresAuth: true },
   { label: 'Payouts', href: '/payouts' },
 ];
 
 export function getWorkspaceLinksForRole(role?: 'creator' | 'brand'): WorkspaceNavItem[] {
   if (role === 'creator') {
     return [
-      { label: 'Creator Deals', href: '/creator-deals' },
-      { label: 'Browse Briefs', href: '/marketplace?tab=briefs' },
-      { label: 'Collab Flow', href: '/collab-flow', requiresAuth: true },
+      { label: 'Creator Deals', href: '/dashboard/creator-deals' },
+      { label: 'Browse Briefs', href: '/dashboard/find-creators?tab=briefs' },
+      { label: 'Reviews', href: '/dashboard/marketplace?sort=reviews' },
+      { label: 'Collab Flow', href: '/dashboard/collab-flow', requiresAuth: true },
       { label: 'Payouts', href: '/payouts' },
     ];
   }
   if (role === 'brand') {
     return [
-      { label: 'Brand Console', href: '/brand-deals' },
-      { label: 'Find Creators', href: '/marketplace?tab=creators' },
-      { label: 'Collab Flow', href: '/collab-flow', requiresAuth: true },
+      { label: 'Brand Console', href: '/dashboard/brand-deals' },
+      { label: 'Find Creators', href: '/dashboard/find-creators?tab=creators' },
+      { label: 'Reviews', href: '/dashboard/marketplace?sort=reviews' },
+      { label: 'Collab Flow', href: '/dashboard/collab-flow', requiresAuth: true },
       { label: 'Billing & Payouts', href: '/payouts' },
     ];
   }

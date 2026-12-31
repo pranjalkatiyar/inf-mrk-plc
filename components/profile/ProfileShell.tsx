@@ -166,6 +166,14 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
         : viewedCustomProfile.brandBio ||
           `${displayName} · Brand workspace on Collabs.`;
 
+      const isNew = (() => {
+        const ts = Date.parse(viewedCustomProfile.joinedAt);
+        if (Number.isNaN(ts)) return false;
+        const age = Date.now() - ts;
+        return age >= 0 && age < 3 * 24 * 60 * 60 * 1000;
+      })();
+      const isVerified = viewedCustomProfile.verificationStatus === 'approved';
+
       return {
         ...portfolio,
         role: viewedCustomProfile.role,
@@ -176,7 +184,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
         avatar: isCreator
           ? '/images/creator-maya-lin.jpg'
           : '/images/collabs-campaign-set.jpg',
-        ratingBadge: '5.0 ★ New',
+        ratingBadge: isVerified ? 'Verified' : isNew ? 'New' : '5.0 ★',
         reliabilityBadge: isCreator ? 'Creator Profile' : 'Brand Profile',
         primaryCta: isCreator ? 'Send Invite' : 'Send Pitch',
         primaryCtaDone: isCreator ? 'Invite Sent' : 'Pitch Sent',

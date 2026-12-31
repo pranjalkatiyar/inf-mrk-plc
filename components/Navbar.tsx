@@ -22,6 +22,7 @@ const MARKETING_NAV_ITEMS = [
   { label: 'For Creators', href: '/for-creators' },
   { label: 'For Brands', href: '/for-brands' },
   { label: 'Marketplace', href: '/marketplace' },
+  { label: 'Reviews', href: '/marketplace?sort=reviews' },
   { label: 'Collab Flow', href: '/collab-flow', requiresAuth: true },
   { label: 'Payouts', href: '/payouts' },
 ] as const;
@@ -93,11 +94,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 h-[56px] border-b backdrop-blur-[20px] transition-[background-color,border-color] duration-300 ${
-        scrolled
-          ? 'border-black/[0.06] bg-white/92'
-          : 'border-transparent bg-white/86'
-      }`}
+      className={`fixed top-0 inset-x-0 z-40 h-[56px] border-b backdrop-blur-[20px] transition-[background-color,border-color] duration-300 ${scrolled
+        ? 'border-black/[0.06] bg-white/92'
+        : 'border-transparent bg-white/86'
+        }`}
     >
       <div className="max-w-[1440px] mx-auto px-[clamp(20px,5.56vw,80px)] h-full flex items-center justify-between gap-6 relative">
         {/* Zone 1: Brand wordmark */}
@@ -132,11 +132,10 @@ export function Navbar() {
                 >
                   <Link
                     href={item.href}
-                    className={`relative text-[14px] leading-[18px] transition-colors whitespace-nowrap shrink-0 py-1 inline-block ${
-                      isActive
-                        ? 'font-medium text-ink'
-                        : 'font-normal text-ink-muted hover:text-ink nav-link-underline'
-                    }`}
+                    className={`relative text-[14px] leading-[18px] transition-colors whitespace-nowrap shrink-0 py-1 inline-block ${isActive
+                      ? 'font-medium text-ink'
+                      : 'font-normal text-ink-muted hover:text-ink nav-link-underline'
+                      }`}
                   >
                     {item.label}
                     {isActive && (
@@ -160,35 +159,33 @@ export function Navbar() {
             <>
               <Link
                 href="/dashboard"
-                className={`hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium btn-press whitespace-nowrap shrink-0 transition-colors border ${
-                  pathname === '/dashboard'
-                    ? 'bg-panel border-hairline text-ink font-semibold'
-                    : 'border-transparent text-ink-muted hover:text-ink hover:bg-panel'
-                }`}
+                className={`hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-medium btn-press whitespace-nowrap shrink-0 transition-colors border ${pathname === '/dashboard'
+                  ? 'bg-panel border-hairline text-ink font-semibold'
+                  : 'border-transparent text-ink-muted hover:text-ink hover:bg-panel'
+                  }`}
               >
                 <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
                 <span>Dashboard</span>
               </Link>
 
-              <div ref={menuRef} className="relative hidden sm:block">
+              <div
+                ref={menuRef}
+                className="relative hidden sm:block"
+                onMouseEnter={() => setProfileMenuOpen(true)}
+                onMouseLeave={() => setProfileMenuOpen(false)}
+              >
                 <button
                   type="button"
                   onClick={() => setProfileMenuOpen((open) => !open)}
                   aria-haspopup="menu"
                   aria-expanded={profileMenuOpen}
-                  className={`inline-flex items-center justify-center gap-1.5 bg-ink text-white px-4 py-2 rounded-full text-[13px] font-medium hover:bg-ink/90 hover:shadow-sm btn-press whitespace-nowrap shrink-0 ${
-                    pathname === '/profile' || profileMenuOpen
-                      ? 'ring-2 ring-ink/20 ring-offset-2 ring-offset-canvas'
-                      : ''
-                  }`}
-                >
-                  <User className="w-3.5 h-3.5 shrink-0" />
-                  <span>{joinedProfile.name.split(' ')[0]} · Profile</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                      profileMenuOpen ? 'rotate-180' : ''
+                  aria-label="Account menu"
+                  className={`inline-flex items-center justify-center w-9 h-9 bg-zinc-200 text-black rounded-full text-[13px] font-bold hover:bg-zinc-300 hover:shadow-sm btn-press whitespace-nowrap shrink-0 transition-colors ${pathname === '/profile' || profileMenuOpen
+                    ? 'ring-2 ring-black/15 ring-offset-2 ring-offset-canvas'
+                    : ''
                     }`}
-                  />
+                >
+                  <User className="w-5 h-5 shrink-0 text-black" strokeWidth={2.5} />
                 </button>
 
                 <AnimatePresence>
@@ -200,8 +197,9 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.97 }}
                       transition={{ duration: 0.16, ease: PREMIUM_EASE }}
-                      className="absolute right-0 mt-2 w-60 rounded-xl border border-border bg-surface shadow-xl overflow-hidden z-50"
+                      className="absolute right-0 top-full pt-2 w-60 z-50"
                     >
+                      <div className="rounded-xl border border-border bg-surface shadow-xl overflow-hidden">
                       <div className="px-4 py-3 border-b border-hairline bg-panel/60">
                         <div className="text-sm font-semibold text-ink truncate">
                           {joinedProfile.name}
@@ -216,11 +214,10 @@ export function Navbar() {
                           href="/profile"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
-                            pathname === '/profile'
-                              ? 'bg-panel font-semibold text-ink'
-                              : 'font-medium text-ink hover:bg-panel'
-                          }`}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${pathname === '/profile'
+                            ? 'bg-panel font-semibold text-ink'
+                            : 'font-medium text-ink hover:bg-panel'
+                            }`}
                         >
                           <User className="w-4 h-4 text-ink-muted shrink-0" />
                           <span>View Profile</span>
@@ -229,11 +226,10 @@ export function Navbar() {
                           href="/dashboard"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
-                            pathname === '/dashboard'
-                              ? 'bg-panel font-semibold text-ink'
-                              : 'font-medium text-ink hover:bg-panel'
-                          }`}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${pathname === '/dashboard'
+                            ? 'bg-panel font-semibold text-ink'
+                            : 'font-medium text-ink hover:bg-panel'
+                            }`}
                         >
                           <LayoutDashboard className="w-4 h-4 text-ink-muted shrink-0" />
                           <span>Dashboard</span>
@@ -242,11 +238,10 @@ export function Navbar() {
                           href="/onboarding/status"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${
-                            pathname === '/onboarding/status'
-                              ? 'bg-panel font-semibold text-ink'
-                              : 'font-medium text-ink hover:bg-panel'
-                          }`}
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${pathname === '/onboarding/status'
+                            ? 'bg-panel font-semibold text-ink'
+                            : 'font-medium text-ink hover:bg-panel'
+                            }`}
                         >
                           <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
                           <span>Verification</span>
@@ -297,6 +292,7 @@ export function Navbar() {
                           <LogOut className="w-4 h-4 shrink-0" />
                           <span>Sign out</span>
                         </button>
+                      </div>
                       </div>
                     </motion.div>
                   )}
@@ -394,11 +390,10 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center min-h-[44px] px-2 rounded-lg text-base transition-colors ${
-                        isActive
-                          ? 'font-semibold text-text-primary bg-surface-container'
-                          : 'font-medium text-text-secondary hover:text-text-primary hover:bg-surface-dim'
-                      }`}
+                      className={`flex items-center min-h-[44px] px-2 rounded-lg text-base transition-colors ${isActive
+                        ? 'font-semibold text-text-primary bg-surface-container'
+                        : 'font-medium text-text-secondary hover:text-text-primary hover:bg-surface-dim'
+                        }`}
                     >
                       {item.label}
                     </Link>
