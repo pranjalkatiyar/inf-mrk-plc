@@ -178,8 +178,8 @@ export function SearchFilterBar<
     <section
       className={cn(
         variant === 'card'
-          ? 'rounded-3xl border border-hairline bg-card p-6 sm:p-8 space-y-5'
-          : 'rounded-2xl border border-hairline bg-card/95 backdrop-blur-md p-4 space-y-3',
+          ? 'rounded-[24px] border border-border bg-surface p-5 sm:p-7 space-y-5'
+          : 'rounded-[24px] border border-border bg-surface/95 backdrop-blur-md p-4 space-y-3',
         className
       )}
     >
@@ -188,18 +188,18 @@ export function SearchFilterBar<
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5">
             {eyebrow && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-panel border border-hairline text-[11px] font-mono uppercase tracking-wider text-ink-muted">
-                {EyebrowIcon && <EyebrowIcon className="w-3.5 h-3.5 text-ink shrink-0" />}
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-border text-[11px] font-mono uppercase tracking-wider text-text-secondary">
+                {EyebrowIcon && <EyebrowIcon className="w-3.5 h-3.5 text-text-primary shrink-0" />}
                 <span>{eyebrow}</span>
               </div>
             )}
             {title && (
-              <h1 className="font-display text-2xl sm:text-[32px] font-bold tracking-tight leading-tight text-ink">
+              <h1 className="font-display text-headline-sm md:text-[36px] font-medium tracking-[-0.02em] leading-[1.1] text-text-primary">
                 {title}
               </h1>
             )}
             {description && (
-              <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">
+              <p className="text-body-sm md:text-body-md text-text-secondary max-w-2xl leading-relaxed">
                 {description}
               </p>
             )}
@@ -223,8 +223,8 @@ export function SearchFilterBar<
             placeholder={searchPlaceholder}
             aria-label={searchAriaLabel}
             className={cn(
-              'w-full pl-11 pr-10 bg-panel border border-hairline text-sm text-ink placeholder:text-ink-muted focus:bg-card focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink transition-colors',
-              variant === 'card' ? 'py-3 rounded-2xl' : 'py-2.5 rounded-full'
+              'w-full pl-11 pr-10 bg-surface-dim border border-border text-body-sm text-text-primary placeholder:text-text-muted focus:bg-surface focus:border-[#e9b9b1] focus:outline-none focus-visible:ring-[3px] focus-visible:ring-[#e9b9b1]/25 transition-colors min-h-[44px] md:min-h-0',
+              variant === 'card' ? 'py-2.5 rounded-full' : 'py-2.5 rounded-full'
             )}
           />
           {query && (
@@ -232,7 +232,7 @@ export function SearchFilterBar<
               type="button"
               onClick={() => onQueryChange('')}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-hairline flex items-center justify-center text-ink-muted hover:text-ink transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 md:w-6 md:h-6 rounded-full hover:bg-border flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -246,8 +246,8 @@ export function SearchFilterBar<
               onChange={(e) => onSortChange(e.target.value as TSort)}
               aria-label={sortAriaLabel}
               className={cn(
-                'w-full md:w-auto appearance-none pl-4 pr-10 bg-panel border border-hairline text-[13px] font-medium text-ink focus:bg-card focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink cursor-pointer transition-colors',
-                variant === 'card' ? 'py-3 rounded-2xl' : 'py-2.5 rounded-full'
+                'w-full md:w-auto appearance-none pl-4 pr-10 bg-surface-dim border border-border text-[13px] font-medium text-text-primary focus:bg-surface focus:border-[#e9b9b1] focus:outline-none focus-visible:ring-[3px] focus-visible:ring-[#e9b9b1]/25 cursor-pointer transition-colors min-h-[44px] md:min-h-0',
+                variant === 'card' ? 'py-2.5 rounded-full' : 'py-2.5 rounded-full'
               )}
             >
               {sortOptions.map((option) => (

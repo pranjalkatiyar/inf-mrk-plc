@@ -8,18 +8,19 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-ink text-white hover:bg-ink/90 shadow-xs hover:shadow-sm',
-        outline: 'border border-hairline bg-card text-ink hover:bg-panel',
-        secondary: 'bg-panel border border-hairline text-ink hover:bg-surface-variant/70',
+        primary: 'bg-ink text-white hover:bg-[#2c2c2e] shadow-xs hover:shadow-[0_10px_24px_-10px_rgba(29,29,31,0.45)]',
+        rose: 'bg-rose-accent text-white hover:bg-rose-hover hover:shadow-[0_10px_24px_-10px_rgba(223,159,154,0.9)]',
+        outline: 'border border-ink/85 bg-transparent text-ink hover:bg-ink hover:text-white',
+        secondary: 'bg-border text-ink hover:bg-[#dad5cf]',
         ghost: 'text-ink-muted hover:text-ink hover:bg-panel/80',
-        danger: 'bg-rose-600 text-white hover:bg-rose-700',
+        danger: 'bg-error text-white hover:bg-[#b54742]',
       },
       size: {
         sm: 'h-9 px-4 text-xs rounded-full',
-        md: 'h-11 px-5 text-sm rounded-full',
-        lg: 'h-12 px-6 text-sm rounded-full',
+        md: 'h-10 px-5 text-sm rounded-full',
+        lg: 'h-11 px-6 text-sm rounded-full',
         icon: 'h-10 w-10 rounded-full',
-        tile: 'h-10 px-3.5 text-xs font-semibold rounded-xl',
+        tile: 'h-10 px-3.5 text-xs font-medium rounded-full',
       },
       fullWidth: {
         true: 'w-full',

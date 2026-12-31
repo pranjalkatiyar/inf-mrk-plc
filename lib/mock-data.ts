@@ -1,4 +1,4 @@
-import type { JoinedUserProfile, SyncedChannelMetrics } from '@/lib/collabs-data';
+import type { BrandBrief, JoinedUserProfile, SyncedChannelMetrics } from '@/lib/collabs-data';
 import type {
   BrandOnboardingInput,
   CreatorHandlesInput,
@@ -1977,7 +1977,7 @@ export const MOCK_NOTIFICATIONS_BY_ROLE: Record<'creator' | 'brand', Notificatio
 /*              EXPLORE BRANDS & CREATORS DIRECTORY DUMMY DATA                */
 /* -------------------------------------------------------------------------- */
 
-export type ExploreEntityType = 'creator' | 'brand';
+export type ExploreEntityType = 'creator' | 'brand' | 'brief';
 export type ExploreNicheId = 'all' | 'skincare' | 'tech' | 'home';
 
 export interface ExploreDirectoryItem {
@@ -2010,6 +2010,70 @@ export interface ExploreDirectoryItem {
   profileHref: string;
   creatorId?: string;
   briefId?: string;
+  briefData?: BrandBrief;
+}
+
+const BRIEF_IMAGE_BY_ID: Record<string, string> = {
+  'solstice-barrier-serum': '/images/collabs-campaign-set.jpg',
+  'forma-desk-setup': '/images/collabs-hero-studio.jpg',
+  'kinetix-marathon-prep': '/images/creator-devon-brooks.jpg',
+  'botanica-matcha-rituals': '/images/creator-chloe-park.jpg',
+  'norden-studio-headphones': '/images/collabs-hero-studio.jpg',
+  'verve-carry-on-packing': '/images/creator-marcus-vance.jpg',
+};
+
+const BRIEF_IMAGE_HEIGHTS = ['h-56', 'h-64', 'h-60', 'h-72'] as const;
+
+export function mapBriefToExploreItem(brief: BrandBrief, index = 0): ExploreDirectoryItem {
+  const nicheLower = brief.niche.toLowerCase();
+  const mappedNiche: Exclude<ExploreNicheId, 'all'> = nicheLower.includes('skincare')
+    ? 'skincare'
+    : nicheLower.includes('tech') || nicheLower.includes('audio')
+      ? 'tech'
+      : 'home';
+
+  const brandInitials = brief.brand
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('');
+
+  const handle = `@${brief.brand.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+  const spotsLeft = Math.max(0, brief.spotsTotal - brief.spotsFilled);
+  const formattedBudget = `$${brief.budget.toLocaleString('en-US')}`;
+
+  return {
+    id: `dir-brief-${brief.id}`,
+    type: 'brief',
+    niche: mappedNiche,
+    nicheLabel: brief.niche,
+    name: brief.title,
+    handle,
+    location: brief.brand,
+    subtitle: `${brief.brand} · ${brief.niche} · Open Brief`,
+    cardMeta: `${brief.brand} · ${brief.deliverables} · ${spotsLeft} spots left`,
+    rating: `${brief.spotsFilled}/${brief.spotsTotal}`,
+    ratingValue: 4.75 + (index % 5) * 0.05,
+    reviewCount: brief.spotsFilled,
+    speedMinutes: Math.max(15, spotsLeft * 10),
+    badgeLeft: 'Open Brief',
+    badgeRight: formattedBudget,
+    bio: brief.description,
+    meta1Label: 'Budget',
+    meta1: formattedBudget,
+    meta2Label: 'Deliverables',
+    meta2: brief.deliverables,
+    meta3Label: 'Spots Filled',
+    meta3: `${brief.spotsFilled}/${brief.spotsTotal} filled`,
+    image: BRIEF_IMAGE_BY_ID[brief.id] ?? '/images/collabs-campaign-set.jpg',
+    imageHeightClass: BRIEF_IMAGE_HEIGHTS[index % BRIEF_IMAGE_HEIGHTS.length],
+    initials: brandInitials || 'BR',
+    searchText: `${brief.title} ${brief.brand} ${brief.niche} ${brief.description} ${brief.deliverables} ${brief.timeline} open brief campaign`.toLowerCase(),
+    profileHref: '/marketplace?tab=briefs',
+    briefId: brief.id,
+    briefData: brief,
+  };
 }
 
 export const EXPLORE_NICHE_FILTERS: Array<{ id: ExploreNicheId; label: string }> = [
@@ -2259,3 +2323,327 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     profileHref: '/profile',
   },
 ];
+
+/* -------------------------------------------------------------------------- */
+/*                       ADMIN OPERATIONS CONSOLE DATA                        */
+/* -------------------------------------------------------------------------- */
+
+export type AdminSectionId = 'overview' | 'verifications' | 'disputes' | 'ledger';
+
+export type AdminVerificationKind = 'creator' | 'brand' | 'flagged';
+export type AdminVerificationStatus = 'pending' | 'verified' | 'reupload_requested';
+
+export interface AdminVerificationRecord {
+  id: string;
+  name: string;
+  handle: string;
+  metricLine: string;
+  typeLabel: string;
+  kind: AdminVerificationKind;
+  status: AdminVerificationStatus;
+  submittedAgo: string;
+  location: string;
+  evidenceSummary: string;
+  documentId: string;
+  avatar?: string;
+  initials: string;
+  checkDocTitle: string;
+  checkDocSub: string;
+  checkSocialTitle: string;
+  checkSocialSub: string;
+  checkStripeTitle: string;
+  checkStripeSub: string;
+  evidencePacket: string;
+}
+
+export type AdminDisputeStatus = 'open' | 'extended' | 'resolved' | 'refunded';
+
+export interface AdminDisputeRecord {
+  id: string;
+  caseCode: string;
+  title: string;
+  amount: number;
+  summary: string;
+  packageSubtitle: string;
+  lockedAge: string;
+  creatorStatusLabel: string;
+  creatorClaim: string;
+  brandStatusLabel: string;
+  brandClaim: string;
+  status: AdminDisputeStatus;
+}
+
+export type AdminLedgerStatus = 'paid' | 'locked' | 'disputed' | 'refunded';
+
+export interface AdminLedgerRecord {
+  id: string;
+  txCode: string;
+  title: string;
+  counterparty: string;
+  gross: number;
+  fee: number;
+  status: AdminLedgerStatus;
+  date: string;
+}
+
+export type AdminUserStatus = 'verified' | 'flagged' | 'suspended';
+
+export interface AdminUserRecord {
+  id: string;
+  name: string;
+  handle: string;
+  roleSummary: string;
+  status: AdminUserStatus;
+  isModeration?: boolean;
+}
+
+export interface AdminPlatformRules {
+  creatorFee: string;
+  brandFee: string;
+  autoApprovalWindow: string;
+  minEscrowHold: string;
+}
+
+export const INITIAL_ADMIN_RULES: AdminPlatformRules = {
+  creatorFee: '0%',
+  brandFee: '5%',
+  autoApprovalWindow: '72h',
+  minEscrowHold: '$150',
+};
+
+export const MOCK_ADMIN_VERIFICATIONS: AdminVerificationRecord[] = [
+  {
+    id: 'ver-kai',
+    name: 'Kai Tanaka',
+    handle: '@kaitanaka',
+    metricLine: '98K · 4.4% ER',
+    typeLabel: 'Creator ID',
+    kind: 'creator',
+    status: 'pending',
+    submittedAgo: '2h ago',
+    location: 'Austin, TX · Applied Dec 28',
+    evidenceSummary: 'Gov ID + IG Insights · Stripe Connect Active',
+    documentId: '#VER-2091',
+    avatar: '/images/creator-maya-lin.jpg',
+    initials: 'KT',
+    checkDocTitle: "US Driver's License",
+    checkDocSub: 'Face match 99.2%',
+    checkSocialTitle: 'IG OAuth Verified',
+    checkSocialSub: '98.4K · 4.4% ER · 2.1% bot',
+    checkStripeTitle: 'Payouts Enabled',
+    checkStripeSub: 'acct_1Q9x...82K',
+    evidencePacket:
+      'Creator submitted government photo ID, connected Instagram Insights API (avg 18,400 views/reel, 84% US/CA audience), and completed W-9 tax form via Stripe Express.',
+  },
+  {
+    id: 'ver-verve',
+    name: 'Verve Travel LLC',
+    handle: 'vervetravel.co',
+    metricLine: '92-4810293',
+    typeLabel: 'Brand EIN',
+    kind: 'brand',
+    status: 'pending',
+    submittedAgo: '5h ago',
+    location: 'EIN 92-4810293 · Applied Dec 28',
+    evidenceSummary: 'DNS TXT verified · Visa •••• 8810',
+    documentId: '#VER-2088',
+    avatar: '/images/collabs-campaign-set.jpg',
+    initials: 'VT',
+    checkDocTitle: 'IRS CP-575 Verified',
+    checkDocSub: 'LLC name matched',
+    checkSocialTitle: 'DNS TXT Matched',
+    checkSocialSub: 'vervetravel.co verified',
+    checkStripeTitle: 'Visa •••• 8810 Active',
+    checkStripeSub: '$2,500 test hold passed',
+    evidencePacket:
+      'Brand verified domain ownership via DNS TXT record, uploaded IRS EIN letter matching LLC registration, and authorized a $2,500 escrow verification hold.',
+  },
+  {
+    id: 'ver-soraia',
+    name: 'Soraia Mendes',
+    handle: '@soraiam',
+    metricLine: '115K · 4.6% ER',
+    typeLabel: 'Creator ID',
+    kind: 'creator',
+    status: 'pending',
+    submittedAgo: '8h ago',
+    location: 'Lisbon, PT · Applied Dec 27',
+    evidenceSummary: 'Passport + TikTok/IG insights',
+    documentId: '#VER-2081',
+    avatar: '/images/creator-chloe-park.jpg',
+    initials: 'SM',
+    checkDocTitle: 'EU Passport',
+    checkDocSub: 'MRZ checksum passed',
+    checkSocialTitle: 'TikTok + IG Linked',
+    checkSocialSub: '115K · 4.6% ER',
+    checkStripeTitle: 'W-8BEN Pending',
+    checkStripeSub: 'Tax form queued',
+    evidencePacket:
+      'Creator submitted EU Passport and linked TikTok/IG analytics (115K followers, 4.6% ER). W-8BEN form is queued for final sign-off.',
+  },
+  {
+    id: 'ver-kanso',
+    name: 'Kanso Home',
+    handle: 'kansohome.jp',
+    metricLine: '41-8830192',
+    typeLabel: 'Brand EIN',
+    kind: 'brand',
+    status: 'verified',
+    submittedAgo: 'Verified Dec 22',
+    location: 'Portland, OR · EIN 41-8830192',
+    evidenceSummary: 'EIN & Stripe corporate verified',
+    documentId: '#VER-2044',
+    avatar: '/images/creator-tomas-rivera.jpg',
+    initials: 'KH',
+    checkDocTitle: 'Corporate EIN Verified',
+    checkDocSub: 'Auto-checked Dec 22',
+    checkSocialTitle: 'Domain Confirmed',
+    checkSocialSub: 'kansohome.jp',
+    checkStripeTitle: 'Escrow Treasury Active',
+    checkStripeSub: 'acct_1P4c...91M',
+    evidencePacket:
+      'All corporate registration, bank verification, and domain checks passed. Active brand partner with 21 completed creator collaborations.',
+  },
+  {
+    id: 'ver-rev-419',
+    name: 'Flagged Review · “Unfair rating”',
+    handle: 'Case #REV-419',
+    metricLine: '2.0★ vs. 4.9★ avg',
+    typeLabel: 'Moderation',
+    kind: 'flagged',
+    status: 'pending',
+    submittedAgo: '3h ago',
+    location: 'Submitted by Aura Botanics on @devonb',
+    evidenceSummary: 'Creator disputed brand review citing scope creep',
+    documentId: '#REV-419',
+    initials: 'RV',
+    checkDocTitle: 'Escrow #CLB-790',
+    checkDocSub: 'Brief scope verified',
+    checkSocialTitle: '2.0★ Disputed Rating',
+    checkSocialSub: '4.9★ creator historical avg',
+    checkStripeTitle: 'Paid ($1,200)',
+    checkStripeSub: 'Zero refund requested',
+    evidencePacket:
+      'Brand left a 2-star review claiming late delivery. Brief chat logs show brand requested 2 additional uncontracted hooks on Day 4. Eligible for review removal.',
+  },
+];
+
+export const MOCK_ADMIN_DISPUTES: AdminDisputeRecord[] = [
+  {
+    id: 'disp-804',
+    caseCode: '#CLB-804',
+    title: 'Maya Lin vs. Norden Audio',
+    amount: 2400,
+    summary: 'Brand requested 3rd unagreed revision',
+    packageSubtitle: 'Package: 2x IG Reels + Raw Cutdowns · Contracted 1 revision round',
+    lockedAge: 'Locked 36h',
+    creatorStatusLabel: 'Delivered on time',
+    creatorClaim:
+      'Delivered v1 and v2 on Dec 24 & Dec 26 per brief. Brand is now asking for a full studio reshoot with different lighting, which was not in the 1-revision contract.',
+    brandStatusLabel: 'Requests reshoot',
+    brandClaim:
+      'Product label angle in v2 is slightly shadowed. We need a brighter tabletop shot before approving the $2,400 release.',
+    status: 'open',
+  },
+  {
+    id: 'disp-912',
+    caseCode: '#CLB-912',
+    title: 'Solstice vs. Devon Brooks',
+    amount: 1850,
+    summary: '48h past agreed delivery window',
+    packageSubtitle: 'Package: 1x TikTok Launch Video · Due Dec 26',
+    lockedAge: 'Locked 14h',
+    creatorStatusLabel: 'Shipping delay',
+    creatorClaim:
+      'Had a shipping delay on the skincare kit; footage is filmed and editing finishes tonight.',
+    brandStatusLabel: 'Missed launch date',
+    brandClaim:
+      '48h past agreed delivery window without prior notice; campaign launch is tomorrow.',
+    status: 'open',
+  },
+  {
+    id: 'disp-925',
+    caseCode: '#CLB-925',
+    title: 'Kanso Home vs. Jordy Lee',
+    amount: 4200,
+    summary: 'Usage rights duration mismatch',
+    packageSubtitle: 'Package: 3x Editorial Stills + 90-day Whitelisting',
+    lockedAge: 'Locked 3d',
+    creatorStatusLabel: 'Rights exceeded',
+    creatorClaim:
+      'Contracted 90-day paid usage; brand is running ads beyond the 90-day window without renewal.',
+    brandStatusLabel: 'Contract clarification',
+    brandClaim:
+      'Thought perpetual organic reposting included paid Meta boosting.',
+    status: 'open',
+  },
+];
+
+export const MOCK_ADMIN_LEDGER: AdminLedgerRecord[] = [
+  {
+    id: 'tx-9941',
+    txCode: '#TX-9941',
+    title: 'Stripe Connect Payout',
+    counterparty: 'Maya Lin ← Solstice Skincare',
+    gross: 4850,
+    fee: 242.5,
+    status: 'paid',
+    date: 'Dec 28',
+  },
+  {
+    id: 'tx-9938',
+    txCode: '#TX-9938',
+    title: 'Escrow Authorization',
+    counterparty: 'Kanso Home · Visa •••• 4242',
+    gross: 1900,
+    fee: 95,
+    status: 'locked',
+    date: 'Dec 28',
+  },
+  {
+    id: 'tx-9914',
+    txCode: '#TX-9914',
+    title: 'Dispute Hold #CLB-804',
+    counterparty: 'Norden Audio → Maya Lin',
+    gross: 2400,
+    fee: 120,
+    status: 'disputed',
+    date: 'Dec 26',
+  },
+  {
+    id: 'tx-9870',
+    txCode: '#TX-9870',
+    title: 'Refund Issued #REF-109',
+    counterparty: 'Solstice Skincare',
+    gross: 900,
+    fee: 0,
+    status: 'refunded',
+    date: 'Dec 20',
+  },
+];
+
+export const MOCK_ADMIN_USERS: AdminUserRecord[] = [
+  {
+    id: 'usr-maya',
+    name: 'Maya Lin',
+    handle: '@mayalin',
+    roleSummary: 'Creator · 4.95★',
+    status: 'verified',
+  },
+  {
+    id: 'usr-solstice',
+    name: 'Solstice Skincare Inc.',
+    handle: '@solsticeskin',
+    roleSummary: 'Brand · 4.9★',
+    status: 'verified',
+  },
+  {
+    id: 'usr-rev-419',
+    name: 'Flagged Review · “Unfair rating”',
+    handle: 'Case #REV-419',
+    roleSummary: 'Moderation',
+    status: 'flagged',
+    isModeration: true,
+  },
+];
+

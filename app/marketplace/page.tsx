@@ -25,6 +25,7 @@ import {
   ExploreDirectoryItem,
   ExploreNicheId,
   MOCK_EXPLORE_DIRECTORY,
+  mapBriefToExploreItem,
 } from '@/lib/mock-data';
 import { useCollabs } from '@/components/CollabsProvider';
 import { SafeImage } from '@/components/SafeImage';
@@ -92,7 +93,7 @@ function MarketplaceContent() {
 
   const handleTypeChange = (next: TypeFilter) => {
     const queryMap: Record<TypeFilter, string> = {
-      all: '/marketplace',
+      all: '/marketplace?tab=all',
       brand: '/marketplace?tab=brands',
       creator: '/marketplace?tab=creators',
       briefs: '/marketplace?tab=briefs',
@@ -109,10 +110,22 @@ function MarketplaceContent() {
     []
   );
 
+  const briefDirectoryItems = useMemo(
+    () => briefs.map((brief, idx) => mapBriefToExploreItem(brief, idx)),
+    [briefs]
+  );
+
+  const unifiedDirectory = useMemo(
+    () => [...MOCK_EXPLORE_DIRECTORY, ...briefDirectoryItems],
+    [briefDirectoryItems]
+  );
+
   const filteredDirectory = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = MOCK_EXPLORE_DIRECTORY.filter((item) => {
-      const matchesType = typeFilter === 'all' || typeFilter === item.type;
+    const list = unifiedDirectory.filter((item) => {
+      const matchesType =
+        typeFilter === 'all' ||
+        (typeFilter === 'briefs' ? item.type === 'brief' : typeFilter === item.type);
       const matchesNiche = activeNiche === 'all' || item.niche === activeNiche;
       const matchesQuery =
         !q ||
@@ -130,7 +143,7 @@ function MarketplaceContent() {
       if (sortMode === 'speed') return a.speedMinutes - b.speedMinutes;
       return b.ratingValue - a.ratingValue;
     });
-  }, [typeFilter, activeNiche, query, sortMode]);
+  }, [unifiedDirectory, typeFilter, activeNiche, query, sortMode]);
 
   const filteredBriefs = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -143,6 +156,8 @@ function MarketplaceContent() {
           (briefNiche.includes('tech') || briefNiche.includes('audio'))) ||
         (activeNiche === 'home' &&
           (briefNiche.includes('food') ||
+            briefNiche.includes('fitness') ||
+            briefNiche.includes('wellness') ||
             briefNiche.includes('lifestyle') ||
             briefNiche.includes('home')));
       const matchesQuery =
@@ -177,8 +192,9 @@ function MarketplaceContent() {
       setSelectedCreator(match);
       return;
     }
-    if (item.type === 'brand' && !isBrandUser) {
+    if ((item.type === 'brand' || item.type === 'brief') && !isBrandUser) {
       const match =
+        item.briefData ??
         briefs.find((b) => b.id === item.briefId) ??
         briefs.find((b) =>
           b.brand.toLowerCase().includes(item.name.split(' ')[0].toLowerCase())
@@ -196,22 +212,24 @@ function MarketplaceContent() {
   const primaryFilters = useMemo(
     () =>
       [
-        { id: 'all' as const, label: 'All', count: MOCK_EXPLORE_DIRECTORY.length },
+        { id: 'all' as const, label: 'All', count: unifiedDirectory.length },
         { id: 'brand' as const, label: 'Brands', count: brandCount },
         { id: 'creator' as const, label: 'Creators', count: creatorCount },
         { id: 'briefs' as const, label: 'Open Briefs', count: briefs.length },
       ] as const,
-    [brandCount, creatorCount, briefs.length]
+    [unifiedDirectory.length, brandCount, creatorCount, briefs.length]
   );
 
   const resultCountLabel = showBriefsMode
     ? `Showing ${filteredBriefs.length} open ${filteredBriefs.length === 1 ? 'brief' : 'briefs'}`
-    : `Showing ${filteredDirectory.length} verified ${filteredDirectory.length === 1 ? 'profile' : 'profiles'}`;
+    : typeFilter === 'all'
+      ? `Showing ${filteredDirectory.length} total ${filteredDirectory.length === 1 ? 'result' : 'results'}`
+      : `Showing ${filteredDirectory.length} verified ${filteredDirectory.length === 1 ? 'profile' : 'profiles'}`;
 
   const canSendBriefToCreator = (item: ExploreDirectoryItem) =>
     item.type === 'creator' && !isCreatorUser;
   const canPitchBrand = (item: ExploreDirectoryItem) =>
-    item.type === 'brand' && !isBrandUser;
+    (item.type === 'brand' || item.type === 'brief') && !isBrandUser;
 
   return (
     <div className="min-h-[calc(100vh-72px)] bg-canvas pb-20">
@@ -456,107 +474,154 @@ function MarketplaceContent() {
                 className="grid grid-cols-1 md:grid-cols-2 gap-6"
                 aria-label="Explore brands and creators trust cards"
               >
-                {filteredDirectory.map((item) => (
-                  <article
-                    key={item.id}
-                    onClick={() => setPreviewItem(item)}
-                    className="cursor-pointer rounded-3xl border border-hairline bg-card p-6 flex flex-col justify-between gap-5 hover:border-ink/50 transition-all card-hover-lift"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex items-center gap-3.5 min-w-0">
-                          <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-hairline bg-panel shrink-0">
-                            <SafeImage
-                              src={item.image}
-                              alt={item.name}
-                              fill
-                              sizes="56px"
-                              className="object-cover object-top"
-                              fallbackLabel={item.initials}
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span
-                                className={cn(
-                                  'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',
-                                  item.type === 'brand'
-                                    ? 'bg-emerald-700 text-white'
-                                    : 'bg-panel border border-hairline text-ink-muted'
-                                )}
-                              >
-                                {item.type}
-                              </span>
-                              <h2 className="text-[17px] font-semibold text-ink truncate">
-                                {item.name}
-                              </h2>
-                              <span className="text-xs font-tabular text-ink-muted">
-                                {item.handle}
-                              </span>
+                {filteredDirectory.map((item) => {
+                  const isBriefItem = item.type === 'brief' && Boolean(item.briefData);
+                  const alreadyPitched =
+                    isBriefItem && item.briefData
+                      ? pitches.some((p) => p.briefId === item.briefData?.id)
+                      : false;
+
+                  return (
+                    <article
+                      key={item.id}
+                      onClick={() => setPreviewItem(item)}
+                      className="cursor-pointer rounded-3xl border border-hairline bg-card p-6 flex flex-col justify-between gap-5 hover:border-ink/50 transition-all card-hover-lift"
+                    >
+                      <div className="space-y-4">
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-hairline bg-panel shrink-0">
+                              <SafeImage
+                                src={item.image}
+                                alt={item.name}
+                                fill
+                                sizes="56px"
+                                className="object-cover object-top"
+                                fallbackLabel={item.initials}
+                              />
                             </div>
-                            <p className="text-xs text-ink-muted mt-0.5 truncate">
-                              {item.nicheLabel} · {item.location}
-                            </p>
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span
+                                  className={cn(
+                                    'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',
+                                    item.type === 'brand'
+                                      ? 'bg-emerald-700 text-white'
+                                      : item.type === 'brief'
+                                        ? 'bg-amber-600 text-white'
+                                        : 'bg-panel border border-hairline text-ink-muted'
+                                  )}
+                                >
+                                  {item.type === 'brief' ? 'Open Brief' : item.type}
+                                </span>
+                                <h2 className="text-[17px] font-semibold text-ink truncate">
+                                  {item.name}
+                                </h2>
+                                <span className="text-xs font-tabular text-ink-muted">
+                                  {item.handle}
+                                </span>
+                              </div>
+                              <p className="text-xs text-ink-muted mt-0.5 truncate">
+                                {item.nicheLabel} · {item.location}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="text-right shrink-0">
+                            <span
+                              className={cn(
+                                'inline-block px-2.5 py-1 rounded-md text-xs font-semibold font-tabular',
+                                item.type === 'brief'
+                                  ? 'bg-amber-50 border border-amber-200 text-amber-800'
+                                  : 'bg-emerald-700 text-white'
+                              )}
+                            >
+                              {item.type === 'brief' ? item.meta1 : item.rating}
+                            </span>
+                            <div className="text-[11px] text-ink-muted mt-1 font-tabular">
+                              {item.type === 'brief'
+                                ? `${item.rating} filled`
+                                : `${item.reviewCount} reviews`}
+                            </div>
                           </div>
                         </div>
 
-                        <div className="text-right shrink-0">
-                          <span className="inline-block px-2.5 py-1 rounded-md bg-emerald-700 text-white text-xs font-semibold font-tabular">
-                            {item.rating}
-                          </span>
-                          <div className="text-[11px] text-ink-muted mt-1 font-tabular">
-                            {item.reviewCount} reviews
+                        <p className="text-[13px] text-ink-muted leading-relaxed">
+                          {item.bio}
+                        </p>
+
+                        <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-panel border border-hairline text-xs">
+                          <div>
+                            <span className="text-ink-muted block text-[11px]">
+                              {item.meta1Label}
+                            </span>
+                            <span className="font-semibold text-ink font-tabular">
+                              {item.meta1}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-ink-muted block text-[11px]">
+                              {item.meta2Label}
+                            </span>
+                            <span className="font-semibold text-ink font-tabular">
+                              {item.meta2}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-ink-muted block text-[11px]">
+                              {item.meta3Label}
+                            </span>
+                            <span className="font-semibold text-emerald-700 font-tabular">
+                              {item.meta3}
+                            </span>
                           </div>
                         </div>
                       </div>
 
-                      <p className="text-[13px] text-ink-muted leading-relaxed">
-                        {item.bio}
-                      </p>
-
-                      <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-panel border border-hairline text-xs">
-                        <div>
-                          <span className="text-ink-muted block text-[11px]">
-                            {item.meta1Label}
-                          </span>
-                          <span className="font-semibold text-ink font-tabular">
-                            {item.meta1}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="text-ink-muted block text-[11px]">
-                            {item.meta2Label}
-                          </span>
-                          <span className="font-semibold text-ink font-tabular">
-                            {item.meta2}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="text-ink-muted block text-[11px]">
-                            {item.meta3Label}
-                          </span>
-                          <span className="font-semibold text-emerald-700 font-tabular">
-                            {item.meta3}
-                          </span>
-                        </div>
+                      <div className="flex items-center justify-between pt-3 border-t border-hairline">
+                        <span className="text-xs text-ink-muted">
+                          Click card for quick view
+                        </span>
+                        {isBriefItem && item.briefData ? (
+                          isBrandUser ? (
+                            <Link
+                              href="/brand-deals"
+                              onClick={(e) => e.stopPropagation()}
+                              className="px-4 py-2 rounded-full border border-hairline bg-panel text-ink-muted hover:text-ink text-xs font-medium whitespace-nowrap transition-colors"
+                            >
+                              Brand View
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedBrief(item.briefData ?? null);
+                              }}
+                              className={cn(
+                                'px-4 py-2 rounded-full text-xs font-semibold btn-press whitespace-nowrap cursor-pointer',
+                                alreadyPitched
+                                  ? 'border border-hairline bg-panel text-ink hover:bg-canvas'
+                                  : 'bg-ink text-white hover:bg-zinc-800'
+                              )}
+                            >
+                              {alreadyPitched ? 'Edit Pitch' : 'Pitch Brief'}
+                            </button>
+                          )
+                        ) : (
+                          <Link
+                            href={item.profileHref}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
+                          >
+                            <span>Open Profile</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </Link>
+                        )}
                       </div>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-3 border-t border-hairline">
-                      <span className="text-xs text-ink-muted">
-                        Click card for quick view
-                      </span>
-                      <Link
-                        href={item.profileHref}
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
-                      >
-                        <span>Open Profile</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </motion.section>
             ) : viewMode === 'pinterest' ? (
               /* VIEW 2: PINTEREST VISUAL GRID */
@@ -592,7 +657,11 @@ function MarketplaceContent() {
                       <span
                         className={cn(
                           'absolute top-3 left-3 px-2.5 py-1 rounded-full text-white text-[11px] font-semibold uppercase tracking-wider',
-                          item.type === 'brand' ? 'bg-emerald-700' : 'bg-ink/90'
+                          item.type === 'brand'
+                            ? 'bg-emerald-700'
+                            : item.type === 'brief'
+                              ? 'bg-amber-600'
+                              : 'bg-ink/90'
                         )}
                       >
                         {item.badgeLeft}
@@ -631,91 +700,128 @@ function MarketplaceContent() {
                 className="space-y-3"
                 aria-label="Explore brands and creators list"
               >
-                {filteredDirectory.map((item) => (
-                  <article
-                    key={item.id}
-                    onClick={() => setPreviewItem(item)}
-                    className="cursor-pointer rounded-2xl border border-hairline bg-card hover:border-ink/50 transition-all p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
-                  >
-                    <div className="flex items-center gap-4 flex-1 min-w-0">
-                      <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-hairline bg-panel shrink-0">
-                        <SafeImage
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          sizes="56px"
-                          className="object-cover object-top"
-                          fallbackLabel={item.initials}
-                        />
-                      </div>
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h2 className="text-base font-semibold text-ink">
-                            {item.name}
-                          </h2>
-                          <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-                          <span
-                            className={cn(
-                              'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',
-                              item.type === 'brand'
-                                ? 'bg-emerald-700 text-white'
-                                : 'bg-panel border border-hairline text-ink-muted'
-                            )}
-                          >
-                            {item.type}
-                          </span>
-                          <span className="text-xs font-tabular text-ink-muted">
-                            {item.handle}
-                          </span>
-                        </div>
-                        <p className="text-[13px] text-ink-muted truncate">
-                          {item.bio}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-3 text-xs font-tabular text-ink-muted">
-                          <span>{item.location}</span>
-                          <span>·</span>
-                          <span>{item.meta2}</span>
-                          <span>·</span>
-                          <span className="text-emerald-700 font-semibold">
-                            {item.meta3}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
+                {filteredDirectory.map((item) => {
+                  const isBriefItem = item.type === 'brief' && Boolean(item.briefData);
+                  const alreadyPitched =
+                    isBriefItem && item.briefData
+                      ? pitches.some((p) => p.briefId === item.briefData?.id)
+                      : false;
 
-                    <div className="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-hairline shrink-0">
-                      <div className="text-left md:text-right">
-                        <div className="font-tabular text-[15px] font-bold text-ink">
-                          {item.meta1}
+                  return (
+                    <article
+                      key={item.id}
+                      onClick={() => setPreviewItem(item)}
+                      className="cursor-pointer rounded-2xl border border-hairline bg-card hover:border-ink/50 transition-all p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                      <div className="flex items-center gap-4 flex-1 min-w-0">
+                        <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-hairline bg-panel shrink-0">
+                          <SafeImage
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            sizes="56px"
+                            className="object-cover object-top"
+                            fallbackLabel={item.initials}
+                          />
                         </div>
-                        <div className="text-[11px] font-tabular text-ink-muted">
-                          {item.rating} ({item.reviewCount} reviews)
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h2 className="text-base font-semibold text-ink">
+                              {item.name}
+                            </h2>
+                            <BadgeCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                            <span
+                              className={cn(
+                                'px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider',
+                                item.type === 'brand'
+                                  ? 'bg-emerald-700 text-white'
+                                  : item.type === 'brief'
+                                    ? 'bg-amber-600 text-white'
+                                    : 'bg-panel border border-hairline text-ink-muted'
+                              )}
+                            >
+                              {item.type === 'brief' ? 'Open Brief' : item.type}
+                            </span>
+                            <span className="text-xs font-tabular text-ink-muted">
+                              {item.handle}
+                            </span>
+                          </div>
+                          <p className="text-[13px] text-ink-muted truncate">
+                            {item.bio}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-3 text-xs font-tabular text-ink-muted">
+                            <span>{item.location}</span>
+                            <span>·</span>
+                            <span>{item.meta2}</span>
+                            <span>·</span>
+                            <span className="text-emerald-700 font-semibold">
+                              {item.meta3}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                      <Link
-                        href={item.profileHref}
-                        onClick={(e) => e.stopPropagation()}
-                        className="px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
-                      >
-                        View Profile
-                      </Link>
-                    </div>
-                  </article>
-                ))}
+
+                      <div className="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-hairline shrink-0">
+                        <div className="text-left md:text-right">
+                          <div className="font-tabular text-[15px] font-bold text-ink">
+                            {item.meta1}
+                          </div>
+                          <div className="text-[11px] font-tabular text-ink-muted">
+                            {item.type === 'brief'
+                              ? `${item.rating} filled`
+                              : `${item.rating} (${item.reviewCount} reviews)`}
+                          </div>
+                        </div>
+                        {isBriefItem && item.briefData ? (
+                          isBrandUser ? (
+                            <Link
+                              href="/brand-deals"
+                              onClick={(e) => e.stopPropagation()}
+                              className="px-4 py-2 rounded-full border border-hairline bg-panel text-ink-muted hover:text-ink text-xs font-medium whitespace-nowrap transition-colors"
+                            >
+                              Brand View
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedBrief(item.briefData ?? null);
+                              }}
+                              className="px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap cursor-pointer"
+                            >
+                              {alreadyPitched ? 'Edit Pitch' : 'Pitch Brief'}
+                            </button>
+                          )
+                        ) : (
+                          <Link
+                            href={item.profileHref}
+                            onClick={(e) => e.stopPropagation()}
+                            className="px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
+                          >
+                            View Profile
+                          </Link>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </motion.section>
             )}
           </AnimatePresence>
         </div>
       </div>
 
-      {/* QUICK PROFILE PREVIEW MODAL */}
+      {/* QUICK PROFILE / BRIEF PREVIEW MODAL */}
       <ModalShell
         open={Boolean(previewItem)}
         onClose={() => setPreviewItem(null)}
-        title={previewItem?.name ?? 'Profile Preview'}
+        title={previewItem?.name ?? 'Preview'}
         subtitle={
           previewItem
-            ? `${previewItem.handle} · ${previewItem.location} · ${previewItem.rating} (${previewItem.reviewCount} reviews)`
+            ? previewItem.type === 'brief'
+              ? `${previewItem.location} · ${previewItem.nicheLabel} · ${previewItem.rating} spots filled`
+              : `${previewItem.handle} · ${previewItem.location} · ${previewItem.rating} (${previewItem.reviewCount} reviews)`
             : undefined
         }
       >
@@ -733,10 +839,16 @@ function MarketplaceContent() {
               <span
                 className={cn(
                   'absolute bottom-3 left-3 px-3 py-1 rounded-full text-white text-xs font-semibold uppercase tracking-wider',
-                  previewItem.type === 'brand' ? 'bg-emerald-700' : 'bg-ink/90'
+                  previewItem.type === 'brand'
+                    ? 'bg-emerald-700'
+                    : previewItem.type === 'brief'
+                      ? 'bg-amber-600'
+                      : 'bg-ink/90'
                 )}
               >
-                {previewItem.type} · {previewItem.rating}
+                {previewItem.type === 'brief'
+                  ? `Open Brief · ${previewItem.meta1}`
+                  : `${previewItem.type} · ${previewItem.rating}`}
               </span>
             </div>
 
@@ -775,7 +887,9 @@ function MarketplaceContent() {
                 onClick={() => setPreviewItem(null)}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
               >
-                <span>Open Full Profile</span>
+                <span>
+                  {previewItem.type === 'brief' ? 'View All Briefs' : 'Open Full Profile'}
+                </span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               {canSendBriefToCreator(previewItem) && (

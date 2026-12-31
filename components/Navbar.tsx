@@ -95,25 +95,29 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ${
+      className={`fixed top-0 inset-x-0 z-40 h-[56px] border-b backdrop-blur-[20px] transition-[background-color,border-color] duration-300 ${
         scrolled
-          ? 'border-hairline bg-canvas/92 shadow-[0_6px_24px_-16px_rgba(17,17,17,0.16)]'
-          : 'border-hairline/70 bg-canvas/80'
+          ? 'border-black/[0.06] bg-white/92'
+          : 'border-transparent bg-white/86'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-8 h-[72px] flex items-center justify-between gap-8">
+      <div className="max-w-[1440px] mx-auto px-[clamp(20px,5.56vw,80px)] h-full flex items-center justify-between gap-6 relative">
         {/* Zone 1: Brand wordmark */}
         <Link
           href={inAccountNavbar ? '/dashboard' : '/'}
-          className="font-display text-[20px] font-bold tracking-[-0.04em] text-ink whitespace-nowrap shrink-0 transition-opacity hover:opacity-75"
+          className="font-display text-[24px] leading-[28px] font-medium tracking-[-0.02em] text-ink whitespace-nowrap shrink-0 transition-opacity hover:opacity-75 inline-flex items-baseline"
         >
-          Collabs
+          <span>collabs</span>
+          <span
+            aria-hidden="true"
+            className="inline-block w-1.5 h-1.5 rounded-full bg-rose-accent ml-0.5"
+          />
         </Link>
 
-        {/* Zone 2: Workspace links when inside account, marketing links otherwise */}
+        {/* Zone 2: Centered editorial navigation */}
         <nav
           aria-label={inAccountNavbar ? 'Workspace navigation' : 'Primary'}
-          className="hidden md:flex items-center gap-6 lg:gap-7"
+          className="hidden md:flex items-center gap-7 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2"
         >
           <AnimatePresence initial={false} mode="popLayout">
             {visibleNavItems.map((item) => {
@@ -130,10 +134,10 @@ export function Navbar() {
                 >
                   <Link
                     href={item.href}
-                    className={`relative text-sm tracking-tight transition-colors whitespace-nowrap shrink-0 py-1 inline-block ${
+                    className={`relative text-[14px] leading-[18px] transition-colors whitespace-nowrap shrink-0 py-1 inline-block ${
                       isActive
-                        ? 'font-semibold text-ink'
-                        : 'font-medium text-ink-muted hover:text-ink nav-link-underline'
+                        ? 'font-medium text-ink'
+                        : 'font-normal text-ink-muted hover:text-ink nav-link-underline'
                     }`}
                   >
                     {item.label}
@@ -142,7 +146,7 @@ export function Navbar() {
                         layoutId="navbar-active-underline"
                         aria-hidden="true"
                         transition={SPRING_SNAPPY}
-                        className="absolute left-0 right-0 -bottom-[2px] h-[1.5px] bg-ink rounded-full"
+                        className="absolute left-0 right-0 -bottom-[4px] h-[1px] bg-ink"
                       />
                     )}
                   </Link>
@@ -198,7 +202,7 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.97 }}
                       transition={{ duration: 0.16, ease: PREMIUM_EASE }}
-                      className="absolute right-0 mt-2 w-60 rounded-2xl border border-hairline bg-card shadow-[0_14px_38px_-12px_rgba(17,17,17,0.2)] overflow-hidden z-50"
+                      className="absolute right-0 mt-2 w-60 rounded-xl border border-border bg-surface shadow-xl overflow-hidden z-50"
                     >
                       <div className="px-4 py-3 border-b border-hairline bg-panel/60">
                         <div className="text-sm font-semibold text-ink truncate">
@@ -280,13 +284,13 @@ export function Navbar() {
             <>
               <Link
                 href="/auth?mode=login"
-                className="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded-full text-[14px] font-medium text-ink-muted hover:text-ink hover:bg-panel btn-press whitespace-nowrap shrink-0 transition-colors"
+                className="hidden sm:inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[14px] leading-[18px] font-medium text-ink-muted hover:text-ink btn-press whitespace-nowrap shrink-0 transition-colors"
               >
                 Sign in
               </Link>
               <Link
                 href="/auth?mode=register"
-                className="hidden sm:inline-flex items-center justify-center bg-ink text-white px-4 py-2 rounded-full text-[14px] font-medium hover:bg-ink/90 hover:shadow-sm btn-press whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex items-center justify-center bg-ink text-white h-9 px-5 rounded-full text-[14px] leading-[18px] font-medium hover:bg-[#2c2c2e] btn-press whitespace-nowrap shrink-0"
               >
                 Join Collabs
               </Link>
@@ -298,7 +302,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-panel btn-press"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-text-primary hover:bg-surface-container btn-press"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -338,7 +342,7 @@ export function Navbar() {
                 opacity: { duration: 0.14 },
               },
             }}
-            className="md:hidden border-t border-hairline bg-canvas/95 backdrop-blur-xl overflow-hidden"
+            className="md:hidden border-t border-border bg-surface-dim/95 backdrop-blur-xl overflow-hidden"
           >
             <motion.div
               initial="hidden"
@@ -347,7 +351,7 @@ export function Navbar() {
                 hidden: {},
                 visible: { transition: { staggerChildren: 0.035, delayChildren: 0.04 } },
               }}
-              className="px-6 py-5 flex flex-col gap-3"
+              className="px-4 py-4 flex flex-col gap-1"
             >
               {visibleNavItems.map((item) => {
                 const itemPath = item.href.split('?')[0];
@@ -367,10 +371,10 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`block py-2 text-base transition-colors ${
+                      className={`flex items-center min-h-[44px] px-2 rounded-lg text-base transition-colors ${
                         isActive
-                          ? 'font-semibold text-ink'
-                          : 'font-medium text-ink-muted hover:text-ink'
+                          ? 'font-semibold text-text-primary bg-surface-container'
+                          : 'font-medium text-text-secondary hover:text-text-primary hover:bg-surface-dim'
                       }`}
                     >
                       {item.label}
@@ -524,14 +528,14 @@ export function Navbar() {
                     <Link
                       href="/auth?mode=login"
                       onClick={() => setMobileOpen(false)}
-                      className="block w-full py-3 rounded-full border border-hairline bg-card text-ink text-sm font-medium text-center btn-press"
+                      className="flex items-center justify-center w-full min-h-[44px] py-2.5 rounded-full border border-border bg-surface text-text-primary text-sm font-medium btn-press"
                     >
                       Sign in
                     </Link>
                     <Link
                       href="/auth?mode=register"
                       onClick={() => setMobileOpen(false)}
-                      className="block w-full py-3 rounded-full bg-ink text-white text-sm font-medium text-center btn-press"
+                      className="flex items-center justify-center w-full min-h-[44px] py-2.5 rounded-full bg-neutral text-white text-sm font-medium btn-press"
                     >
                       Join Collabs
                     </Link>

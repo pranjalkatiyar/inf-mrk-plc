@@ -1,17 +1,8 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import { DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { CollabsProvider } from '@/components/CollabsProvider';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { PageTransition } from '@/components/motion/MotionPrimitives';
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-plus-jakarta-sans',
-  display: 'swap',
-});
+import { AppChrome } from '@/components/AppChrome';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -28,20 +19,20 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Collabs — Creator & Brand Collaboration Platform',
+  title: 'Collabs — Brand deals that pay creators on time',
   description:
-    'Discover vetted creators, manage pre-funded campaign briefs, automate usage rights, and release escrow-backed payouts in under two minutes.',
+    'Connect with vetted brands, agree on clear briefs, and get instant milestone payouts—while brands discover, manage, and measure high-converting creator campaigns in one place.',
   openGraph: {
-    title: 'Collabs — Creator & Brand Collaboration Platform',
+    title: 'Collabs — Brand deals that pay creators on time',
     description:
-      'Discover vetted creators, manage pre-funded campaign briefs, automate usage rights, and release escrow-backed payouts in under two minutes.',
+      'Two sides, one shared marketplace where creators land paid brand deals and brands scale what converts.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Collabs — Creator & Brand Collaboration Platform',
+    title: 'Collabs — Brand deals that pay creators on time',
     description:
-      'Discover vetted creators, manage pre-funded campaign briefs, automate usage rights, and release escrow-backed payouts in under two minutes.',
+      'Two sides, one shared marketplace where creators land paid brand deals and brands scale what converts.',
   },
 };
 
@@ -49,15 +40,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-canvas text-ink antialiased" suppressHydrationWarning>
         <CollabsProvider>
-          <Navbar />
-          <main className="flex-grow pt-[72px]">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer />
+          <AppChrome>{children}</AppChrome>
         </CollabsProvider>
       </body>
     </html>

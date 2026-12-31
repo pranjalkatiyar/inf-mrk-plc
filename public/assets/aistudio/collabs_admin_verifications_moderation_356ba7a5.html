@@ -1,0 +1,433 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs — Admin Verifications &amp; Moderation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffffff',
+        'primary-hover': '#d9d9d9',
+        'on-primary': '#000000',
+        secondary: '#10b981',
+        neutral: '#0f172a',
+        accent: '#3b82f6',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .font-mono-geist { font-family: 'Geist Mono', monospace; }
+    .text-secondary-auralis { color: #6B6B6B; }
+    .bg-panel-auralis { background-color: #F3F2EF; }
+    .bg-card-auralis { background-color: #FCFCFB; }
+    .border-auralis { border-color: #E7E7E4; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-[1024px] flex bg-[#F7F7F5] text-[14px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- LEFT SIDEBAR NAVIGATION (Full height till bottom) -->
+  <aside class="hidden lg:block lg:w-[248px] shrink-0 bg-[#FCFCFB] border-r border-auralis min-h-[1024px] self-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="sticky top-0 h-[1024px] flex flex-col justify-between px-4 py-6" data-stitch-vh="h-[1024px]===h-screen">
+      <div class="space-y-7">
+        <div class="px-3 flex items-center justify-between">
+          <a href="../collabs-admin-dashboard/AdminDashboard.html" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#111111] text-white flex items-center justify-center font-bold text-[15px] tracking-tighter">C</span>
+            <span class="text-[18px] font-bold tracking-tight text-[#111111]">Collabs</span>
+          </a>
+          <span class="font-mono-geist text-[10px] uppercase tracking-wider text-secondary-auralis">Admin</span>
+        </div>
+
+        <nav class="space-y-1" aria-label="Admin sidebar">
+          <a href="../collabs-admin-dashboard/AdminDashboard.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">dashboard</span>
+              <span>Operations Overview</span>
+            </span>
+          </a>
+
+          <a href="./AdminVerifications.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F3F2EF] text-[#111111] font-semibold text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">verified_user</span>
+              <span>Verifications &amp; Mod</span>
+            </span>
+            <span id="sideVerifBadge" class="px-2 py-0.5 rounded-full bg-[#111111] text-white text-[11px] font-semibold tabular-nums">14</span>
+          </a>
+
+          <a href="../collabs-admin-disputes/AdminDisputes.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">gavel</span>
+              <span>Disputes</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-semibold tabular-nums">5</span>
+          </a>
+
+          <a href="../collabs-admin-ledger/AdminLedgerRules.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">account_balance</span>
+              <span>Escrow Ledger &amp; Rules</span>
+            </span>
+          </a>
+
+          <div class="pt-4 mt-4 border-t border-auralis space-y-1">
+            <a href="../collabs-profile-editor/ProfileEditor.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+              <span class="material-symbols-outlined text-[19px]">manage_accounts</span>
+              <span>Edit User Details</span>
+            </a>
+            <a href="../collabs-search/SearchDirectory.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+              <span class="material-symbols-outlined text-[19px]">search</span>
+              <span>Directory</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="rounded-2xl bg-[#111111] text-white p-4 space-y-3">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">Escrow Rules</span>
+            <span class="font-mono-geist text-[10px] text-emerald-400">LIVE</span>
+          </div>
+          <p class="text-[12px] text-zinc-400 leading-snug">0% creator fee · 5% brand escrow · 72h auto-approval</p>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-mono-geist text-[11px] text-zinc-400">Stripe Connect</span>
+          <a href="../collabs-admin-ledger/AdminLedgerRules.html" class="w-8 h-8 rounded-full bg-white text-[#111111] flex items-center justify-center hover:bg-zinc-200 transition-colors" aria-label="Open ledger and rules">
+            <span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="px-8 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4 border-b border-auralis bg-[#F7F7F5]">
+      <div class="flex items-center gap-3">
+        <a href="../collabs-admin-dashboard/AdminDashboard.html" class="w-8 h-8 rounded-full bg-[#FCFCFB] border border-auralis hover:border-[#111111] flex items-center justify-center text-[#111111]" aria-label="Back to Admin Operations">
+          <span class="material-symbols-outlined text-[17px]">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="text-[22px] font-semibold tracking-tight text-[#111111]">Verifications &amp; Review Moderation</h1>
+          <p class="text-[12px] text-secondary-auralis">Inspect Gov ID, EIN filings, social insights, and flagged brand/creator reviews</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span id="headerVerifBadge" class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[12px] font-medium tabular-nums">14 pending · 9 creators · 5 brands</span>
+        <div class="flex items-center gap-2 pl-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAb02nReL4NIjeAMotkW4Lfc30C_vWVeGaFtSvgc1xDGxY3W8Y2tR2le7uaTue9kmOUqhUzoLTiGRY_bVcmLvwBvJot9DlCXBEnS6wb2MubzVtliFdFGvYFLuPlKZvnFSfJFd_x14HS0yksePeG73HagvtJ4PpZo3MmV_jl-L_X78NdYcUXB-gYCWxm7R5ODBhCf3Tqvlm2-9XhzXSZFGNXuNdnLlSYSUTb1CZwtV9pQTH9c-2bQE6DN5KIIx4_4ew" alt="Admin #01" class="w-9 h-9 rounded-full object-cover border border-auralis">
+          <span class="hidden sm:inline text-[12px] font-medium text-secondary-auralis">Admin #01</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-8 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <!-- LEFT QUEUE LIST (5 cols) -->
+      <section class="xl:col-span-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <button type="button" data-filter="all" class="q-filter px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[12px] font-medium">All (17)</button>
+          <button type="button" data-filter="creator" class="q-filter px-3.5 py-1.5 rounded-full bg-[#FCFCFB] border border-auralis text-secondary-auralis hover:text-[#111111] text-[12px] font-medium">Creators (9)</button>
+          <button type="button" data-filter="brand" class="q-filter px-3.5 py-1.5 rounded-full bg-[#FCFCFB] border border-auralis text-secondary-auralis hover:text-[#111111] text-[12px] font-medium">Brands (5)</button>
+          <button type="button" data-filter="flagged" class="q-filter px-3.5 py-1.5 rounded-full bg-[#FCFCFB] border border-auralis text-secondary-auralis hover:text-[#111111] text-[12px] font-medium">Flagged Reviews (3)</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <!-- Item 1 (Active) -->
+          <button type="button" data-case="kai" class="queue-item w-full text-left bg-[#FCFCFB] border-2 border-[#111111] rounded-2xl p-4 space-y-2 transition-colors">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAb02nReL4NIjeAMotkW4Lfc30C_vWVeGaFtSvgc1xDGxY3W8Y2tR2le7uaTue9kmOUqhUzoLTiGRY_bVcmLvwBvJot9DlCXBEnS6wb2MubzVtliFdFGvYFLuPlKZvnFSfJFd_x14HS0yksePeG73HagvtJ4PpZo3MmV_jl-L_X78NdYcUXB-gYCWxm7R5ODBhCf3Tqvlm2-9XhzXSZFGNXuNdnLlSYSUTb1CZwtV9pQTH9c-2bQE6DN5KIIx4_4ew" alt="Kai Tanaka" class="w-9 h-9 rounded-full object-cover border border-auralis">
+                <div>
+                  <p class="font-semibold text-[#111111] text-[14px]">Kai Tanaka</p>
+                  <p class="font-mono-geist text-[11px] text-secondary-auralis">@kaitanaka · 98K · 4.4% ER</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium">Creator ID</span>
+            </div>
+            <p class="text-[12px] text-secondary-auralis">Gov ID + IG Insights · Stripe Connect Active · Submitted 2h ago</p>
+          </button>
+
+          <!-- Item 2 -->
+          <button type="button" data-case="verve" class="queue-item w-full text-left bg-[#FCFCFB] border border-auralis hover:border-[#111111] rounded-2xl p-4 space-y-2 transition-colors">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4nXRvnIfmlk16Q0hOc6GBovzO_psSGiaWmtGrFl1BWFrCw6oQpCWQweoVWIJMVkeUVSfpbwszrHYO2d-hYuOaWtIgMTlOLFUUuETCb6Iymba1NyLliq9wDdwISdvq63Mv6cpZqcFVeWdZkEPuvQQdlQcOXIc2O8pj4grQz_Oxtt1nymYhLkm2tRHiuLU9fZHTyFhxV16buPZXYt76AXfoOZJmXX_t0hAmKTeCbY4LAqNFgDMg4mk_guW1ViaRkkm3" alt="Verve Travel LLC" class="w-9 h-9 rounded-full object-cover border border-auralis">
+                <div>
+                  <p class="font-semibold text-[#111111] text-[14px]">Verve Travel LLC</p>
+                  <p class="font-mono-geist text-[11px] text-secondary-auralis">vervetravel.co · EIN 92-4810293</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium">Brand EIN</span>
+            </div>
+            <p class="text-[12px] text-secondary-auralis">DNS TXT verified · Visa •••• 8810 · Submitted 5h ago</p>
+          </button>
+
+          <!-- Item 3 -->
+          <button type="button" data-case="soraia" class="queue-item w-full text-left bg-[#FCFCFB] border border-auralis hover:border-[#111111] rounded-2xl p-4 space-y-2 transition-colors">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOAWOhmZ9hIoPV2QrDY8HdiI1Nwyk9Ls57--A9ktp__llXblGhFHQmFyM6-Urb1nTZ7p3XawWeLFjnln8pz5ye9Knkk0aM3cs0GpG2esx80GUiRvCOZkDQMIGPwhF45d-1aUZR8N4WC604WTn2VBivp3saXfrpHCJSuC0uvRjqVxEdBJ4DzuQLSv3zAP9niwu5JpNV_S5a5xNCKeRnaAwBR9tFD1KcyHVnSPrcPJaNMP4ZzDd6dVqBoX0C2h0Z_GQ" alt="Soraia Mendes" class="w-9 h-9 rounded-full object-cover border border-auralis">
+                <div>
+                  <p class="font-semibold text-[#111111] text-[14px]">Soraia Mendes</p>
+                  <p class="font-mono-geist text-[11px] text-secondary-auralis">@soraiam · 115K · 4.6% ER</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium">Creator ID</span>
+            </div>
+            <p class="text-[12px] text-secondary-auralis">Passport + TikTok/IG insights · Submitted 8h ago</p>
+          </button>
+
+          <!-- Item 4: Flagged Review -->
+          <button type="button" data-case="review1" class="queue-item w-full text-left bg-[#FCFCFB] border border-auralis hover:border-[#111111] rounded-2xl p-4 space-y-2 transition-colors">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">flag</span>
+                </span>
+                <div>
+                  <p class="font-semibold text-[#111111] text-[14px]">Flagged Review · “Unfair rating”</p>
+                  <p class="font-mono-geist text-[11px] text-secondary-auralis">Case #REV-419 · 2.0★ vs. 4.9★ avg</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-medium">Moderation</span>
+            </div>
+            <p class="text-[12px] text-secondary-auralis">Creator disputed brand review citing scope creep outside brief</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT INSPECTION DOSSIER (7 cols) -->
+      <section class="xl:col-span-7 bg-[#FCFCFB] border border-auralis rounded-2xl p-6 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-auralis pb-5">
+          <div class="flex items-center gap-3.5">
+            <img id="inspectorAvatar" src="https://lh3.googleusercontent.com/aida/ALJJyrAb02nReL4NIjeAMotkW4Lfc30C_vWVeGaFtSvgc1xDGxY3W8Y2tR2le7uaTue9kmOUqhUzoLTiGRY_bVcmLvwBvJot9DlCXBEnS6wb2MubzVtliFdFGvYFLuPlKZvnFSfJFd_x14HS0yksePeG73HagvtJ4PpZo3MmV_jl-L_X78NdYcUXB-gYCWxm7R5ODBhCf3Tqvlm2-9XhzXSZFGNXuNdnLlSYSUTb1CZwtV9pQTH9c-2bQE6DN5KIIx4_4ew" alt="Entity" class="w-12 h-12 rounded-full object-cover border border-auralis">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="inspectorName" class="text-[18px] font-semibold text-[#111111]">Kai Tanaka</h2>
+                <span id="inspectorTypeBadge" class="px-2.5 py-0.5 rounded-full bg-[#F3F2EF] text-[#111111] text-[11px] font-medium">Creator ID</span>
+              </div>
+              <p id="inspectorMeta" class="font-mono-geist text-[12px] text-secondary-auralis mt-0.5">@kaitanaka · Austin, TX · Applied Dec 28</p>
+            </div>
+          </div>
+          <a href="../collabs-profile-editor/ProfileEditor.html" class="px-3.5 py-1.5 rounded-full border border-auralis hover:border-[#111111] text-[12px] font-medium text-[#111111] transition-colors">Edit Profile Fields</a>
+        </div>
+
+        <!-- Automated Checks Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-[#F3F2EF] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-[12px] text-secondary-auralis">
+              <span>Identity / EIN</span>
+              <span class="material-symbols-outlined text-[16px] text-emerald-700">check_circle</span>
+            </div>
+            <p id="checkDoc" class="font-semibold text-[#111111] text-[13px]">US Driver&#39;s License</p>
+            <p class="font-mono-geist text-[11px] text-emerald-700">Face match 99.2%</p>
+          </div>
+          <div class="rounded-xl bg-[#F3F2EF] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-[12px] text-secondary-auralis">
+              <span>Social / Domain</span>
+              <span class="material-symbols-outlined text-[16px] text-emerald-700">check_circle</span>
+            </div>
+            <p id="checkSocial" class="font-semibold text-[#111111] text-[13px]">IG OAuth Verified</p>
+            <p class="font-mono-geist text-[11px] text-secondary-auralis">98.4K · 4.4% ER · 2.1% bot</p>
+          </div>
+          <div class="rounded-xl bg-[#F3F2EF] p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-[12px] text-secondary-auralis">
+              <span>Stripe Connect</span>
+              <span class="material-symbols-outlined text-[16px] text-emerald-700">check_circle</span>
+            </div>
+            <p id="checkStripe" class="font-semibold text-[#111111] text-[13px]">Payouts Enabled</p>
+            <p class="font-mono-geist text-[11px] text-secondary-auralis">acct_1Q9x...82K</p>
+          </div>
+        </div>
+
+        <!-- Submitted Evidence Preview -->
+        <div class="space-y-3">
+          <h3 class="text-[13px] font-semibold text-[#111111]">Submitted Evidence &amp; Notes</h3>
+          <div class="rounded-xl border border-auralis bg-white p-4 space-y-2.5 text-[13px]">
+            <div class="flex items-center justify-between">
+              <span class="font-medium text-[#111111]">Document Packet #VER-2091</span>
+              <span class="font-mono-geist text-[11px] text-secondary-auralis">SHA-256 verified</span>
+            </div>
+            <p id="inspectorEvidence" class="text-secondary-auralis leading-relaxed">
+              Creator submitted government photo ID, connected Instagram Insights API (avg 18,400 views/reel, 84% US/CA audience), and completed W-9 tax form via Stripe Express.
+            </p>
+          </div>
+        </div>
+
+        <!-- Admin Decision Box -->
+        <div class="space-y-3 pt-2 border-t border-auralis">
+          <label for="verifNote" class="block text-[13px] font-medium text-[#111111]">Reviewer Note / Rejection Reason (sent to user if rejected)</label>
+          <textarea id="verifNote" rows="2" placeholder="Optional internal audit note or reason for requesting re-upload..." class="w-full rounded-xl border border-auralis bg-white px-3.5 py-2.5 text-[13px] text-[#111111] placeholder:text-secondary-auralis focus:border-[#111111] focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#111111]"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span id="decisionToast" hidden class="font-mono-geist text-[12px] font-medium text-emerald-700">✓ Decision recorded in audit log</span>
+            <div class="flex items-center gap-2.5 ml-auto">
+              <button type="button" id="rejectBtn" class="px-4 py-2 rounded-full border border-auralis bg-white hover:border-[#111111] text-[13px] font-medium text-[#111111] transition-colors">Request Re-upload</button>
+              <button type="button" id="approveBtn" class="px-5 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-[13px] font-medium transition-colors">Approve &amp; Verify</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="54cf79252ab04773===../../images/editorial_creator_maya.jpg|||30f577a4dbeb1f80===../../images/editorial_brand_solstice.jpg|||d5a466e946f8b8a0===../../images/editorial_audio_norden.jpg|||f999916169606692===../../images/editorial_home_kanso.jpg">
+    (function () {
+      const cases = {
+        kai: {
+          name: 'Kai Tanaka', type: 'Creator ID', meta: '@kaitanaka · Austin, TX · Applied Dec 28',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAb02nReL4NIjeAMotkW4Lfc30C_vWVeGaFtSvgc1xDGxY3W8Y2tR2le7uaTue9kmOUqhUzoLTiGRY_bVcmLvwBvJot9DlCXBEnS6wb2MubzVtliFdFGvYFLuPlKZvnFSfJFd_x14HS0yksePeG73HagvtJ4PpZo3MmV_jl-L_X78NdYcUXB-gYCWxm7R5ODBhCf3Tqvlm2-9XhzXSZFGNXuNdnLlSYSUTb1CZwtV9pQTH9c-2bQE6DN5KIIx4_4ew',
+          doc: "US Driver's License", social: 'IG OAuth Verified', stripe: 'Payouts Enabled',
+          evidence: 'Creator submitted government photo ID, connected Instagram Insights API (avg 18,400 views/reel, 84% US/CA audience), and completed W-9 tax form via Stripe Express.'
+        },
+        verve: {
+          name: 'Verve Travel LLC', type: 'Brand EIN', meta: 'vervetravel.co · EIN 92-4810293 · Applied Dec 28',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrB4nXRvnIfmlk16Q0hOc6GBovzO_psSGiaWmtGrFl1BWFrCw6oQpCWQweoVWIJMVkeUVSfpbwszrHYO2d-hYuOaWtIgMTlOLFUUuETCb6Iymba1NyLliq9wDdwISdvq63Mv6cpZqcFVeWdZkEPuvQQdlQcOXIc2O8pj4grQz_Oxtt1nymYhLkm2tRHiuLU9fZHTyFhxV16buPZXYt76AXfoOZJmXX_t0hAmKTeCbY4LAqNFgDMg4mk_guW1ViaRkkm3',
+          doc: 'IRS CP-575 Verified', social: 'DNS TXT Matched', stripe: 'Visa •••• 8810 Active',
+          evidence: 'Brand verified domain ownership via DNS TXT record, uploaded IRS EIN letter matching LLC registration, and authorized a $2,500 Stripe escrow test hold.'
+        },
+        soraia: {
+          name: 'Soraia Mendes', type: 'Creator ID', meta: '@soraiam · Lisbon, PT · Applied Dec 27',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCOAWOhmZ9hIoPV2QrDY8HdiI1Nwyk9Ls57--A9ktp__llXblGhFHQmFyM6-Urb1nTZ7p3XawWeLFjnln8pz5ye9Knkk0aM3cs0GpG2esx80GUiRvCOZkDQMIGPwhF45d-1aUZR8N4WC604WTn2VBivp3saXfrpHCJSuC0uvRjqVxEdBJ4DzuQLSv3zAP9niwu5JpNV_S5a5xNCKeRnaAwBR9tFD1KcyHVnSPrcPJaNMP4ZzDd6dVqBoX0C2h0Z_GQ',
+          doc: 'EU Passport', social: 'TikTok + IG Linked', stripe: 'W-8BEN Pending',
+          evidence: 'Creator submitted EU Passport and linked TikTok/IG analytics (115K followers, 4.6% ER). Stripe W-8BEN form is queued for final sign-off.'
+        },
+        review1: {
+          name: 'Flagged Review · Case #REV-419', type: 'Moderation', meta: 'Submitted by Aura Botanics on @devonbrooks',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAVYK85dj9-YChWmrHBovoJr6tkLiN3fX3Wy55d_xtdAFTtkXD-p4XJxrONwdnA79me5mPSN1sOgO4IoPNKhhKzR3QqkN-AgFALBvRO7UVByqWjC6j6VNsHRohNonRjOX470cOFvmHWaTZwsA7Pgz1HKn2l6Y4eZIZXbF7YSvL-4ZNmLpQTIcIVi9obrdupP0981d8CDUC0RBkkyVyMoyfp7xAmcC-A56qBGem7c1s3IHKn0kaD35Mlzu0sAkQ',
+          doc: 'Escrow #CLB-790', social: '2.0★ Disputed Rating', stripe: 'Paid ($1,200)',
+          evidence: 'Brand left a 2-star review claiming late delivery. Brief chat logs show brand requested 2 additional uncontracted hooks on Day 4. Eligible for review removal.'
+        }
+      };
+
+      const items = document.querySelectorAll('.queue-item');
+      items.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          items.forEach((b) => {
+            b.classList.remove('border-2', 'border-[#111111]');
+            b.classList.add('border', 'border-auralis');
+          });
+          btn.classList.remove('border', 'border-auralis');
+          btn.classList.add('border-2', 'border-[#111111]');
+          const c = cases[btn.getAttribute('data-case')];
+          if (!c) return;
+          document.getElementById('inspectorName').textContent = c.name;
+          document.getElementById('inspectorTypeBadge').textContent = c.type;
+          document.getElementById('inspectorMeta').textContent = c.meta;
+          document.getElementById('inspectorAvatar').src = c.avatar;
+          document.getElementById('checkDoc').textContent = c.doc;
+          document.getElementById('checkSocial').textContent = c.social;
+          document.getElementById('checkStripe').textContent = c.stripe;
+          document.getElementById('inspectorEvidence').textContent = c.evidence;
+          document.getElementById('decisionToast').hidden = true;
+        });
+      });
+
+      const filters = document.querySelectorAll('.q-filter');
+      filters.forEach((f) => {
+        f.addEventListener('click', () => {
+          filters.forEach((x) => {
+            x.classList.remove('bg-[#111111]', 'text-white');
+            x.classList.add('bg-[#FCFCFB]', 'border', 'border-auralis', 'text-secondary-auralis');
+          });
+          f.classList.remove('bg-[#FCFCFB]', 'border', 'border-auralis', 'text-secondary-auralis');
+          f.classList.add('bg-[#111111]', 'text-white');
+        });
+      });
+
+      let pending = 14;
+      document.getElementById('approveBtn').addEventListener('click', () => {
+        pending = Math.max(0, pending - 1);
+        document.getElementById('sideVerifBadge').textContent = String(pending);
+        document.getElementById('headerVerifBadge').textContent = pending + ' pending';
+        const toast = document.getElementById('decisionToast');
+        toast.textContent = '✓ Approved & verified in audit log';
+        toast.hidden = false;
+      });
+      document.getElementById('rejectBtn').addEventListener('click', () => {
+        const toast = document.getElementById('decisionToast');
+        toast.textContent = '✓ Re-upload request sent to user';
+        toast.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

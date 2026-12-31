@@ -1,0 +1,377 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs — Admin Dispute Mediation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffffff',
+        'primary-hover': '#d9d9d9',
+        'on-primary': '#000000',
+        secondary: '#10b981',
+        neutral: '#0f172a',
+        accent: '#3b82f6',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .font-mono-geist { font-family: 'Geist Mono', monospace; }
+    .text-secondary-auralis { color: #6B6B6B; }
+    .bg-panel-auralis { background-color: #F3F2EF; }
+    .bg-card-auralis { background-color: #FCFCFB; }
+    .border-auralis { border-color: #E7E7E4; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-[1024px] flex bg-[#F7F7F5] text-[14px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- LEFT SIDEBAR NAVIGATION (Full height till bottom) -->
+  <aside class="hidden lg:block lg:w-[248px] shrink-0 bg-[#FCFCFB] border-r border-auralis min-h-[1024px] self-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="sticky top-0 h-[1024px] flex flex-col justify-between px-4 py-6" data-stitch-vh="h-[1024px]===h-screen">
+      <div class="space-y-7">
+        <div class="px-3 flex items-center justify-between">
+          <a href="../collabs-admin-dashboard/AdminDashboard.html" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#111111] text-white flex items-center justify-center font-bold text-[15px] tracking-tighter">C</span>
+            <span class="text-[18px] font-bold tracking-tight text-[#111111]">Collabs</span>
+          </a>
+          <span class="font-mono-geist text-[10px] uppercase tracking-wider text-secondary-auralis">Admin</span>
+        </div>
+
+        <nav class="space-y-1" aria-label="Admin sidebar">
+          <a href="../collabs-admin-dashboard/AdminDashboard.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">dashboard</span>
+              <span>Operations Overview</span>
+            </span>
+          </a>
+
+          <a href="../collabs-admin-verifications/AdminVerifications.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">verified_user</span>
+              <span>Verifications &amp; Mod</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-[#111111] text-white text-[11px] font-semibold tabular-nums">14</span>
+          </a>
+
+          <a href="./AdminDisputes.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F3F2EF] text-[#111111] font-semibold text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">gavel</span>
+              <span>Disputes</span>
+            </span>
+            <span id="sideDisputeBadge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-semibold tabular-nums">5</span>
+          </a>
+
+          <a href="../collabs-admin-ledger/AdminLedgerRules.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">account_balance</span>
+              <span>Escrow Ledger &amp; Rules</span>
+            </span>
+          </a>
+
+          <div class="pt-4 mt-4 border-t border-auralis space-y-1">
+            <a href="../collabs-profile-editor/ProfileEditor.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+              <span class="material-symbols-outlined text-[19px]">manage_accounts</span>
+              <span>Edit User Details</span>
+            </a>
+            <a href="../collabs-search/SearchDirectory.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+              <span class="material-symbols-outlined text-[19px]">search</span>
+              <span>Directory</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="rounded-2xl bg-[#111111] text-white p-4 space-y-3">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">Escrow Rules</span>
+            <span class="font-mono-geist text-[10px] text-emerald-400">LIVE</span>
+          </div>
+          <p class="text-[12px] text-zinc-400 leading-snug">0% creator fee · 5% brand escrow · 72h auto-approval</p>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-mono-geist text-[11px] text-zinc-400">Stripe Connect</span>
+          <a href="../collabs-admin-ledger/AdminLedgerRules.html" class="w-8 h-8 rounded-full bg-white text-[#111111] flex items-center justify-center hover:bg-zinc-200 transition-colors" aria-label="Open ledger and rules">
+            <span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="px-8 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4 border-b border-auralis bg-[#F7F7F5]">
+      <div class="flex items-center gap-3">
+        <a href="../collabs-admin-dashboard/AdminDashboard.html" class="w-8 h-8 rounded-full bg-[#FCFCFB] border border-auralis hover:border-[#111111] flex items-center justify-center text-[#111111]" aria-label="Back to Admin Operations">
+          <span class="material-symbols-outlined text-[17px]">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="text-[22px] font-semibold tracking-tight text-[#111111]">Dispute Mediation Room</h1>
+          <p class="text-[12px] text-secondary-auralis">Review contract terms, revision logs, and settle locked Stripe escrow</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span id="disputeHeaderBadge" class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[12px] font-medium tabular-nums">5 open · $8,450 held</span>
+        <div class="flex items-center gap-2 pl-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAb02nReL4NIjeAMotkW4Lfc30C_vWVeGaFtSvgc1xDGxY3W8Y2tR2le7uaTue9kmOUqhUzoLTiGRY_bVcmLvwBvJot9DlCXBEnS6wb2MubzVtliFdFGvYFLuPlKZvnFSfJFd_x14HS0yksePeG73HagvtJ4PpZo3MmV_jl-L_X78NdYcUXB-gYCWxm7R5ODBhCf3Tqvlm2-9XhzXSZFGNXuNdnLlSYSUTb1CZwtV9pQTH9c-2bQE6DN5KIIx4_4ew" alt="Admin #01" class="w-9 h-9 rounded-full object-cover border border-auralis">
+          <span class="hidden sm:inline text-[12px] font-medium text-secondary-auralis">Admin #01</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-8 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <!-- LEFT CASE LIST (4 cols) -->
+      <section class="xl:col-span-4 space-y-3">
+        <h2 class="text-[13px] font-semibold uppercase tracking-wider text-secondary-auralis font-mono-geist">Active Cases (5)</h2>
+
+        <button type="button" data-case="804" class="case-btn w-full text-left bg-[#FCFCFB] border-2 border-[#111111] rounded-2xl p-4 space-y-2 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-geist text-[12px] font-semibold text-[#111111]">#CLB-804</span>
+            <span class="font-mono-geist text-[13px] font-semibold text-[#111111] tabular-nums">$2,400</span>
+          </div>
+          <p class="font-semibold text-[#111111]">Maya Lin vs. Norden Audio</p>
+          <p class="text-[12px] text-secondary-auralis">Brand requested 3rd unagreed revision · Locked 36h</p>
+        </button>
+
+        <button type="button" data-case="912" class="case-btn w-full text-left bg-[#FCFCFB] border border-auralis hover:border-[#111111] rounded-2xl p-4 space-y-2 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-geist text-[12px] font-semibold text-[#111111]">#CLB-912</span>
+            <span class="font-mono-geist text-[13px] font-semibold text-[#111111] tabular-nums">$1,850</span>
+          </div>
+          <p class="font-semibold text-[#111111]">Solstice vs. Devon Brooks</p>
+          <p class="text-[12px] text-secondary-auralis">48h past agreed delivery window · Locked 14h</p>
+        </button>
+
+        <button type="button" data-case="925" class="case-btn w-full text-left bg-[#FCFCFB] border border-auralis hover:border-[#111111] rounded-2xl p-4 space-y-2 transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-geist text-[12px] font-semibold text-[#111111]">#CLB-925</span>
+            <span class="font-mono-geist text-[13px] font-semibold text-[#111111] tabular-nums">$4,200</span>
+          </div>
+          <p class="font-semibold text-[#111111]">Kanso Home vs. Jordy Lee</p>
+          <p class="text-[12px] text-secondary-auralis">Usage rights duration mismatch · Locked 3d</p>
+        </button>
+      </section>
+
+      <!-- RIGHT MEDIATION WORKBENCH (8 cols) -->
+      <section class="xl:col-span-8 bg-[#FCFCFB] border border-auralis rounded-2xl p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-auralis pb-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span id="caseId" class="font-mono-geist text-[13px] font-semibold px-2.5 py-0.5 rounded-full bg-[#111111] text-white">#CLB-804</span>
+              <h2 id="caseTitle" class="text-[18px] font-semibold text-[#111111]">Maya Lin vs. Norden Audio</h2>
+            </div>
+            <p id="caseSub" class="text-[12px] text-secondary-auralis mt-1">Package: 2x IG Reels + Raw Cutdowns · Contracted 1 revision round</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] font-mono-geist uppercase text-secondary-auralis">Escrow Locked</p>
+            <p id="caseAmount" class="text-[22px] font-semibold text-[#111111] tabular-nums">$2,400.00</p>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Claims -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-auralis bg-white p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-semibold text-[#111111]">Creator Claim</span>
+              <span class="font-mono-geist text-[11px] text-emerald-700">Delivered on time</span>
+            </div>
+            <p id="creatorClaim" class="text-[13px] text-secondary-auralis leading-relaxed">
+              &#34;Delivered v1 and v2 on Dec 24 &amp; Dec 26 per brief. Brand is now asking for a full studio reshoot with different lighting, which was not in the 1-revision contract.&#34;
+            </p>
+          </div>
+          <div class="rounded-xl border border-auralis bg-white p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-semibold text-[#111111]">Brand Claim</span>
+              <span class="font-mono-geist text-[11px] text-amber-800">Requests reshoot</span>
+            </div>
+            <p id="brandClaim" class="text-[13px] text-secondary-auralis leading-relaxed">
+              &#34;Product label angle in v2 is slightly shadowed. We need a brighter tabletop shot before approving the $2,400 release.&#34;
+            </p>
+          </div>
+        </div>
+
+        <!-- Escrow Split / Settlement Control -->
+        <div class="rounded-xl bg-[#F3F2EF] p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-[14px] font-semibold text-[#111111]">Escrow Settlement Split</h3>
+              <p class="text-[12px] text-secondary-auralis">Adjust payout ratio or issue a 48h extension</p>
+            </div>
+            <span id="splitReadout" class="font-mono-geist text-[13px] font-semibold text-[#111111]">100% Creator ($2,400) / 0% Brand ($0)</span>
+          </div>
+
+          <input id="splitSlider" type="range" min="0" max="100" step="25" value="100" aria-label="Creator payout percentage" class="w-full accent-[#111111] cursor-pointer">
+
+          <div class="flex items-center justify-between text-[11px] font-mono-geist text-secondary-auralis">
+            <span>0% (Full Refund)</span>
+            <span>25%</span>
+            <span>50% / 50%</span>
+            <span>75%</span>
+            <span>100% (Full Release)</span>
+          </div>
+        </div>
+
+        <!-- Resolution Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-auralis">
+          <span id="mediationToast" hidden class="font-mono-geist text-[12px] font-medium text-emerald-700">✓ Settlement executed via Stripe Connect</span>
+          <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+            <button type="button" class="resolve-action px-4 py-2 rounded-full border border-auralis bg-white hover:border-[#111111] text-[13px] font-medium text-[#111111] transition-colors">Extend 48h</button>
+            <button type="button" class="resolve-action px-4 py-2 rounded-full border border-auralis bg-white hover:border-[#111111] text-[13px] font-medium text-[#111111] transition-colors">Refund Brand</button>
+            <button type="button" class="resolve-action px-5 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-[13px] font-medium transition-colors">Execute Settlement</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const cases = {
+        '804': {
+          id: '#CLB-804', title: 'Maya Lin vs. Norden Audio', total: 2400,
+          sub: 'Package: 2x IG Reels + Raw Cutdowns · Contracted 1 revision round',
+          creator: '"Delivered v1 and v2 on Dec 24 & Dec 26 per brief. Brand is now asking for a full studio reshoot with different lighting, which was not in the 1-revision contract."',
+          brand: '"Product label angle in v2 is slightly shadowed. We need a brighter tabletop shot before approving the $2,400 release."'
+        },
+        '912': {
+          id: '#CLB-912', title: 'Solstice vs. Devon Brooks', total: 1850,
+          sub: 'Package: 1x TikTok Launch Video · Due Dec 26',
+          creator: '"Had a shipping delay on the skincare kit; footage is filmed and editing finishes tonight."',
+          brand: '"48h past agreed delivery window without prior notice; campaign launch is tomorrow."'
+        },
+        '925': {
+          id: '#CLB-925', title: 'Kanso Home vs. Jordy Lee', total: 4200,
+          sub: 'Package: 3x Editorial Stills + 90-day Whitelisting',
+          creator: '"Contracted 90-day paid usage; brand is running ads beyond the 90-day window without renewal."',
+          brand: '"Thought perpetual organic reposting included paid Meta boosting."'
+        }
+      };
+
+      let currentTotal = 2400;
+      const slider = document.getElementById('splitSlider');
+      const readout = document.getElementById('splitReadout');
+
+      function updateReadout() {
+        const pct = Number(slider.value);
+        const cAmt = Math.round((currentTotal * pct) / 100);
+        const bAmt = currentTotal - cAmt;
+        readout.textContent = pct + '% Creator ($' + cAmt.toLocaleString() + ') / ' + (100 - pct) + '% Brand ($' + bAmt.toLocaleString() + ')';
+      }
+      slider.addEventListener('input', updateReadout);
+
+      const caseBtns = document.querySelectorAll('.case-btn');
+      caseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          caseBtns.forEach((b) => {
+            b.classList.remove('border-2', 'border-[#111111]');
+            b.classList.add('border', 'border-auralis');
+          });
+          btn.classList.remove('border', 'border-auralis');
+          btn.classList.add('border-2', 'border-[#111111]');
+          const c = cases[btn.getAttribute('data-case')];
+          if (!c) return;
+          currentTotal = c.total;
+          document.getElementById('caseId').textContent = c.id;
+          document.getElementById('caseTitle').textContent = c.title;
+          document.getElementById('caseSub').textContent = c.sub;
+          document.getElementById('caseAmount').textContent = '$' + c.total.toLocaleString() + '.00';
+          document.getElementById('creatorClaim').textContent = c.creator;
+          document.getElementById('brandClaim').textContent = c.brand;
+          document.getElementById('mediationToast').hidden = true;
+          updateReadout();
+        });
+      });
+
+      let openCount = 5;
+      document.querySelectorAll('.resolve-action').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openCount = Math.max(0, openCount - 1);
+          document.getElementById('sideDisputeBadge').textContent = String(openCount);
+          document.getElementById('disputeHeaderBadge').textContent = openCount + ' open';
+          document.getElementById('mediationToast').hidden = false;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

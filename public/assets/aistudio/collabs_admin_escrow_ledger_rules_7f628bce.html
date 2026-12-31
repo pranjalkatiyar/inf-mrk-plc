@@ -1,0 +1,316 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collabs — Admin Escrow Ledger &amp; Rules</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  content: [
+    "./screens/**/*.{html,js}",
+    "./components/**/*.{html,js}",
+    "./*.html",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#ffffff',
+        'primary-hover': '#d9d9d9',
+        'on-primary': '#000000',
+        secondary: '#10b981',
+        neutral: '#0f172a',
+        accent: '#3b82f6',
+        surface: '#ffffff',
+        'on-surface': '#0f172a',
+        'on-surface-variant': '#475569',
+        'surface-dim': '#f8fafc',
+        'surface-container': '#f1f5f9',
+        background: '#ffffff',
+        'text-primary': '#0f172a',
+        'text-secondary': '#475569',
+        'text-muted': '#94a3b8',
+        border: '#e2e8f0',
+        outline: '#e2e8f0',
+        'border-subtle': '#f1f5f9',
+        error: '#ef4444',
+        success: '#10b981',
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'sans-serif'],
+        display: ['"Inter"', 'sans-serif'],
+        headline: ['"Inter"', 'sans-serif'],
+        title: ['"Inter"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        label: ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '2px',
+        DEFAULT: '4px',
+        md: '6px',
+        lg: '8px',
+        xl: '12px',
+        full: '9999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+      },
+      transitionDuration: {
+        fast: '150ms',
+        standard: '250ms',
+      },
+      transitionTimingFunction: {
+        fast: 'ease-out',
+        standard: 'ease-in-out',
+      },
+    },
+  },
+  plugins: [],
+};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body { background-color: #F7F7F5; color: #111111; font-family: 'Geist', sans-serif; }
+    .font-mono-geist { font-family: 'Geist Mono', monospace; }
+    .text-secondary-auralis { color: #6B6B6B; }
+    .bg-panel-auralis { background-color: #F3F2EF; }
+    .bg-card-auralis { background-color: #FCFCFB; }
+    .border-auralis { border-color: #E7E7E4; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="antialiased min-h-[1024px] flex bg-[#F7F7F5] text-[14px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- LEFT SIDEBAR NAVIGATION (Full height till bottom) -->
+  <aside class="hidden lg:block lg:w-[248px] shrink-0 bg-[#FCFCFB] border-r border-auralis min-h-[1024px] self-stretch" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="sticky top-0 h-[1024px] flex flex-col justify-between px-4 py-6" data-stitch-vh="h-[1024px]===h-screen">
+      <div class="space-y-7">
+        <div class="px-3 flex items-center justify-between">
+          <a href="../collabs-admin-dashboard/AdminDashboard.html" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#111111] text-white flex items-center justify-center font-bold text-[15px] tracking-tighter">C</span>
+            <span class="text-[18px] font-bold tracking-tight text-[#111111]">Collabs</span>
+          </a>
+          <span class="font-mono-geist text-[10px] uppercase tracking-wider text-secondary-auralis">Admin</span>
+        </div>
+
+        <nav class="space-y-1" aria-label="Admin sidebar">
+          <a href="../collabs-admin-dashboard/AdminDashboard.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">dashboard</span>
+              <span>Operations Overview</span>
+            </span>
+          </a>
+
+          <a href="../collabs-admin-verifications/AdminVerifications.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">verified_user</span>
+              <span>Verifications &amp; Mod</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-[#111111] text-white text-[11px] font-semibold tabular-nums">14</span>
+          </a>
+
+          <a href="../collabs-admin-disputes/AdminDisputes.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">gavel</span>
+              <span>Disputes</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-semibold tabular-nums">5</span>
+          </a>
+
+          <a href="./AdminLedgerRules.html" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F3F2EF] text-[#111111] font-semibold text-[13px] transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]">account_balance</span>
+              <span>Escrow Ledger &amp; Rules</span>
+            </span>
+          </a>
+
+          <div class="pt-4 mt-4 border-t border-auralis space-y-1">
+            <a href="../collabs-profile-editor/ProfileEditor.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+              <span class="material-symbols-outlined text-[19px]">manage_accounts</span>
+              <span>Edit User Details</span>
+            </a>
+            <a href="../collabs-search/SearchDirectory.html" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-secondary-auralis hover:bg-[#F3F2EF]/60 hover:text-[#111111] font-medium text-[13px] transition-colors">
+              <span class="material-symbols-outlined text-[19px]">search</span>
+              <span>Directory</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="rounded-2xl bg-[#111111] text-white p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] font-semibold">Stripe Connect</span>
+          <span class="font-mono-geist text-[10px] text-emerald-400">CONNECTED</span>
+        </div>
+        <p class="text-[12px] text-zinc-400 leading-snug">Platform Treasury synced · Auto-reconciliation enabled</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="px-8 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4 border-b border-auralis bg-[#F7F7F5]">
+      <div class="flex items-center gap-3">
+        <a href="../collabs-admin-dashboard/AdminDashboard.html" class="w-8 h-8 rounded-full bg-[#FCFCFB] border border-auralis hover:border-[#111111] flex items-center justify-center text-[#111111]" aria-label="Back to Admin Operations">
+          <span class="material-symbols-outlined text-[17px]">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="text-[22px] font-semibold tracking-tight text-[#111111]">Escrow Ledger &amp; Platform Rules</h1>
+          <p class="text-[12px] text-secondary-auralis">Full Stripe Connect transaction log, fee breakdown, and escrow governance</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[12px] font-medium tabular-nums">$184,200 30d volume</span>
+        <div class="flex items-center gap-2 pl-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAb02nReL4NIjeAMotkW4Lfc30C_vWVeGaFtSvgc1xDGxY3W8Y2tR2le7uaTue9kmOUqhUzoLTiGRY_bVcmLvwBvJot9DlCXBEnS6wb2MubzVtliFdFGvYFLuPlKZvnFSfJFd_x14HS0yksePeG73HagvtJ4PpZo3MmV_jl-L_X78NdYcUXB-gYCWxm7R5ODBhCf3Tqvlm2-9XhzXSZFGNXuNdnLlSYSUTb1CZwtV9pQTH9c-2bQE6DN5KIIx4_4ew" alt="Admin #01" class="w-9 h-9 rounded-full object-cover border border-auralis">
+          <span class="hidden sm:inline text-[12px] font-medium text-secondary-auralis">Admin #01</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-8 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <!-- LEDGER TABLE (8 cols) -->
+      <section class="xl:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button type="button" data-status="all" class="ledger-filter px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[12px] font-medium">All</button>
+            <button type="button" data-status="paid" class="ledger-filter px-3.5 py-1.5 rounded-full bg-[#FCFCFB] border border-auralis text-secondary-auralis hover:text-[#111111] text-[12px] font-medium">Paid</button>
+            <button type="button" data-status="locked" class="ledger-filter px-3.5 py-1.5 rounded-full bg-[#FCFCFB] border border-auralis text-secondary-auralis hover:text-[#111111] text-[12px] font-medium">Locked</button>
+            <button type="button" data-status="refunded" class="ledger-filter px-3.5 py-1.5 rounded-full bg-[#FCFCFB] border border-auralis text-secondary-auralis hover:text-[#111111] text-[12px] font-medium">Refunded</button>
+          </div>
+          <span class="font-mono-geist text-[12px] text-secondary-auralis">Platform Fee Revenue (30d): <strong class="text-[#111111]">$9,210.00</strong></span>
+        </div>
+
+        <div class="bg-[#FCFCFB] border border-auralis rounded-2xl overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[13px]">
+            <thead>
+              <tr class="border-b border-auralis text-[12px] font-medium text-secondary-auralis">
+                <th class="py-3.5 pl-5 pr-3">Transaction / ID</th>
+                <th class="py-3.5 px-3">Counterparty</th>
+                <th class="py-3.5 px-3">Gross</th>
+                <th class="py-3.5 px-3">Fee (5%)</th>
+                <th class="py-3.5 px-3">Status</th>
+                <th class="py-3.5 pr-5 pl-3 text-right">Date</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E7E7E4]">
+              <tr class="ledger-row hover:bg-[#F3F2EF]/50" data-state="paid">
+                <td class="py-3.5 pl-5 pr-3 font-semibold text-[#111111]">Stripe Connect Payout <span class="block font-mono-geist text-[11px] font-normal text-secondary-auralis">#TX-9941</span></td>
+                <td class="py-3.5 px-3 text-secondary-auralis">Maya Lin ← Solstice Skincare</td>
+                <td class="py-3.5 px-3 font-mono-geist font-semibold text-[#111111] tabular-nums">$4,850.00</td>
+                <td class="py-3.5 px-3 font-mono-geist text-secondary-auralis tabular-nums">$242.50</td>
+                <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Paid</span></td>
+                <td class="py-3.5 pr-5 pl-3 text-right font-mono-geist text-[12px] text-secondary-auralis">Dec 28</td>
+              </tr>
+              <tr class="ledger-row hover:bg-[#F3F2EF]/50" data-state="locked">
+                <td class="py-3.5 pl-5 pr-3 font-semibold text-[#111111]">Escrow Authorization <span class="block font-mono-geist text-[11px] font-normal text-secondary-auralis">#TX-9938</span></td>
+                <td class="py-3.5 px-3 text-secondary-auralis">Kanso Home · Visa •••• 4242</td>
+                <td class="py-3.5 px-3 font-mono-geist font-semibold text-[#111111] tabular-nums">$1,900.00</td>
+                <td class="py-3.5 px-3 font-mono-geist text-secondary-auralis tabular-nums">$95.00</td>
+                <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#111111]"><span class="w-2 h-2 rounded-full bg-[#111111]"></span>Locked</span></td>
+                <td class="py-3.5 pr-5 pl-3 text-right font-mono-geist text-[12px] text-secondary-auralis">Dec 28</td>
+              </tr>
+              <tr class="ledger-row hover:bg-[#F3F2EF]/50" data-state="locked">
+                <td class="py-3.5 pl-5 pr-3 font-semibold text-[#111111]">Dispute Hold #CLB-804 <span class="block font-mono-geist text-[11px] font-normal text-secondary-auralis">#TX-9914</span></td>
+                <td class="py-3.5 px-3 text-secondary-auralis">Norden Audio → Maya Lin</td>
+                <td class="py-3.5 px-3 font-mono-geist font-semibold text-[#111111] tabular-nums">$2,400.00</td>
+                <td class="py-3.5 px-3 font-mono-geist text-secondary-auralis tabular-nums">$120.00</td>
+                <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-amber-800"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Disputed</span></td>
+                <td class="py-3.5 pr-5 pl-3 text-right font-mono-geist text-[12px] text-secondary-auralis">Dec 26</td>
+              </tr>
+              <tr class="ledger-row hover:bg-[#F3F2EF]/50" data-state="refunded">
+                <td class="py-3.5 pl-5 pr-3 font-semibold text-[#111111]">Refund Issued #REF-109 <span class="block font-mono-geist text-[11px] font-normal text-secondary-auralis">#TX-9870</span></td>
+                <td class="py-3.5 px-3 text-secondary-auralis">Solstice Skincare</td>
+                <td class="py-3.5 px-3 font-mono-geist font-semibold text-secondary-auralis tabular-nums">$900.00</td>
+                <td class="py-3.5 px-3 font-mono-geist text-secondary-auralis tabular-nums">$0.00</td>
+                <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-secondary-auralis"><span class="w-2 h-2 rounded-full bg-zinc-400"></span>Refunded</span></td>
+                <td class="py-3.5 pr-5 pl-3 text-right font-mono-geist text-[12px] text-secondary-auralis">Dec 20</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- GOVERNANCE & PLATFORM FEE RULES (4 cols) -->
+      <section class="xl:col-span-4 bg-[#FCFCFB] border border-auralis rounded-2xl p-6 space-y-5 h-fit">
+        <div class="border-b border-auralis pb-3.5">
+          <h2 class="text-[16px] font-semibold text-[#111111]">Platform Fee &amp; Escrow Rules</h2>
+          <p class="text-[12px] text-secondary-auralis mt-0.5">Applies globally to all new collabs &amp; Stripe Connect payouts</p>
+        </div>
+
+        <div class="space-y-4 text-[13px]">
+          <div class="flex items-center justify-between gap-3">
+            <label for="creatorFee" class="text-secondary-auralis">Creator Payout Fee</label>
+            <input id="creatorFee" type="text" value="0%" class="font-mono-geist w-24 text-right rounded-lg border border-auralis bg-white px-3 py-1.5 font-medium text-[#111111] focus:border-[#111111] focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#111111]">
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="brandFee" class="text-secondary-auralis">Brand Escrow Fee</label>
+            <input id="brandFee" type="text" value="5%" class="font-mono-geist w-24 text-right rounded-lg border border-auralis bg-white px-3 py-1.5 font-medium text-[#111111] focus:border-[#111111] focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#111111]">
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="autoWindow" class="text-secondary-auralis">Auto-Approval Window</label>
+            <input id="autoWindow" type="text" value="72h" class="font-mono-geist w-24 text-right rounded-lg border border-auralis bg-white px-3 py-1.5 font-medium text-[#111111] focus:border-[#111111] focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#111111]">
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="minEscrow" class="text-secondary-auralis">Minimum Escrow Hold</label>
+            <input id="minEscrow" type="text" value="$150" class="font-mono-geist w-24 text-right rounded-lg border border-auralis bg-white px-3 py-1.5 font-medium text-[#111111] focus:border-[#111111] focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#111111]">
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-auralis flex items-center justify-between gap-3">
+          <span id="rulesSavedToast" hidden class="font-mono-geist text-[12px] font-medium text-emerald-700">✓ Rules updated</span>
+          <button type="button" id="saveGlobalRulesBtn" class="ml-auto px-5 py-2 rounded-full bg-[#111111] hover:bg-zinc-800 text-white text-[13px] font-medium transition-colors">Save Rules</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.ledger-filter');
+      const rows = document.querySelectorAll('.ledger-row');
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filters.forEach((b) => {
+            b.classList.remove('bg-[#111111]', 'text-white');
+            b.classList.add('bg-[#FCFCFB]', 'border', 'border-auralis', 'text-secondary-auralis');
+          });
+          btn.classList.remove('bg-[#FCFCFB]', 'border', 'border-auralis', 'text-secondary-auralis');
+          btn.classList.add('bg-[#111111]', 'text-white');
+          const status = btn.getAttribute('data-status');
+          rows.forEach((r) => {
+            r.hidden = status !== 'all' && r.getAttribute('data-state') !== status;
+          });
+        });
+      });
+
+      document.getElementById('saveGlobalRulesBtn').addEventListener('click', () => {
+        document.getElementById('rulesSavedToast').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

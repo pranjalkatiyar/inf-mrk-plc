@@ -5,7 +5,7 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const baseControlClasses =
-  'w-full rounded-xl border border-hairline bg-canvas/70 focus:bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-ink focus:outline-none disabled:opacity-60';
+  'w-full rounded-[10px] border border-hairline bg-white px-4 py-2.5 text-sm text-ink placeholder:text-text-muted transition-colors focus:border-[#e9b9b1] focus:ring-[3px] focus:ring-[#e9b9b1]/25 focus:outline-none disabled:opacity-60';
 
 export interface FormFieldProps {
   id?: string;

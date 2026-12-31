@@ -41,7 +41,7 @@ export function ModalShell({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="collabs-modal-title"
@@ -52,42 +52,42 @@ export function ModalShell({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink/40 backdrop-blur-[3px] cursor-default"
+            className="fixed inset-0 bg-neutral/40 backdrop-blur-[3px] cursor-default"
           />
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.975 }}
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.26, ease: PREMIUM_EASE }}
+            exit={{ opacity: 0, y: 12, scale: 0.985 }}
+            transition={{ duration: 0.25, ease: PREMIUM_EASE }}
             className={cn(
-              'relative w-full bg-card border border-hairline rounded-3xl shadow-xl max-h-[90vh] overflow-y-auto',
+              'relative w-full bg-surface border border-border rounded-t-[24px] md:rounded-[24px] shadow-[0_32px_64px_-20px_rgba(40,20,10,0.22)] max-h-[90vh] overflow-y-auto',
               maxWidthClass
             )}
           >
-            <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 sm:pt-8 pb-5 border-b border-hairline">
-              <div>
+            <div className="flex items-start justify-between gap-4 px-5 sm:px-7 md:px-8 pt-6 pb-4 border-b border-border-subtle">
+              <div className="min-w-0">
                 <h2
                   id="collabs-modal-title"
-                  className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink"
+                  className="font-display text-title-lg md:text-[26px] font-medium tracking-[-0.02em] text-text-primary"
                 >
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-1 text-sm text-ink-muted">{subtitle}</p>
+                  <p className="mt-1 text-body-sm text-text-muted">{subtitle}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="w-9 h-9 rounded-full flex items-center justify-center text-ink-muted hover:text-ink hover:bg-panel btn-press shrink-0"
+                className="w-11 h-11 md:w-9 md:h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-container btn-press shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="px-6 sm:px-8 py-6">{children}</div>
+            <div className="px-5 sm:px-7 md:px-8 py-5 sm:py-6">{children}</div>
           </motion.div>
         </div>
       )}

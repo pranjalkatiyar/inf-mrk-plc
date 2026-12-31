@@ -1,32 +1,87 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #F7F7F5;
-  --color-panel: #F3F2EF;
-  --color-card: #FCFCFB;
-  --color-hairline: #E7E7E4;
-  --color-ink: #111111;
-  --color-ink-muted: #6B6B6B;
-  --color-surface-variant: #E5E2E1;
+  /* Landing-Page-2 (Layout 2) Editorial Color Palette */
+  --color-primary: #ffffff;
+  --color-on-primary: #1d1d1f;
+  --color-primary-hover: #e4e0db;
+  --color-secondary: #8ea175;
+  --color-accent: #df9f9a;
+  --color-neutral: #1d1d1f;
+  --color-surface: #ffffff;
+  --color-on-surface: #1d1d1f;
+  --color-on-surface-variant: #424245;
+  --color-surface-dim: #faf7f5;
+  --color-surface-container: #ece9e5;
+  --color-background: #f4f4f4;
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #424245;
+  --color-text-muted: #86868b;
+  --color-border: #e4e0db;
+  --color-outline: #e4e0db;
+  --color-border-subtle: #efedea;
+  --color-error: #c9544e;
+  --color-success: #3e6b48;
 
-  --font-display: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  /* Named Layout 2 Accent Tokens */
+  --color-rose-accent: #df9f9a;
+  --color-rose-hover: #d8918b;
+  --color-blush: #efd2cd;
+  --color-blush-soft: #fbf1ef;
+  --color-sage: #b7c4a2;
+  --color-sage-soft: #f4f6f1;
+  --color-butter: #f1e6a6;
+  --color-butter-soft: #fcfaeb;
+
+  /* App Semantic Aliases Mapped to Layout 2 Tokens */
+  --color-canvas: #f4f4f4;
+  --color-panel: #ece9e5;
+  --color-card: #ffffff;
+  --color-hairline: #e4e0db;
+  --color-ink: #1d1d1f;
+  --color-ink-muted: #424245;
+  --color-surface-variant: #faf7f5;
+
+  /* Typography — DM Sans Editorial Scale */
+  --font-display: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display-lg: 3.75rem;
+  --text-display-lg--line-height: 1.07;
+  --text-display-lg-mobile: 2.375rem;
+  --text-display-lg-mobile--line-height: 1.08;
+  --text-headline-lg: 3.5rem;
+  --text-headline-lg--line-height: 1.07;
+  --text-headline-md: 2.75rem;
+  --text-headline-md--line-height: 1.09;
+  --text-headline-sm: 1.875rem;
+  --text-headline-sm--line-height: 1.15;
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.25;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.45;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.45;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1.33;
 }
 
 :root {
   color-scheme: light;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
-  background-color: #F7F7F5;
-  color: #111111;
+  background-color: #f4f4f4;
+  color: #1d1d1f;
   scroll-behavior: smooth;
+  scroll-padding-top: 56px;
 }
 
 body {
-  background-color: #F7F7F5;
-  color: #111111;
+  background-color: #f4f4f4;
+  color: #1d1d1f;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -35,6 +90,7 @@ body {
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .font-tabular {
@@ -46,8 +102,26 @@ body {
   text-wrap: balance;
 }
 
+.l2-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #86868b;
+  letter-spacing: 0.02em;
+}
+
+.l2-glass {
+  box-shadow:
+    0 8px 24px rgba(40, 20, 10, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
 *:focus-visible {
-  outline: 2px solid #111111;
+  outline: 2px solid #1d1d1f;
   outline-offset: 2px;
 }
 
@@ -129,9 +203,9 @@ body {
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #F3F2EF 25%,
-    #EAE8E4 37%,
-    #F3F2EF 63%
+    #ece9e5 25%,
+    #e4e0db 37%,
+    #ece9e5 63%
   );
   background-size: 400% 100%;
   animation: collabs-shimmer 1.6s ease-in-out infinite;
@@ -146,47 +220,45 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -2px;
-  height: 1.5px;
-  background-color: #111111;
+  bottom: -4px;
+  height: 1px;
+  background-color: #1d1d1f;
   transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  opacity: 0.45;
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-editorial);
 }
 
 .nav-link-underline:hover::after {
   transform: scaleX(1);
-  transform-origin: left center;
 }
 
 .card-hover-lift {
   transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease;
+    transform 0.45s var(--ease-editorial),
+    box-shadow 0.45s var(--ease-editorial),
+    border-color 0.25s ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card-hover-lift:hover {
     transform: translateY(-3px);
-    box-shadow: 0 18px 36px -20px rgba(17, 17, 17, 0.14), 0 4px 12px -4px rgba(17, 17, 17, 0.05);
-    border-color: #D9D8D3;
+    box-shadow: 0 14px 30px -18px rgba(40, 20, 10, 0.28);
+    border-color: #d6d0c8;
   }
 }
 
 .btn-press {
   transition:
-    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.22s ease,
-    color 0.2s ease;
+    transform 0.35s var(--ease-editorial),
+    background-color 0.25s ease-out,
+    border-color 0.25s ease-out,
+    box-shadow 0.35s var(--ease-editorial),
+    color 0.2s ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-press:hover {
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
   }
 }
 

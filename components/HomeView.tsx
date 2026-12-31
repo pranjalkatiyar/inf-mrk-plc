@@ -160,32 +160,32 @@ export function HomeView() {
   return (
     <div className="pt-14 sm:pt-20 pb-12 overflow-x-hidden">
       {/* HERO SECTION */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-24 sm:mb-32">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
         <StaggerGroup
           immediate
           stagger={0.08}
           delayChildren={0.04}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
         >
-          <div className="lg:col-span-7 flex flex-col gap-7">
+          <div className="lg:col-span-7 flex flex-col gap-6">
             <StaggerItem y={22}>
-              <h1 className="font-display text-[clamp(2.75rem,5.4vw,5.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink headline-balance">
+              <h1 className="font-display text-display-lg-mobile md:text-display-lg font-medium tracking-[-0.02em] text-text-primary headline-balance">
                 Brand deals that pay creators on time
               </h1>
             </StaggerItem>
             <StaggerItem y={16}>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
                 <MagneticButton strength={0.18}>
                   <Link
                     href="/start-as-creator"
-                    className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 hover:shadow-md btn-press whitespace-nowrap"
+                    className="inline-flex items-center justify-center bg-rose-accent text-white px-6 h-11 rounded-full text-body-sm font-medium hover:bg-rose-hover hover:shadow-[0_10px_24px_-10px_rgba(223,159,154,0.9)] btn-press whitespace-nowrap"
                   >
                     Start as a creator
                   </Link>
                 </MagneticButton>
                 <Link
                   href="/hire-creators"
-                  className="border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
+                  className="inline-flex items-center justify-center bg-border text-ink px-6 h-11 rounded-full text-body-sm font-medium hover:bg-[#dad5cf] btn-press whitespace-nowrap"
                 >
                   Hire creators
                 </Link>
@@ -194,7 +194,7 @@ export function HomeView() {
           </div>
 
           <StaggerItem y={18} className="lg:col-span-4 lg:col-start-9 flex lg:justify-end">
-            <p className="text-lg leading-[1.6] tracking-[-0.01em] text-ink-muted max-w-sm lg:pt-4">
+            <p className="text-body-sm md:text-body-md leading-[1.6] text-text-secondary max-w-sm lg:pt-2">
               Connect with vetted brands, agree on clear briefs, and get instant milestone
               payouts—while brands discover, manage, and measure high-converting creator campaigns
               in one place.
@@ -204,18 +204,18 @@ export function HomeView() {
       </section>
 
       {/* HERO PRODUCT PANEL */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-28 sm:mb-36">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28">
         <Reveal immediate delay={0.16} duration={0.68} y={24} scale={0.985}>
           <div
             ref={heroPanelRef}
-            className="bg-panel rounded-3xl p-5 sm:p-8 flex flex-col relative overflow-hidden border border-hairline min-h-[580px] sm:min-h-[620px] justify-between shadow-sm"
+            className="bg-surface-dim rounded-[24px] p-4 sm:p-6 md:p-8 flex flex-col relative overflow-hidden border border-border min-h-[560px] sm:min-h-[620px] justify-between shadow-[0_8px_24px_rgba(40,20,10,0.06)]"
           >
             {/* Top Tabs */}
-            <div className="flex flex-wrap justify-between items-center gap-4 z-10">
+            <div className="flex flex-wrap justify-between items-center gap-3 sm:gap-4 z-10">
               <div
                 role="tablist"
                 aria-label="Hero product preview modes"
-                className="flex flex-wrap bg-card p-1 rounded-full border border-hairline shadow-sm"
+                className="flex flex-nowrap overflow-x-auto no-scrollbar max-w-full w-full sm:w-auto bg-card p-1 rounded-full border border-hairline shadow-sm"
               >
                 {(
                   [
@@ -232,7 +232,7 @@ export function HomeView() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => handleSelectMode(tab.id)}
-                      className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                      className={`relative flex-1 sm:flex-initial text-center px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                         active ? 'text-white' : 'text-ink-muted hover:text-ink'
                       }`}
                     >
@@ -251,7 +251,7 @@ export function HomeView() {
 
               <Link
                 href="/marketplace"
-                className="bg-card px-4 py-2 rounded-full border border-hairline flex items-center gap-2 shadow-sm text-sm font-medium text-ink hover:bg-canvas btn-press whitespace-nowrap"
+                className="bg-card px-4 py-2 rounded-full border border-hairline flex items-center justify-center gap-2 shadow-sm text-xs sm:text-sm font-medium text-ink hover:bg-canvas btn-press whitespace-nowrap w-full sm:w-auto"
               >
                 <span>Live Marketplace</span>
               </Link>
@@ -263,10 +263,10 @@ export function HomeView() {
               style={{ y: orbParallaxY }}
               className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-85 will-change-transform"
             >
-              <div className="w-[300px] h-[300px] rounded-full bg-gradient-to-tr from-rose-300/65 to-orange-200/65 blur-3xl absolute -ml-48 -mt-12 animate-float-slow" />
-              <div className="w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-indigo-200/75 to-purple-300/65 blur-3xl absolute animate-float-reverse" />
-              <div className="w-[260px] h-[260px] rounded-full bg-gradient-to-tr from-emerald-200/70 to-teal-200/65 blur-3xl absolute ml-48 mt-24 animate-float-slow" />
-              <div className="w-[340px] h-[340px] rounded-full bg-gradient-to-tr from-sky-200/65 to-blue-300/60 blur-3xl absolute ml-72 -mt-24 animate-float-reverse" />
+              <div className="w-[320px] h-[320px] rounded-full bg-gradient-to-tr from-[#efd2cd]/85 to-[#df9f9a]/55 blur-3xl absolute -ml-48 -mt-12 animate-float-slow" />
+              <div className="w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-[#f1e6a6]/75 to-[#efd2cd]/65 blur-3xl absolute animate-float-reverse" />
+              <div className="w-[280px] h-[280px] rounded-full bg-gradient-to-tr from-[#b7c4a2]/75 to-[#d7e1c8]/65 blur-3xl absolute ml-48 mt-24 animate-float-slow" />
+              <div className="w-[340px] h-[340px] rounded-full bg-gradient-to-tr from-[#f1e6a6]/60 to-[#fbf1ef]/80 blur-3xl absolute ml-72 -mt-24 animate-float-reverse" />
             </motion.div>
 
             {/* Interactive Layered Showcase Centerpiece */}
@@ -459,7 +459,7 @@ export function HomeView() {
       </Reveal>
 
       <section
-        className="w-full overflow-hidden mb-28 sm:mb-36 py-4 marquee-mask"
+        className="w-full overflow-hidden mb-16 sm:mb-28 md:mb-36 py-2 sm:py-4 marquee-mask"
         aria-label="Partner brands"
       >
         <div className="flex whitespace-nowrap overflow-hidden group">
@@ -467,16 +467,16 @@ export function HomeView() {
             <div
               key={dup}
               aria-hidden={dup === 1}
-              className="flex items-center gap-20 sm:gap-24 pr-20 sm:pr-24 animate-collabs-marquee"
+              className="flex items-center gap-10 sm:gap-20 md:gap-24 pr-10 sm:pr-20 md:pr-24 animate-collabs-marquee"
             >
               {MARQUEE_BRANDS.map((brand) => {
                 const Icon = brand.icon;
                 return (
                   <div
                     key={`${dup}-${brand.name}`}
-                    className="flex items-center gap-2.5 text-ink/25 hover:text-ink/55 transition-colors duration-300 font-display font-bold text-xl tracking-tight shrink-0"
+                    className="flex items-center gap-2 sm:gap-2.5 text-ink/25 hover:text-ink/55 transition-colors duration-300 font-display font-bold text-base sm:text-xl tracking-tight shrink-0"
                   >
-                    <Icon className="w-6 h-6" strokeWidth={1.75} />
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" strokeWidth={1.75} />
                     <span>{brand.name}</span>
                   </div>
                 );
@@ -487,12 +487,12 @@ export function HomeView() {
       </section>
 
       {/* PLATFORM OVERVIEW */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-28 sm:mb-36" id="marketplace">
-        <Reveal className="text-center max-w-3xl mx-auto mb-14">
-          <h2 className="font-display text-[clamp(2.2rem,4vw,4rem)] font-semibold tracking-[-0.03em] leading-[1.08] text-ink headline-balance mb-5">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28" id="marketplace">
+        <Reveal className="text-center max-w-3xl mx-auto mb-12">
+          <h2 className="font-display text-headline-sm md:text-[44px] font-medium tracking-[-0.02em] leading-[1.09] text-text-primary headline-balance mb-4">
             Two sides, one shared marketplace
           </h2>
-          <p className="text-lg text-ink-muted leading-[1.6]">
+          <p className="text-body-sm md:text-body-md text-text-secondary leading-[1.6]">
             Creators get transparent briefs, verified rates, and same-day payouts. Brands get
             vetted talent, automated contracts, and real-time campaign attribution.
           </p>
@@ -506,15 +506,17 @@ export function HomeView() {
           <StaggerItem>
             <Link
               href="/media-kit-builder"
-              className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between relative overflow-hidden group card-hover-lift"
+              className="bg-card rounded-[24px] p-5 sm:p-7 border border-hairline min-h-[260px] sm:min-h-[290px] flex flex-col justify-between gap-5 relative overflow-hidden group card-hover-lift"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/10 opacity-50 group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="flex justify-between items-start z-10">
-                <BadgeCheck className="w-5 h-5 text-ink-muted transition-transform duration-300 group-hover:scale-110 group-hover:text-ink" />
-                <span className="text-xs font-medium text-ink-muted">Auto-Synced</span>
+              <div className="absolute inset-0 bg-gradient-to-br from-[#fbf1ef]/90 to-[#efd2cd]/35 opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div className="flex justify-between items-center gap-3 z-10">
+                <BadgeCheck className="w-5 h-5 shrink-0 text-ink-muted transition-transform duration-300 group-hover:scale-110 group-hover:text-ink" />
+                <span className="text-xs font-medium text-ink-muted whitespace-nowrap">
+                  Auto-Synced
+                </span>
               </div>
 
-              <div className="z-10 my-auto bg-white/90 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-sm flex items-center justify-between gap-3 transition-transform duration-300 group-hover:-translate-y-0.5">
+              <div className="z-10 my-auto bg-white/90 backdrop-blur-md border border-hairline rounded-xl p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-transform duration-300 group-hover:-translate-y-0.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="relative w-10 h-10 rounded-full overflow-hidden border border-hairline bg-panel shrink-0">
                     <SafeImage
@@ -531,15 +533,17 @@ export function HomeView() {
                       <span className="text-xs font-semibold text-ink truncate">@mayalin</span>
                       <BadgeCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                     </div>
-                    <span className="text-[11px] text-ink-muted">420K Followers · Skincare</span>
+                    <span className="text-[11px] text-ink-muted block truncate">
+                      420K Followers · Skincare
+                    </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <div className="text-right">
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2.5 border-t border-hairline sm:pt-0 sm:border-t-0">
+                  <div className="text-left sm:text-right">
                     <p className="text-xs font-tabular font-bold text-ink">6.8%</p>
                     <p className="text-[10px] text-ink-muted">Eng. Rate</p>
                   </div>
-                  <div className="text-xs font-tabular font-semibold text-emerald-800">
+                  <div className="text-xs font-tabular font-semibold text-emerald-800 whitespace-nowrap">
                     4.9× ROAS
                   </div>
                 </div>
@@ -561,9 +565,9 @@ export function HomeView() {
           <StaggerItem>
             <Link
               href="/creator-deals"
-              className="bg-card rounded-2xl p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between relative overflow-hidden group card-hover-lift"
+              className="bg-card rounded-[24px] p-6 sm:p-7 border border-hairline min-h-[290px] flex flex-col justify-between relative overflow-hidden group card-hover-lift"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-teal-500/10 opacity-50 group-hover:opacity-90 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#f4f6f1]/95 to-[#b7c4a2]/25 opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="flex justify-between items-start z-10">
                 <ClipboardCheck className="w-5 h-5 text-ink-muted transition-transform duration-300 group-hover:scale-110 group-hover:text-ink" />
                 <span className="text-xs font-semibold text-emerald-700">Escrow Locked</span>
@@ -599,70 +603,80 @@ export function HomeView() {
 
         {/* Full-Width Backdrop with Escrow Approval Glassmorphic Card */}
         <Reveal scale={0.985} y={24}>
-          <div className="w-full aspect-[16/10] sm:aspect-[16/9] bg-panel rounded-3xl border border-hairline flex items-center justify-center overflow-hidden relative group">
+          <div className="w-full min-h-[360px] sm:min-h-0 sm:aspect-[16/9] py-7 px-3.5 sm:p-8 bg-panel rounded-2xl sm:rounded-3xl border border-hairline flex items-center justify-center overflow-hidden relative group">
             <ParallaxFrame offset={24} className="absolute -inset-y-8 inset-x-0">
               <div className="relative w-full h-full">
                 <SafeImage
                   src="/images/collabs-hero-studio.jpg"
                   alt="Collabs minimalist studio workspace"
                   fill
-                  sizes="100vw"
-                  className="object-cover opacity-80 group-hover:scale-[1.03] transition-transform duration-700"
+                  sizes="(max-width: 640px) 100vw, 1280px"
+                  className="object-cover object-center opacity-80 group-hover:scale-[1.03] transition-transform duration-700"
                   fallbackLabel="Collabs Studio"
                 />
               </div>
             </ParallaxFrame>
             <div className="absolute inset-0 bg-black/15" aria-hidden="true" />
-            <div className="relative z-10 w-[440px] max-w-[92%] bg-white/88 backdrop-blur-2xl border border-white/80 rounded-[2rem] p-6 sm:p-8 shadow-[0_48px_96px_-24px_rgba(0,0,0,0.28)] flex flex-col gap-6 sm:gap-7 transition-transform duration-500 group-hover:-translate-y-1">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="text-xs font-medium text-ink-muted mb-0.5">Collabs Escrow</div>
-                  <div className="text-sm font-semibold text-ink">Campaign Milestone Approved</div>
+            <div className="relative z-10 w-full max-w-[440px] sm:max-w-[92%] bg-white/90 sm:bg-white/88 backdrop-blur-2xl border border-white/80 rounded-2xl sm:rounded-[2rem] p-4 sm:p-8 shadow-[0_32px_64px_-20px_rgba(0,0,0,0.24)] sm:shadow-[0_48px_96px_-24px_rgba(0,0,0,0.28)] flex flex-col gap-4 sm:gap-7 transition-transform duration-500 group-hover:-translate-y-1">
+              <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-1.5 sm:gap-3">
+                <div className="min-w-0">
+                  <div className="text-[11px] sm:text-xs font-medium text-ink-muted mb-0.5">
+                    Collabs Escrow
+                  </div>
+                  <div className="text-[13px] sm:text-sm font-semibold text-ink">
+                    Campaign Milestone Approved
+                  </div>
                 </div>
-                <span className="text-xs font-semibold text-emerald-800 whitespace-nowrap">
+                <span className="text-[11px] sm:text-xs font-semibold text-emerald-800 whitespace-nowrap shrink-0">
                   Instant Payout
                 </span>
               </div>
 
-              <div className="flex items-end justify-between h-20 gap-1.5" aria-hidden="true">
+              <div className="flex items-end justify-between h-14 sm:h-20 gap-1 sm:gap-1.5" aria-hidden="true">
                 {ESCROW_BARS.map((height, idx) => (
                   <div
                     key={idx}
                     style={{ height: `${height}%`, animationDelay: `${idx * 0.12}s` }}
                     className={`w-full rounded-full animate-bar-pulse ${
                       idx >= 4 && idx <= 6
-                        ? 'bg-gradient-to-t from-purple-500/40 to-purple-600'
-                        : 'bg-gradient-to-t from-blue-500/35 to-blue-500'
+                        ? 'bg-gradient-to-t from-[#df9f9a]/55 to-[#df9f9a]'
+                        : 'bg-gradient-to-t from-[#b7c4a2]/45 to-[#8ea175]'
                     }`}
                   />
                 ))}
               </div>
 
-              <div className="grid grid-cols-3 gap-4 py-1">
-                <div>
-                  <div className="text-[11px] text-ink-muted font-medium">Payout Speed</div>
-                  <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
-                    &lt; 2 <span className="text-xs font-medium text-ink-muted">min</span>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 py-0.5 sm:py-1">
+                <div className="min-w-0">
+                  <div className="text-[10px] sm:text-[11px] text-ink-muted font-medium truncate">
+                    Payout Speed
+                  </div>
+                  <div className="text-[15px] sm:text-xl font-tabular font-bold text-ink mt-0.5 whitespace-nowrap">
+                    &lt; 2 <span className="text-[10px] sm:text-xs font-medium text-ink-muted">min</span>
                   </div>
                 </div>
-                <div>
-                  <div className="text-[11px] text-ink-muted font-medium">Approval</div>
-                  <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
-                    98.4<span className="text-xs font-medium text-ink-muted">%</span>
+                <div className="min-w-0">
+                  <div className="text-[10px] sm:text-[11px] text-ink-muted font-medium truncate">
+                    Approval
+                  </div>
+                  <div className="text-[15px] sm:text-xl font-tabular font-bold text-ink mt-0.5 whitespace-nowrap">
+                    98.4<span className="text-[10px] sm:text-xs font-medium text-ink-muted">%</span>
                   </div>
                 </div>
-                <div>
-                  <div className="text-[11px] text-ink-muted font-medium">Avg. ROAS</div>
-                  <div className="text-lg sm:text-xl font-tabular font-bold text-ink mt-0.5">
-                    4.6<span className="text-xs font-medium text-ink-muted">×</span>
+                <div className="min-w-0">
+                  <div className="text-[10px] sm:text-[11px] text-ink-muted font-medium truncate">
+                    Avg. ROAS
+                  </div>
+                  <div className="text-[15px] sm:text-xl font-tabular font-bold text-ink mt-0.5 whitespace-nowrap">
+                    4.6<span className="text-[10px] sm:text-xs font-medium text-ink-muted">×</span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-5">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-5 h-5" />
+              <div className="flex items-center justify-between gap-2.5 sm:gap-3 border-t border-black/10 pt-4 sm:pt-5">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-semibold text-ink truncate">
@@ -673,7 +687,7 @@ export function HomeView() {
                 </div>
                 <div className="text-right shrink-0">
                   <div className="text-xs font-tabular font-bold text-ink">$4,200.00</div>
-                  <div className="text-[10px] font-semibold text-emerald-700">
+                  <div className="text-[10px] font-semibold text-emerald-700 whitespace-nowrap">
                     Released to Creator
                   </div>
                 </div>
@@ -684,20 +698,20 @@ export function HomeView() {
       </section>
 
       {/* FOR CREATORS MODULE */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-28 sm:mb-36" id="for-creators">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28" id="for-creators">
         <Reveal y={12} className="flex items-center gap-4 mb-8">
-          <span className="text-xs font-semibold tracking-[0.08em] text-ink">For Creators</span>
-          <div className="h-px bg-hairline flex-grow" />
+          <span className="text-label-sm font-semibold tracking-[0.08em] text-text-primary">For Creators</span>
+          <div className="h-px bg-border flex-grow" />
         </Reveal>
 
-        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-10">
           <div className="lg:col-span-5">
-            <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-ink headline-balance">
+            <h2 className="font-display text-headline-sm md:text-headline-lg font-bold tracking-[-0.02em] text-text-primary headline-balance">
               Land better brand deals, get paid without chasing
             </h2>
           </div>
           <div className="lg:col-span-6 lg:col-start-7 flex items-end">
-            <p className="text-lg text-ink-muted leading-[1.6]">
+            <p className="text-body-sm md:text-body-md text-text-secondary leading-[1.6]">
               Pitch brands directly, manage every deliverable in one workspace, and receive
               guaranteed escrow payouts the moment your content goes live.
             </p>
@@ -806,20 +820,20 @@ export function HomeView() {
       </section>
 
       {/* FOR BRANDS MODULE */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-24 sm:mb-32" id="for-brands">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mb-20 sm:mb-28" id="for-brands">
         <Reveal y={12} className="flex items-center gap-4 mb-8">
-          <span className="text-xs font-semibold tracking-[0.08em] text-ink">For Brands</span>
-          <div className="h-px bg-hairline flex-grow" />
+          <span className="text-label-sm font-semibold tracking-[0.08em] text-text-primary">For Brands</span>
+          <div className="h-px bg-border flex-grow" />
         </Reveal>
 
-        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-10">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-ink headline-balance">
+            <h2 className="font-display text-headline-sm md:text-[44px] font-medium tracking-[-0.02em] leading-[1.09] text-text-primary headline-balance">
               Discover vetted creators and scale what converts
             </h2>
           </div>
           <div className="lg:col-span-5 lg:col-start-8 flex items-end">
-            <p className="text-lg text-ink-muted leading-[1.6]">
+            <p className="text-body-sm md:text-body-md text-text-secondary leading-[1.6]">
               Filter by audience authenticity, past conversion data, and niche—then launch briefs,
               approve drafts, and track revenue in real time.
             </p>
@@ -829,30 +843,30 @@ export function HomeView() {
         <StaggerGroup stagger={0.1} className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {/* Direct Brief & Negotiation */}
           <StaggerItem>
-            <div className="bg-card rounded-3xl p-7 sm:p-8 border border-hairline min-h-[420px] flex flex-col relative overflow-hidden card-hover-lift">
-              <div className="text-xs font-semibold text-ink-muted mb-auto z-10">
+            <div className="bg-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-hairline min-h-0 md:min-h-[420px] flex flex-col justify-between gap-5 sm:gap-10 relative overflow-hidden card-hover-lift">
+              <div className="text-xs font-semibold text-ink-muted md:mb-auto z-10">
                 Direct Brief &amp; Negotiation
               </div>
               <StaggerGroup
                 stagger={0.12}
-                className="z-10 mt-10 bg-panel/90 p-5 sm:p-6 rounded-2xl border border-hairline flex flex-col gap-4"
+                className="z-10 bg-panel/90 p-3.5 sm:p-6 rounded-2xl border border-hairline flex flex-col gap-3 sm:gap-4"
               >
                 <StaggerItem y={10}>
-                  <div className="flex gap-3 items-center">
-                    <div className="w-9 h-9 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
+                  <div className="flex gap-2.5 sm:gap-3 items-start sm:items-center">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 bg-ink text-white rounded-full flex items-center justify-center shrink-0">
                       <Store className="w-4 h-4" />
                     </div>
-                    <div className="bg-card border border-hairline px-4 py-2.5 rounded-2xl rounded-tl-sm text-sm text-ink">
+                    <div className="bg-card border border-hairline px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl rounded-tl-sm text-[13px] sm:text-sm leading-snug text-ink">
                       Hi Maya! We&apos;d love 2 TikToks for our spring skincare launch.
                     </div>
                   </div>
                 </StaggerItem>
                 <StaggerItem y={10}>
-                  <div className="flex gap-3 items-center flex-row-reverse">
-                    <div className="w-9 h-9 bg-surface-variant text-ink rounded-full flex items-center justify-center shrink-0">
+                  <div className="flex gap-2.5 sm:gap-3 items-start sm:items-center flex-row-reverse">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 bg-surface-variant text-ink rounded-full flex items-center justify-center shrink-0">
                       <User className="w-4 h-4" />
                     </div>
-                    <div className="bg-ink text-white px-4 py-2.5 rounded-2xl rounded-tr-sm text-sm">
+                    <div className="bg-ink text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl rounded-tr-sm text-[13px] sm:text-sm leading-snug">
                       Love the line—rate is $2,800 with 30-day whitelisting included.
                     </div>
                   </div>
@@ -893,22 +907,22 @@ export function HomeView() {
       </section>
 
       {/* SIGN OFF */}
-      <Reveal className="max-w-[1280px] mx-auto px-6 sm:px-8 mb-16 text-center flex flex-col items-center">
-        <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.03em] leading-[1.1] text-ink max-w-3xl headline-balance mb-8">
+      <Reveal className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center flex flex-col items-center">
+        <h2 className="font-display text-headline-sm md:text-[44px] font-medium tracking-[-0.02em] leading-[1.09] text-text-primary max-w-2xl headline-balance mb-8">
           The creator economy, built for both sides
         </h2>
-        <div className="flex flex-wrap justify-center items-center gap-4">
+        <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4">
           <MagneticButton strength={0.18}>
             <Link
               href="/start-as-creator"
-              className="bg-ink text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-ink/90 hover:shadow-md btn-press whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-rose-accent text-white px-6 h-11 rounded-full text-body-sm font-medium hover:bg-rose-hover hover:shadow-[0_10px_24px_-10px_rgba(223,159,154,0.9)] btn-press whitespace-nowrap"
             >
               Start as a creator
             </Link>
           </MagneticButton>
           <Link
             href="/hire-creators"
-            className="border border-hairline bg-card text-ink px-6 py-3 rounded-full text-sm font-medium hover:bg-panel btn-press whitespace-nowrap"
+            className="inline-flex items-center justify-center bg-border text-ink px-6 h-11 rounded-full text-body-sm font-medium hover:bg-[#dad5cf] btn-press whitespace-nowrap"
           >
             Book a brand demo
           </Link>
