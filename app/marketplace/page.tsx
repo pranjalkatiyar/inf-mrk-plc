@@ -181,11 +181,16 @@ function MarketplaceContent() {
                 : 'all';
 
   const sortParam = searchParams.get('sort');
+  const queryParam = searchParams.get('q') ?? '';
   const [activeNiche, setActiveNiche] = useState<ExploreNicheId>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(queryParam);
   const [sortMode, setSortMode] = useState<SortMode>(() =>
     sortParam === 'reviews' || sortParam === 'speed' ? sortParam : 'rating'
   );
+
+  useEffect(() => {
+    setQuery(queryParam);
+  }, [queryParam]);
 
   useEffect(() => {
     if (sortParam === 'reviews' || sortParam === 'rating' || sortParam === 'speed') {

@@ -10,6 +10,7 @@ import {
   LogOut,
   Menu,
   Pencil,
+  Search,
   ShieldCheck,
   User,
   X,
@@ -37,7 +38,18 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [navSearch, setNavSearch] = useState('');
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const handleNavSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = navSearch.trim();
+    router.push(
+      trimmed
+        ? `/dashboard/find-creators?q=${encodeURIComponent(trimmed)}`
+        : '/dashboard/find-creators'
+    );
+  };
 
   const inAccountNavbar = Boolean(joinedProfile);
   const sourceItems = inAccountNavbar
@@ -112,46 +124,70 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Zone 2: Centered editorial navigation */}
-        <nav
-          aria-label={inAccountNavbar ? 'Workspace navigation' : 'Primary'}
-          className="hidden md:flex items-center gap-7 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2"
-        >
-          <AnimatePresence initial={false} mode="popLayout">
-            {visibleNavItems.map((item) => {
-              const itemPath = item.href.split('?')[0];
-              const isActive = pathname === itemPath;
-              return (
-                <motion.div
-                  key={`${inAccountNavbar ? 'ws' : 'mkt'}-${item.href}`}
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.2, ease: PREMIUM_EASE }}
-                  className="shrink-0"
-                >
-                  <Link
-                    href={item.href}
-                    className={`relative text-[14px] leading-[18px] transition-colors whitespace-nowrap shrink-0 py-1 inline-block ${isActive
-                      ? 'font-medium text-ink'
-                      : 'font-normal text-ink-muted hover:text-ink nav-link-underline'
-                      }`}
+        {/* Zone 2: Search bar when logged in, editorial navigation when logged out */}
+        {inAccountNavbar ? (
+          <form
+            onSubmit={handleNavSearchSubmit}
+            role="search"
+            className="hidden md:flex items-center flex-1 max-w-md lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 w-full"
+          >
+            <div className="relative w-full">
+              <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={navSearch}
+                onChange={(e) => setNavSearch(e.target.value)}
+                placeholder={
+                  joinedProfile?.role === 'brand'
+                    ? 'Search creators, niches, handles...'
+                    : 'Search brands, briefs, niches...'
+                }
+                aria-label="Search marketplace"
+                className="w-full h-9 pl-10 pr-4 rounded-full bg-panel border border-hairline text-[13px] text-ink placeholder:text-ink-muted focus:bg-white focus:border-ink/40 focus:outline-none transition-colors"
+              />
+            </div>
+          </form>
+        ) : (
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-7 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2"
+          >
+            <AnimatePresence initial={false} mode="popLayout">
+              {visibleNavItems.map((item) => {
+                const itemPath = item.href.split('?')[0];
+                const isActive = pathname === itemPath;
+                return (
+                  <motion.div
+                    key={`mkt-${item.href}`}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2, ease: PREMIUM_EASE }}
+                    className="shrink-0"
                   >
-                    {item.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="navbar-active-underline"
-                        aria-hidden="true"
-                        transition={SPRING_SNAPPY}
-                        className="absolute left-0 right-0 -bottom-[4px] h-[1px] bg-ink"
-                      />
-                    )}
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </nav>
+                    <Link
+                      href={item.href}
+                      className={`relative text-[14px] leading-[18px] transition-colors whitespace-nowrap shrink-0 py-1 inline-block ${isActive
+                        ? 'font-medium text-ink'
+                        : 'font-normal text-ink-muted hover:text-ink nav-link-underline'
+                        }`}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="navbar-active-underline"
+                          aria-hidden="true"
+                          transition={SPRING_SNAPPY}
+                          className="absolute left-0 right-0 -bottom-[4px] h-[1px] bg-ink"
+                        />
+                      )}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </nav>
+        )}
 
         {/* Zone 3: Auth & Account actions */}
         <div className="flex items-center gap-2 shrink-0">
