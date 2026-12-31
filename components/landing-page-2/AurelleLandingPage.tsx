@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import type { LandingPageContent } from '@/lib/landing-page-2-data';
+import { useCollabs } from '@/components/CollabsProvider';
 import { AurelleMarkup } from './AurelleMarkup';
 
 export interface AurelleLandingPageProps {
@@ -13,6 +14,7 @@ export interface AurelleLandingPageProps {
 
 export function AurelleLandingPage({ content }: AurelleLandingPageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const { joinedProfile } = useCollabs();
 
   useEffect(() => {
     const root = rootRef.current;
@@ -453,7 +455,7 @@ export function AurelleLandingPage({ content }: AurelleLandingPageProps) {
 
   return (
     <div ref={rootRef}>
-      <AurelleMarkup content={content} />
+      <AurelleMarkup content={content} hideNav={Boolean(joinedProfile)} />
     </div>
   );
 }

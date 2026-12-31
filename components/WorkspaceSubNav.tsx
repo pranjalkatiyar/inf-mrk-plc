@@ -75,7 +75,7 @@ export function WorkspaceSubNav({ rightSlot }: WorkspaceSubNavProps) {
   const pathname = usePathname();
   const { joinedProfile } = useCollabs();
 
-  const promotedToMainNavbar = Boolean(joinedProfile) && isAccountRoute(pathname);
+  const promotedToMainNavbar = Boolean(joinedProfile);
 
   if (promotedToMainNavbar) {
     if (!rightSlot) return null;

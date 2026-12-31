@@ -17,6 +17,7 @@ import {
 import {
   BrandBrief,
   CreatorProfile,
+  JoinedUserProfile,
   MARKETPLACE_CREATORS,
   formatCurrency,
 } from '@/lib/collabs-data';
@@ -59,10 +60,74 @@ const DIRECTORY_SORT_OPTIONS: readonly SearchSortOption<SortMode>[] = [
   { value: 'speed', label: 'Sort: Fastest Payout / Delivery' },
 ];
 
+function mapJoinedProfileToExploreItem(profile: JoinedUserProfile): ExploreDirectoryItem {
+  const isCreator = profile.role === 'creator';
+  const nicheLower = (profile.niche || '').toLowerCase();
+  const niche: Exclude<ExploreNicheId, 'all'> = nicheLower.includes('skincare')
+    ? 'skincare'
+    : nicheLower.includes('tech') || nicheLower.includes('audio')
+      ? 'tech'
+      : 'home';
+  const name = isCreator ? profile.name : profile.handleOrCompany || profile.name;
+  const handle = isCreator
+    ? profile.handleOrCompany.startsWith('@')
+      ? profile.handleOrCompany
+      : `@${profile.handleOrCompany}`
+    : profile.email;
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'CO';
+  const id = `user-${profile.role}-${profile.email.toLowerCase()}`;
+
+  return {
+    id,
+    type: isCreator ? 'creator' : 'brand',
+    niche,
+    nicheLabel: profile.niche || (isCreator ? 'Creator' : 'Brand'),
+    name,
+    handle,
+    location: 'Remote',
+    subtitle: isCreator ? 'New Creator Profile' : 'New Brand Workspace',
+    cardMeta: isCreator ? 'Just joined · Open for briefs' : 'Just joined · Hiring creators',
+    rating: '5.0 ★',
+    ratingValue: 5.0,
+    reviewCount: 0,
+    speedMinutes: 60,
+    badgeLeft: 'New',
+    badgeRight: isCreator ? 'Creator' : 'Brand',
+    bio: isCreator
+      ? `${name} (${handle}) joined Collabs to collaborate with brands.`
+      : profile.brandBio || `${name} joined Collabs to launch creator campaigns.`,
+    meta1Label: isCreator ? 'Role' : 'Budget',
+    meta1: isCreator ? 'Creator' : profile.brandBudget || 'Flexible',
+    meta2Label: isCreator ? 'Niche' : 'Contact',
+    meta2: isCreator ? profile.niche || 'General' : profile.name,
+    meta3Label: 'Status',
+    meta3: 'Active',
+    image: isCreator ? '/images/creator-maya-lin.jpg' : '/images/collabs-campaign-set.jpg',
+    imageHeightClass: 'h-60',
+    initials,
+    searchText: `${name} ${handle} ${profile.email} ${profile.niche || ''} ${profile.role}`.toLowerCase(),
+    profileHref: `/profile?view=${encodeURIComponent(id)}`,
+    creatorId: isCreator ? id : undefined,
+    briefId: !isCreator ? id : undefined,
+  };
+}
+
+function getProfileHref(item: ExploreDirectoryItem): string {
+  if (item.type === 'creator' || item.type === 'brand') {
+    return `/profile?view=${encodeURIComponent(item.id)}`;
+  }
+  return item.profileHref;
+}
+
 function MarketplaceContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { briefs, pitches, joinedProfile } = useCollabs();
+  const { briefs, pitches, joinedProfile, profiles } = useCollabs();
 
   const isBrandUser = joinedProfile?.role === 'brand';
   const isCreatorUser = joinedProfile?.role === 'creator';
@@ -101,13 +166,12 @@ function MarketplaceContent() {
     router.replace(queryMap[next], { scroll: false });
   };
 
-  const brandCount = useMemo(
-    () => MOCK_EXPLORE_DIRECTORY.filter((item) => item.type === 'brand').length,
-    []
-  );
-  const creatorCount = useMemo(
-    () => MOCK_EXPLORE_DIRECTORY.filter((item) => item.type === 'creator').length,
-    []
+  const customDirectoryItems = useMemo(
+    () =>
+      profiles
+        .filter((p) => p.email.toLowerCase() !== joinedProfile?.email.toLowerCase())
+        .map(mapJoinedProfileToExploreItem),
+    [profiles, joinedProfile?.email]
   );
 
   const briefDirectoryItems = useMemo(
@@ -116,8 +180,17 @@ function MarketplaceContent() {
   );
 
   const unifiedDirectory = useMemo(
-    () => [...MOCK_EXPLORE_DIRECTORY, ...briefDirectoryItems],
-    [briefDirectoryItems]
+    () => [...customDirectoryItems, ...MOCK_EXPLORE_DIRECTORY, ...briefDirectoryItems],
+    [customDirectoryItems, briefDirectoryItems]
+  );
+
+  const brandCount = useMemo(
+    () => unifiedDirectory.filter((item) => item.type === 'brand').length,
+    [unifiedDirectory]
+  );
+  const creatorCount = useMemo(
+    () => unifiedDirectory.filter((item) => item.type === 'creator').length,
+    [unifiedDirectory]
   );
 
   const filteredDirectory = useMemo(() => {
@@ -186,10 +259,27 @@ function MarketplaceContent() {
   const handlePreviewPrimaryAction = (item: ExploreDirectoryItem) => {
     setPreviewItem(null);
     if (item.type === 'creator' && !isCreatorUser) {
-      const match =
-        MARKETPLACE_CREATORS.find((c) => c.id === item.creatorId) ??
-        MARKETPLACE_CREATORS[0];
-      setSelectedCreator(match);
+      const match = MARKETPLACE_CREATORS.find((c) => c.id === item.creatorId);
+      setSelectedCreator(
+        match ?? {
+          id: item.id,
+          initials: item.initials,
+          name: item.name,
+          avatar: item.image,
+          niche: 'Skincare & Beauty',
+          nicheLabel: item.nicheLabel,
+          location: item.location,
+          followers: 'New',
+          engagementRate: '—',
+          matchPercent: 100,
+          roas: '—',
+          bio: item.bio,
+          deliverableSummary: '1× Reel + 2× Stills',
+          startingRate: 1200,
+          verified: true,
+          platforms: ['Instagram', 'TikTok'],
+        }
+      );
       return;
     }
     if ((item.type === 'brand' || item.type === 'brief') && !isBrandUser) {
@@ -198,9 +288,23 @@ function MarketplaceContent() {
         briefs.find((b) => b.id === item.briefId) ??
         briefs.find((b) =>
           b.brand.toLowerCase().includes(item.name.split(' ')[0].toLowerCase())
-        ) ??
-        briefs[0];
-      setSelectedBrief(match);
+        );
+      setSelectedBrief(
+        match ?? {
+          id: item.id,
+          brand: item.name,
+          title: `${item.name} Launch Campaign`,
+          niche: 'Skincare & Beauty',
+          description: item.bio,
+          deliverables: '1× Vertical Video · 2× Stories',
+          budget: 1500,
+          status: 'Accepting Pitches',
+          spotsTotal: 3,
+          spotsFilled: 0,
+          timeline: 'Flexible timeline',
+          usageRights: '30-day organic usage',
+        }
+      );
     }
   };
 
@@ -610,7 +714,7 @@ function MarketplaceContent() {
                           )
                         ) : (
                           <Link
-                            href={item.profileHref}
+                            href={getProfileHref(item)}
                             onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
                           >
@@ -795,7 +899,7 @@ function MarketplaceContent() {
                           )
                         ) : (
                           <Link
-                            href={item.profileHref}
+                            href={getProfileHref(item)}
                             onClick={(e) => e.stopPropagation()}
                             className="px-4 py-2 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
                           >
@@ -883,7 +987,7 @@ function MarketplaceContent() {
 
             <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-hairline">
               <Link
-                href={previewItem.profileHref}
+                href={getProfileHref(previewItem)}
                 onClick={() => setPreviewItem(null)}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-ink hover:bg-zinc-800 text-white text-xs font-semibold transition-colors btn-press whitespace-nowrap"
               >

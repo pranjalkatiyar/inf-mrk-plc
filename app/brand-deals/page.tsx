@@ -43,13 +43,13 @@ export default function BrandDealsPage() {
     <div className="pt-12 sm:pt-16 pb-20">
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
         {/* Top contextual bar */}
-        <WorkspaceSubNav
+        {/* <WorkspaceSubNav
           rightSlot={
             <span className="font-medium text-emerald-700 text-xs">
               Solstice Skincare · Verified
             </span>
           }
-        />
+        /> */}
 
         {/* HEADER */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
@@ -98,11 +98,10 @@ export default function BrandDealsPage() {
                   key={btn.id}
                   type="button"
                   onClick={() => setFilter(btn.id)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
-                    active
-                      ? 'text-white'
-                      : 'bg-card border border-hairline text-ink-muted hover:text-ink'
-                  }`}
+                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${active
+                    ? 'text-white'
+                    : 'bg-card border border-hairline text-ink-muted hover:text-ink'
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -194,13 +193,12 @@ export default function BrandDealsPage() {
                         </span>
                       </div>
                       <span
-                        className={`text-xs font-medium flex items-center gap-1 ${
-                          creator.statusTone === 'emerald'
-                            ? 'text-emerald-700'
-                            : creator.statusTone === 'amber'
-                              ? 'text-amber-800'
-                              : 'text-rose-700'
-                        }`}
+                        className={`text-xs font-medium flex items-center gap-1 ${creator.statusTone === 'emerald'
+                          ? 'text-emerald-700'
+                          : creator.statusTone === 'amber'
+                            ? 'text-amber-800'
+                            : 'text-rose-700'
+                          }`}
                       >
                         {creator.statusTone === 'emerald' ? (
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />

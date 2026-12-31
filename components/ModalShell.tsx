@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -23,6 +24,12 @@ export function ModalShell({
   children,
   maxWidthClass = 'max-w-lg',
 }: ModalShellProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -37,11 +44,13 @@ export function ModalShell({
     };
   }, [open, onClose]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="collabs-modal-title"
@@ -62,7 +71,7 @@ export function ModalShell({
             exit={{ opacity: 0, y: 12, scale: 0.985 }}
             transition={{ duration: 0.25, ease: PREMIUM_EASE }}
             className={cn(
-              'relative w-full bg-surface border border-border rounded-t-[24px] md:rounded-[24px] shadow-[0_32px_64px_-20px_rgba(40,20,10,0.22)] max-h-[90vh] overflow-y-auto',
+              'relative w-full bg-surface border border-border rounded-[24px] shadow-[0_32px_64px_-20px_rgba(40,20,10,0.22)] max-h-[90vh] overflow-y-auto',
               maxWidthClass
             )}
           >
@@ -91,6 +100,7 @@ export function ModalShell({
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

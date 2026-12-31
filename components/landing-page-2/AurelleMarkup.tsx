@@ -63,9 +63,13 @@ function SmartLink({
 
 export interface AurelleMarkupProps {
   content?: LandingPageContent;
+  hideNav?: boolean;
 }
 
-export function AurelleMarkup({ content = COLLABS_LANDING_CONTENT }: AurelleMarkupProps) {
+export function AurelleMarkup({
+  content = COLLABS_LANDING_CONTENT,
+  hideNav = false,
+}: AurelleMarkupProps) {
   const {
     brandName,
     navLinks,
@@ -91,27 +95,29 @@ export function AurelleMarkup({ content = COLLABS_LANDING_CONTENT }: AurelleMark
   return (
     <>
       {/* NAV */}
-      <header className="nav" data-nav>
-        <Link href="/" className="nav-logo">
-          {brandName}
-          <span className="dot">.</span>
-        </Link>
-        <nav className="nav-links" aria-label="Landing navigation">
-          {navLinks.map((item) => (
-            <SmartLink key={item.label} href={item.href}>
-              {item.label}
+      {!hideNav && (
+        <header className="nav" data-nav>
+          <Link href="/" className="nav-logo">
+            {brandName}
+            <span className="dot">.</span>
+          </Link>
+          <nav className="nav-links" aria-label="Landing navigation">
+            {navLinks.map((item) => (
+              <SmartLink key={item.label} href={item.href}>
+                {item.label}
+              </SmartLink>
+            ))}
+          </nav>
+          <div className="nav-actions">
+            <SmartLink href={navSignInHref} className="nav-signin">
+              {navSignInLabel}
             </SmartLink>
-          ))}
-        </nav>
-        <div className="nav-actions">
-          <SmartLink href={navSignInHref} className="nav-signin">
-            {navSignInLabel}
-          </SmartLink>
-          <SmartLink href={navCtaHref} className="btn btn-dark btn-sm">
-            {navCtaLabel}
-          </SmartLink>
-        </div>
-      </header>
+            <SmartLink href={navCtaHref} className="btn btn-dark btn-sm">
+              {navCtaLabel}
+            </SmartLink>
+          </div>
+        </header>
+      )}
 
       <main>
         {/* HERO */}

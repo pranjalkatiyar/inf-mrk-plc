@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Suspense,
   createContext,
   useCallback,
   useContext,
@@ -9,7 +10,7 @@ import {
   useState,
 } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'motion/react';
 import {
   BadgeCheck,
@@ -25,7 +26,11 @@ import { Button } from '@/components/ui/button';
 import { FormField, Input, Textarea } from '@/components/ui/form-controls';
 import { PREMIUM_EASE, SPRING_SNAPPY } from '@/components/motion/MotionPrimitives';
 import { profileApi } from '@/lib/api/profile';
-import type { ProfilePortfolioData } from '@/lib/mock-data';
+import {
+  MOCK_EXPLORE_DIRECTORY,
+  type ExploreDirectoryItem,
+  type ProfilePortfolioData,
+} from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 
 type ProfileTab = 'grid' | 'packages' | 'reviews';
@@ -52,13 +57,47 @@ export function useProfileShell(): ProfileShellContextValue {
   return ctx;
 }
 
-export function ProfileShell({ children }: { children: React.ReactNode }) {
+function ProfileShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { hydrated, joinedProfile, showToast } = useCollabs();
+  const searchParams = useSearchParams();
+  const { hydrated, joinedProfile, profiles, sendCreatorBrief, showToast } = useCollabs();
 
-  const effectiveRole: 'creator' | 'brand' =
-    joinedProfile?.role === 'brand' ? 'brand' : 'creator';
+  const viewId = searchParams.get('view');
+
+  const viewedCustomProfile = useMemo(() => {
+    if (!viewId) return null;
+    return (
+      profiles.find((p) => `user-${p.role}-${p.email.toLowerCase()}` === viewId) ??
+      null
+    );
+  }, [profiles, viewId]);
+
+  const viewedDirectoryItem: ExploreDirectoryItem | null = useMemo(() => {
+    if (!viewId || viewedCustomProfile) return null;
+    return MOCK_EXPLORE_DIRECTORY.find((item) => item.id === viewId) ?? null;
+  }, [viewId, viewedCustomProfile]);
+
+  const isViewingOtherProfile = Boolean(
+    viewId &&
+      (viewedCustomProfile
+        ? viewedCustomProfile.email.toLowerCase() !==
+          joinedProfile?.email.toLowerCase()
+        : Boolean(viewedDirectoryItem))
+  );
+
+  const effectiveRole: 'creator' | 'brand' = viewedCustomProfile
+    ? viewedCustomProfile.role
+    : viewedDirectoryItem
+      ? viewedDirectoryItem.type === 'brand'
+        ? 'brand'
+        : 'creator'
+      : joinedProfile?.role === 'brand'
+        ? 'brand'
+        : 'creator';
+
+  const tabHref = (base: string) =>
+    viewId ? `${base}?view=${encodeURIComponent(viewId)}` : base;
 
   const activeTab: ProfileTab =
     pathname === '/profile/packages'
@@ -71,6 +110,15 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [bookmarked, setBookmarked] = useState(false);
   const [inviteSent, setInviteSent] = useState(false);
+
+  // Invite modal state (for reviewing someone else's profile)
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteCampaign, setInviteCampaign] = useState('');
+  const [inviteDeliverables, setInviteDeliverables] = useState('1× Reel + 2× Stills');
+  const [inviteBudget, setInviteBudget] = useState('1500');
+  const [inviteDate, setInviteDate] = useState('2026-05-15');
+  const [inviteMessage, setInviteMessage] = useState('');
+  const [inviteError, setInviteError] = useState('');
 
   // Shared live edits across all 3 tabs
   const [editOpen, setEditOpen] = useState(false);
@@ -102,6 +150,71 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
 
   const profileView = useMemo(() => {
     if (!portfolio) return null;
+
+    if (viewedCustomProfile && isViewingOtherProfile) {
+      const isCreator = viewedCustomProfile.role === 'creator';
+      const displayName = isCreator
+        ? viewedCustomProfile.name
+        : viewedCustomProfile.handleOrCompany || viewedCustomProfile.name;
+      const handle = isCreator
+        ? viewedCustomProfile.handleOrCompany.startsWith('@')
+          ? viewedCustomProfile.handleOrCompany
+          : `@${viewedCustomProfile.handleOrCompany}`
+        : `@${(viewedCustomProfile.handleOrCompany || 'brand').toLowerCase().replace(/[^a-z0-9]/g, '') || 'brand'}`;
+      const bio = isCreator
+        ? `${displayName} (${handle}) · ${viewedCustomProfile.niche || 'Creator'} creator on Collabs.`
+        : viewedCustomProfile.brandBio ||
+          `${displayName} · Brand workspace on Collabs.`;
+
+      return {
+        ...portfolio,
+        role: viewedCustomProfile.role,
+        handle,
+        displayName,
+        location: 'Remote',
+        bio,
+        avatar: isCreator
+          ? '/images/creator-maya-lin.jpg'
+          : '/images/collabs-campaign-set.jpg',
+        ratingBadge: '5.0 ★ New',
+        reliabilityBadge: isCreator ? 'Creator Profile' : 'Brand Profile',
+        primaryCta: isCreator ? 'Send Invite' : 'Send Pitch',
+        primaryCtaDone: isCreator ? 'Invite Sent' : 'Pitch Sent',
+        stats: [
+          {
+            label: isCreator ? 'Niche' : 'Budget',
+            value: isCreator
+              ? viewedCustomProfile.niche || 'General'
+              : viewedCustomProfile.brandBudget || 'Flexible',
+          },
+          { label: 'Status', value: 'Active' },
+          { label: 'Completed', value: '0' },
+        ],
+      };
+    }
+
+    if (viewedDirectoryItem && isViewingOtherProfile) {
+      const isCreator = viewedDirectoryItem.type === 'creator';
+      return {
+        ...portfolio,
+        role: (isCreator ? 'creator' : 'brand') as 'creator' | 'brand',
+        handle: viewedDirectoryItem.handle,
+        displayName: viewedDirectoryItem.name,
+        location: viewedDirectoryItem.location,
+        bio: viewedDirectoryItem.bio,
+        avatar: viewedDirectoryItem.image,
+        ratingBadge: viewedDirectoryItem.rating,
+        reliabilityBadge: viewedDirectoryItem.badgeRight,
+        primaryCta: isCreator ? 'Send Invite' : 'Send Pitch',
+        primaryCtaDone: isCreator ? 'Invite Sent' : 'Pitch Sent',
+        stats: [
+          { label: viewedDirectoryItem.meta1Label, value: viewedDirectoryItem.meta1 },
+          { label: viewedDirectoryItem.meta2Label, value: viewedDirectoryItem.meta2 },
+          { label: viewedDirectoryItem.meta3Label, value: viewedDirectoryItem.meta3 },
+        ],
+      };
+    }
+
     const savedEdit = edits[effectiveRole];
     const matchesSignedInRole = joinedProfile?.role === effectiveRole;
 
@@ -134,19 +247,31 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
       location,
       bio,
     };
-  }, [portfolio, edits, effectiveRole, joinedProfile]);
+  }, [
+    portfolio,
+    edits,
+    effectiveRole,
+    joinedProfile,
+    viewedCustomProfile,
+    viewedDirectoryItem,
+    isViewingOtherProfile,
+  ]);
+
+  const isOwnProfile = Boolean(
+    !isViewingOtherProfile && joinedProfile && joinedProfile.role === effectiveRole
+  );
 
   const openOwnEditModal = useCallback(() => {
-    if (!profileView) return;
+    if (!profileView || !isOwnProfile) return;
     setDraftName(profileView.displayName);
     setDraftHandle(profileView.handle);
     setDraftLocation(profileView.location);
     setDraftBio(profileView.bio);
     setEditOpen(true);
-  }, [profileView]);
+  }, [profileView, isOwnProfile]);
 
   useEffect(() => {
-    if (!profileView) return;
+    if (!profileView || !isOwnProfile) return;
     const onOpenEdit = () => openOwnEditModal();
     window.addEventListener('collabs:edit-profile', onOpenEdit);
 
@@ -165,7 +290,55 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
     return () => {
       window.removeEventListener('collabs:edit-profile', onOpenEdit);
     };
-  }, [profileView, openOwnEditModal]);
+  }, [profileView, isOwnProfile, openOwnEditModal]);
+
+  const openInviteModal = () => {
+    setInviteCampaign(
+      joinedProfile?.role === 'brand'
+        ? `${joinedProfile.handleOrCompany} Collaboration`
+        : ''
+    );
+    setInviteDeliverables('1× Reel + 2× Stills');
+    setInviteBudget('1500');
+    setInviteDate('2026-05-15');
+    setInviteMessage('');
+    setInviteError('');
+    setInviteOpen(true);
+  };
+
+  function handleSendInvite(e: React.FormEvent) {
+    e.preventDefault();
+    if (!profileView) return;
+    const parsedBudget = Number(inviteBudget);
+    if (
+      !inviteCampaign.trim() ||
+      !inviteDeliverables.trim() ||
+      !Number.isFinite(parsedBudget) ||
+      parsedBudget <= 0 ||
+      !inviteDate ||
+      !inviteMessage.trim()
+    ) {
+      setInviteError('Please fill in all required fields and your invite message.');
+      return;
+    }
+
+    if (profileView.role === 'creator') {
+      sendCreatorBrief({
+        creatorId: viewId || profileView.handle,
+        creatorName: profileView.displayName,
+        campaignName: inviteCampaign.trim(),
+        deliverable: inviteDeliverables.trim(),
+        budget: parsedBudget,
+        targetDate: inviteDate,
+        notes: inviteMessage.trim(),
+      });
+    } else {
+      showToast(`Invite sent to ${profileView.displayName}.`);
+    }
+
+    setInviteSent(true);
+    setInviteOpen(false);
+  }
 
   function handleSaveEdit(e: React.FormEvent) {
     e.preventDefault();
@@ -230,7 +403,6 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
 
   const onboardingHref =
     effectiveRole === 'brand' ? '/onboarding/brand' : '/onboarding/creator';
-  const isOwnProfile = Boolean(joinedProfile && joinedProfile.role === profileView.role);
   const canInviteCreator =
     profileView.role === 'creator' && (!joinedProfile || joinedProfile.role === 'brand');
   const canPitchBrand =
@@ -321,31 +493,13 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
                     <>
                       <button
                         type="button"
-                        onClick={() => {
-                          setInviteSent(true);
-                          showToast(
-                            canPitchBrand
-                              ? `Pitch sent to ${profileView.displayName}.`
-                              : `Invitation sent to ${profileView.displayName}.`
-                          );
-                        }}
+                        onClick={openInviteModal}
                         className={cn(
                           'px-5 py-2 rounded-xl text-[13px] font-semibold text-white transition-colors btn-press',
                           inviteSent ? 'bg-emerald-700' : 'bg-ink hover:bg-zinc-800'
                         )}
                       >
                         {inviteSent ? profileView.primaryCtaDone : profileView.primaryCta}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          showToast(
-                            `Started message thread with ${profileView.displayName}.`
-                          )
-                        }
-                        className="px-4 py-2 rounded-xl bg-panel hover:bg-hairline text-[13px] font-semibold text-ink transition-colors btn-press"
-                      >
-                        {profileView.secondaryCta}
                       </button>
                       <button
                         type="button"
@@ -470,7 +624,7 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
             className="border-t border-hairline flex items-center justify-center gap-8 sm:gap-12 overflow-x-auto"
           >
             <Link
-              href="/profile"
+              href={tabHref('/profile')}
               scroll={false}
               className={cn(
                 'relative py-3.5 -mt-px flex items-center gap-2 text-[12px] uppercase tracking-wider whitespace-nowrap transition-colors',
@@ -491,7 +645,7 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
             </Link>
 
             <Link
-              href="/profile/packages"
+              href={tabHref('/profile/packages')}
               scroll={false}
               className={cn(
                 'relative py-3.5 -mt-px flex items-center gap-2 text-[12px] uppercase tracking-wider whitespace-nowrap transition-colors',
@@ -512,7 +666,7 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
             </Link>
 
             <Link
-              href="/profile/reviews"
+              href={tabHref('/profile/reviews')}
               scroll={false}
               className={cn(
                 'relative py-3.5 -mt-px flex items-center gap-2 text-[12px] uppercase tracking-wider whitespace-nowrap transition-colors',
@@ -545,9 +699,9 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
           </motion.div>
         </div>
 
-        {/* Live Edit Profile Modal */}
+        {/* Live Edit Profile Modal (own profile only) */}
         <ModalShell
-          open={editOpen}
+          open={isOwnProfile && editOpen}
           onClose={() => setEditOpen(false)}
           title="Edit Profile Details"
           subtitle="Preview updates immediately. Full channel settings are also available in onboarding."
@@ -609,7 +763,102 @@ export function ProfileShell({ children }: { children: React.ReactNode }) {
             </div>
           </form>
         </ModalShell>
+
+        {/* Send Invite Modal (reviewing another profile) */}
+        <ModalShell
+          open={!isOwnProfile && inviteOpen}
+          onClose={() => setInviteOpen(false)}
+          title={canPitchBrand ? `Send Pitch to ${profileView.displayName}` : `Send Invite to ${profileView.displayName}`}
+          subtitle="Include the required campaign details and one message."
+        >
+          <form onSubmit={handleSendInvite} className="space-y-4">
+            <FormField id="invite-campaign" label="Campaign Title *">
+              <Input
+                id="invite-campaign"
+                value={inviteCampaign}
+                onChange={(e) => setInviteCampaign(e.target.value)}
+                placeholder="Summer Product Launch"
+                required
+              />
+            </FormField>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <FormField id="invite-deliverables" label="Deliverables *">
+                <Input
+                  id="invite-deliverables"
+                  value={inviteDeliverables}
+                  onChange={(e) => setInviteDeliverables(e.target.value)}
+                  placeholder="1× Reel + 2× Stills"
+                  required
+                />
+              </FormField>
+              <FormField id="invite-budget" label="Budget (USD) *">
+                <Input
+                  id="invite-budget"
+                  type="number"
+                  min={100}
+                  step={50}
+                  value={inviteBudget}
+                  onChange={(e) => setInviteBudget(e.target.value)}
+                  required
+                />
+              </FormField>
+            </div>
+            <FormField id="invite-date" label="Target Date *">
+              <Input
+                id="invite-date"
+                type="date"
+                value={inviteDate}
+                onChange={(e) => setInviteDate(e.target.value)}
+                required
+              />
+            </FormField>
+            <FormField id="invite-message" label="Message *">
+              <Textarea
+                id="invite-message"
+                rows={4}
+                value={inviteMessage}
+                onChange={(e) => setInviteMessage(e.target.value)}
+                placeholder="Share your brief details and why you'd like to collaborate..."
+                required
+              />
+            </FormField>
+            {inviteError && (
+              <p className="text-xs text-red-700 font-medium" role="alert">
+                {inviteError}
+              </p>
+            )}
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-hairline">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setInviteOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" size="sm">
+                {canPitchBrand ? 'Send Pitch' : 'Send Invite'}
+              </Button>
+            </div>
+          </form>
+        </ModalShell>
       </div>
     </ProfileShellContext.Provider>
+  );
+}
+
+export function ProfileShell({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[calc(100vh-68px)] bg-card">
+          <div className="max-w-[1120px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
+            <div className="h-32 w-full rounded-2xl skeleton-shimmer" />
+          </div>
+        </div>
+      }
+    >
+      <ProfileShellInner>{children}</ProfileShellInner>
+    </Suspense>
   );
 }

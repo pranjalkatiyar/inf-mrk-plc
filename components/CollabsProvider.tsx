@@ -34,6 +34,7 @@ const STORAGE_KEY = 'collabs_workspace_state_v2';
 
 interface PersistedState {
   joinedProfile: JoinedUserProfile | null;
+  profiles: JoinedUserProfile[];
   briefs: BrandBrief[];
   pitches: PitchSubmission[];
   sentBriefs: SentBriefRecord[];
@@ -53,6 +54,7 @@ interface CollabsContextValue extends PersistedState {
   hydrated: boolean;
   openJoinModal: (defaultRole?: 'creator' | 'brand') => void;
   setJoinedProfile: (profile: JoinedUserProfile) => void;
+  switchProfile: (email: string) => void;
   signOutProfile: () => void;
   submitPitch: (pitch: Omit<PitchSubmission, 'submittedAt'>) => void;
   sendCreatorBrief: (record: Omit<SentBriefRecord, 'id' | 'sentAt'>) => void;
@@ -76,6 +78,7 @@ interface CollabsContextValue extends PersistedState {
 
 const DEFAULT_PERSISTED: PersistedState = {
   joinedProfile: null,
+  profiles: [],
   briefs: INITIAL_BRIEFS,
   pitches: [],
   sentBriefs: [],
@@ -111,8 +114,18 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<PersistedState>;
+          const savedProfiles = Array.isArray(parsed.profiles) ? [...parsed.profiles] : [];
+          if (
+            parsed.joinedProfile &&
+            !savedProfiles.some(
+              (p) => p.email.toLowerCase() === parsed.joinedProfile!.email.toLowerCase()
+            )
+          ) {
+            savedProfiles.unshift(parsed.joinedProfile);
+          }
           setState({
             joinedProfile: parsed.joinedProfile ?? null,
+            profiles: savedProfiles,
             briefs:
               Array.isArray(parsed.briefs) && parsed.briefs.length > 0
                 ? parsed.briefs
@@ -183,12 +196,33 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
 
   const setJoinedProfile = useCallback(
     (profile: JoinedUserProfile) => {
-      setState((prev) => ({ ...prev, joinedProfile: profile }));
+      setState((prev) => {
+        const key = profile.email.toLowerCase();
+        const nextProfiles = [
+          profile,
+          ...prev.profiles.filter((p) => p.email.toLowerCase() !== key),
+        ];
+        return { ...prev, joinedProfile: profile, profiles: nextProfiles };
+      });
       showToast(
         `Welcome to Collabs, ${profile.name}. Your ${
           profile.role === 'creator' ? 'creator' : 'brand'
         } profile is ready.`
       );
+    },
+    [showToast]
+  );
+
+  const switchProfile = useCallback(
+    (email: string) => {
+      setState((prev) => {
+        const match = prev.profiles.find(
+          (p) => p.email.toLowerCase() === email.toLowerCase()
+        );
+        if (!match) return prev;
+        showToast(`Switched to ${match.name} (${match.role}).`);
+        return { ...prev, joinedProfile: match };
+      });
     },
     [showToast]
   );
@@ -428,6 +462,7 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
       hydrated,
       openJoinModal,
       setJoinedProfile,
+      switchProfile,
       signOutProfile,
       submitPitch,
       sendCreatorBrief,
@@ -451,6 +486,7 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
       hydrated,
       openJoinModal,
       setJoinedProfile,
+      switchProfile,
       signOutProfile,
       submitPitch,
       sendCreatorBrief,

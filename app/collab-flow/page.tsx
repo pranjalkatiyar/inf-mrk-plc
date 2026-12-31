@@ -149,7 +149,7 @@ export default function CollabFlowPage() {
     <div className="pt-12 sm:pt-16 pb-20">
       <section className="max-w-[1280px] mx-auto px-6 sm:px-8">
         {/* Role indicator (locked to signed-in account) */}
-        <WorkspaceSubNav
+        {/* <WorkspaceSubNav
           rightSlot={
             <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-panel border border-hairline text-xs font-semibold text-ink">
               {effectiveRole === 'creator'
@@ -157,7 +157,7 @@ export default function CollabFlowPage() {
                 : 'Brand Workspace'}
             </span>
           }
-        />
+        /> */}
 
         {/* DEAL HEADER */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
@@ -223,22 +223,20 @@ export default function CollabFlowPage() {
                   key={step.num}
                   type="button"
                   onClick={() => setCollabStep(idx)}
-                  className={`text-left p-3.5 rounded-2xl border transition-all ${
-                    isCurrent
+                  className={`text-left p-3.5 rounded-2xl border transition-all ${isCurrent
                       ? 'border-ink bg-ink text-white'
                       : isCompleted
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
                         : 'border-hairline bg-panel text-ink-muted hover:text-ink'
-                  }`}
+                    }`}
                 >
                   <div
-                    className={`text-[11px] font-tabular mb-1 ${
-                      isCurrent
+                    className={`text-[11px] font-tabular mb-1 ${isCurrent
                         ? 'text-zinc-300'
                         : isCompleted
                           ? 'text-emerald-700'
                           : 'text-ink-muted'
-                    }`}
+                      }`}
                   >
                     {step.num}
                   </div>
@@ -276,13 +274,12 @@ export default function CollabFlowPage() {
                       </div>
                     </div>
                     <span
-                      className={`text-xs font-semibold ${
-                        current.badgeTone === 'emerald'
+                      className={`text-xs font-semibold ${current.badgeTone === 'emerald'
                           ? 'text-emerald-700'
                           : current.badgeTone === 'amber'
                             ? 'text-amber-800'
                             : 'text-ink-muted'
-                      }`}
+                        }`}
                     >
                       {current.badge}
                     </span>
@@ -362,9 +359,8 @@ export default function CollabFlowPage() {
                     </div>
                   </div>
                   <span
-                    className={`text-xs font-semibold shrink-0 ${
-                      collabStep >= 4 ? 'text-emerald-700' : 'text-ink-muted'
-                    }`}
+                    className={`text-xs font-semibold shrink-0 ${collabStep >= 4 ? 'text-emerald-700' : 'text-ink-muted'
+                      }`}
                   >
                     {collabStep >= 4 ? 'Active' : 'Pending Live'}
                   </span>
@@ -443,9 +439,8 @@ export default function CollabFlowPage() {
                 <div className="flex justify-between gap-2">
                   <span className="text-ink-muted">Active Disputes</span>
                   <span
-                    className={`font-semibold font-tabular ${
-                      loggedIssues.length > 0 ? 'text-rose-700' : 'text-emerald-700'
-                    }`}
+                    className={`font-semibold font-tabular ${loggedIssues.length > 0 ? 'text-rose-700' : 'text-emerald-700'
+                      }`}
                   >
                     {loggedIssues.length}
                   </span>
@@ -462,29 +457,29 @@ export default function CollabFlowPage() {
             </div>
 
             <Reveal y={14}>
-            <div className="bg-card rounded-3xl p-7 border border-hairline flex flex-col gap-4 card-hover-lift">
-              <span className="text-xs font-medium text-ink-muted">Mutual Trust Snapshot</span>
-              <div className="flex items-center justify-between text-sm">
-                <div>
-                  <div className="font-semibold text-ink">Solstice Skincare</div>
-                  <div className="text-xs text-ink-muted">0 issues · 1.8h payout</div>
+              <div className="bg-card rounded-3xl p-7 border border-hairline flex flex-col gap-4 card-hover-lift">
+                <span className="text-xs font-medium text-ink-muted">Mutual Trust Snapshot</span>
+                <div className="flex items-center justify-between text-sm">
+                  <div>
+                    <div className="font-semibold text-ink">Solstice Skincare</div>
+                    <div className="text-xs text-ink-muted">0 issues · 1.8h payout</div>
+                  </div>
+                  <span className="font-tabular font-bold text-ink">4.9 ★</span>
                 </div>
-                <span className="font-tabular font-bold text-ink">4.9 ★</span>
+                <div className="flex items-center justify-between text-sm pt-3 border-t border-hairline">
+                  <div>
+                    <div className="font-semibold text-ink">Maya Lin (@mayalin)</div>
+                    <div className="text-xs text-ink-muted">0 missed deadlines · 5.2× ROAS</div>
+                  </div>
+                  <span className="font-tabular font-bold text-ink">4.9 ★</span>
+                </div>
+                {mutualRatings.length > 0 && (
+                  <div className="pt-3 border-t border-hairline text-xs text-emerald-700 font-medium">
+                    Latest rating published: {mutualRatings[0].stars}.0 ★ for{' '}
+                    {mutualRatings[0].target}
+                  </div>
+                )}
               </div>
-              <div className="flex items-center justify-between text-sm pt-3 border-t border-hairline">
-                <div>
-                  <div className="font-semibold text-ink">Maya Lin (@mayalin)</div>
-                  <div className="text-xs text-ink-muted">0 missed deadlines · 5.2× ROAS</div>
-                </div>
-                <span className="font-tabular font-bold text-ink">4.9 ★</span>
-              </div>
-              {mutualRatings.length > 0 && (
-                <div className="pt-3 border-t border-hairline text-xs text-emerald-700 font-medium">
-                  Latest rating published: {mutualRatings[0].stars}.0 ★ for{' '}
-                  {mutualRatings[0].target}
-                </div>
-              )}
-            </div>
             </Reveal>
           </div>
         </div>
@@ -510,11 +505,10 @@ export default function CollabFlowPage() {
                 className="p-1"
               >
                 <Star
-                  className={`w-6 h-6 transition-colors ${
-                    n <= stars
+                  className={`w-6 h-6 transition-colors ${n <= stars
                       ? 'text-amber-500 fill-amber-500'
                       : 'text-zinc-300'
-                  }`}
+                    }`}
                 />
               </motion.button>
             ))}
@@ -531,11 +525,10 @@ export default function CollabFlowPage() {
                   key={tag}
                   type="button"
                   onClick={() => toggleTag(tag)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                    active
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${active
                       ? 'bg-ink text-white border-ink'
                       : 'bg-panel text-ink border-hairline hover:bg-surface-variant'
-                  }`}
+                    }`}
                 >
                   {tag}
                 </button>

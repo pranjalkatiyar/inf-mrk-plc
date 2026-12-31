@@ -24,6 +24,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { Footer } from '@/components/Footer';
+import { useCollabs } from '@/components/CollabsProvider';
 
 type NicheFilter = 'All' | 'Skincare' | 'Tech' | 'Lifestyle' | 'Fitness';
 
@@ -230,6 +231,7 @@ export function CollabsEditorialPage() {
   const [roleType, setRoleType] = useState<'brand' | 'creator' | 'agency'>('brand');
   const [formError, setFormError] = useState('');
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const { joinedProfile } = useCollabs();
 
   const filteredCreators = useMemo(
     () => (niche === 'All' ? CREATORS : CREATORS.filter((c) => c.niche === niche)),
@@ -353,57 +355,59 @@ export function CollabsEditorialPage() {
   return (
     <div ref={rootRef} className="min-h-screen bg-canvas text-ink overflow-x-clip">
       {/* Minimal Sticky Navigation */}
-      <header
-        id="top"
-        className={`sticky top-0 z-50 h-[56px] backdrop-blur-[20px] border-b transition-colors duration-300 ${
-          scrolled
-            ? 'bg-white/92 border-black/[0.06]'
-            : 'bg-white/82 border-transparent'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-[clamp(20px,5.56vw,80px)] h-full flex items-center justify-between gap-6 relative">
-          <Link
-            href="/"
-            className="font-display text-[24px] leading-[28px] font-medium tracking-[-0.02em] text-ink whitespace-nowrap shrink-0 flex items-baseline"
-          >
-            <span>collabs</span>
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-accent ml-0.5" aria-hidden="true" />
-          </Link>
-
-          <nav
-            aria-label="Section navigation"
-            className="hidden md:flex items-center gap-7 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 text-[14px]"
-          >
-            <a href="#creators" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
-              Creators
-            </a>
-            <a href="#workflow" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
-              Escrow flow
-            </a>
-            <a href="#calculator" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
-              Estimator
-            </a>
-            <a href="#formats" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
-              Formats
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-3 shrink-0">
+      {!joinedProfile && (
+        <header
+          id="top"
+          className={`sticky top-0 z-50 h-[56px] backdrop-blur-[20px] border-b transition-colors duration-300 ${
+            scrolled
+              ? 'bg-white/92 border-black/[0.06]'
+              : 'bg-white/82 border-transparent'
+          }`}
+        >
+          <div className="max-w-[1440px] mx-auto px-[clamp(20px,5.56vw,80px)] h-full flex items-center justify-between gap-6 relative">
             <Link
-              href="/auth?mode=login"
-              className="hidden sm:inline-flex items-center justify-center px-3 py-1.5 text-[14px] font-medium text-ink-muted hover:text-ink transition-colors"
+              href="/"
+              className="font-display text-[24px] leading-[28px] font-medium tracking-[-0.02em] text-ink whitespace-nowrap shrink-0 flex items-baseline"
             >
-              Sign in
+              <span>collabs</span>
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-accent ml-0.5" aria-hidden="true" />
             </Link>
-            <Link
-              href="/auth?mode=register"
-              className="inline-flex items-center justify-center h-9 px-5 rounded-full bg-ink text-white text-[14px] font-medium hover:bg-[#2c2c2e] btn-press whitespace-nowrap"
+
+            <nav
+              aria-label="Section navigation"
+              className="hidden md:flex items-center gap-7 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 text-[14px]"
             >
-              Start a brief
-            </Link>
+              <a href="#creators" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
+                Creators
+              </a>
+              <a href="#workflow" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
+                Escrow flow
+              </a>
+              <a href="#calculator" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
+                Estimator
+              </a>
+              <a href="#formats" data-jump className="text-ink-muted hover:text-ink nav-link-underline">
+                Formats
+              </a>
+            </nav>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                href="/auth?mode=login"
+                className="hidden sm:inline-flex items-center justify-center px-3 py-1.5 text-[14px] font-medium text-ink-muted hover:text-ink transition-colors"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/auth?mode=register"
+                className="inline-flex items-center justify-center h-9 px-5 rounded-full bg-ink text-white text-[14px] font-medium hover:bg-[#2c2c2e] btn-press whitespace-nowrap"
+              >
+                Start a brief
+              </Link>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       <main>
         {/* 1. Asymmetric Editorial Split Hero */}

@@ -274,9 +274,9 @@ export function FocusDashboard() {
           : { href: '/marketplace', label: 'Browse more →' };
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-72px)] bg-canvas">
+    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-56px)] lg:h-[calc(100vh-56px)] lg:overflow-hidden bg-canvas">
       {/* LEFT APP RAIL */}
-      <aside className="lg:w-60 shrink-0 bg-card border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between p-5 lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)]">
+      <aside className="lg:w-60 shrink-0 bg-card border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between p-5 lg:h-full lg:overflow-y-auto">
         <div className="space-y-6">
           {/* Workspace role badge (locked to signed-in account role) */}
           <div className="flex items-center justify-between px-1 gap-2">
@@ -442,7 +442,8 @@ export function FocusDashboard() {
       </aside>
 
       {/* MAIN WORKSPACE */}
-      <div className="flex-1 min-w-0 px-6 sm:px-8 py-8 max-w-[1080px] mx-auto w-full flex flex-col gap-6">
+      <div className="flex-1 min-w-0 lg:h-full lg:overflow-y-auto">
+        <div className="px-6 sm:px-8 py-8 max-w-[1080px] mx-auto w-full flex flex-col gap-6">
         {/* Top Greeting Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -1151,6 +1152,7 @@ export function FocusDashboard() {
               </div>
             </section>
           </aside>
+        </div>
         </div>
       </div>
 

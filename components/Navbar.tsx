@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCollabs } from './CollabsProvider';
-import { getWorkspaceLinksForRole, isAccountRoute } from './WorkspaceSubNav';
+import { getWorkspaceLinksForRole } from './WorkspaceSubNav';
 import { PREMIUM_EASE, SPRING_SNAPPY, ScrollProgressBar } from './motion/MotionPrimitives';
 
 const MARKETING_NAV_ITEMS = [
@@ -29,21 +29,19 @@ const MARKETING_NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { joinedProfile, signOutProfile } = useCollabs();
+  const { joinedProfile, profiles, switchProfile, signOutProfile } = useCollabs();
+  const otherProfiles = profiles.filter(
+    (p) => p.email.toLowerCase() !== joinedProfile?.email.toLowerCase()
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const inAccountNavbar = Boolean(joinedProfile) && isAccountRoute(pathname);
+  const inAccountNavbar = Boolean(joinedProfile);
   const sourceItems = inAccountNavbar
     ? getWorkspaceLinksForRole(joinedProfile?.role)
-    : MARKETING_NAV_ITEMS.filter((item) => {
-        if (!joinedProfile) return true;
-        if (joinedProfile.role === 'creator' && item.href === '/for-brands') return false;
-        if (joinedProfile.role === 'brand' && item.href === '/for-creators') return false;
-        return true;
-      });
+    : MARKETING_NAV_ITEMS;
   const visibleNavItems = sourceItems.filter(
     (item) => !('requiresAuth' in item && item.requiresAuth) || Boolean(joinedProfile)
   );
@@ -263,6 +261,31 @@ export function Navbar() {
                           <span>Edit Profile</span>
                         </button>
                       </div>
+
+                      {otherProfiles.length > 0 && (
+                        <div className="p-1.5 border-t border-hairline">
+                          <div className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                            Switch account
+                          </div>
+                          {otherProfiles.map((profile) => (
+                            <button
+                              key={profile.email}
+                              type="button"
+                              role="menuitem"
+                              onClick={() => {
+                                switchProfile(profile.email);
+                                setProfileMenuOpen(false);
+                              }}
+                              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] font-medium text-ink hover:bg-panel transition-colors text-left"
+                            >
+                              <span className="truncate">{profile.name}</span>
+                              <span className="text-[11px] text-ink-muted capitalize shrink-0">
+                                {profile.role}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
 
                       <div className="p-1.5 border-t border-hairline">
                         <button
