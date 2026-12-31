@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
 import {
+  Bell,
   Bookmark,
   Briefcase,
   ChevronDown,
   Compass,
   GitBranch,
+  HelpCircle,
   LayoutDashboard,
   Link2,
   Mail,
@@ -128,7 +130,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
 
           {/* Profile chip */}
           <Link
-            href="/profile"
+            href="/me"
             className="flex items-center gap-3 p-2.5 rounded-2xl bg-panel border border-hairline hover:border-ink/40 transition-colors"
           >
             <div className="relative w-9 h-9 rounded-full overflow-hidden border border-hairline shrink-0 bg-card">
@@ -244,18 +246,47 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Bottom utility */}
-        <div className="hidden lg:flex flex-col gap-2 pt-4 border-t border-hairline">
+        <div className="hidden lg:flex flex-col gap-1 pt-4 border-t border-hairline">
+          <Link
+            href="/notifications"
+            className={cn(
+              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors',
+              pathname === '/notifications' || pathname.startsWith('/notifications/')
+                ? 'bg-ink text-white font-semibold'
+                : 'font-medium text-ink-muted hover:text-ink hover:bg-panel'
+            )}
+          >
+            <Bell className="w-4 h-4 shrink-0" />
+            <span>Notifications</span>
+          </Link>
           <Link
             href={role === 'brand' ? '/payouts' : '/connect-payout'}
-            className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-ink-muted hover:text-ink hover:bg-panel transition-colors"
+            className={cn(
+              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors',
+              pathname === '/connect-payout' || pathname.startsWith('/connect-payout/')
+                ? 'bg-ink text-white font-semibold'
+                : 'font-medium text-ink-muted hover:text-ink hover:bg-panel'
+            )}
           >
             <Settings className="w-4 h-4 shrink-0" />
-            <span>{role === 'brand' ? 'Billing & Payouts' : 'Settings & Payouts'}</span>
+            <span>Account Settings</span>
+          </Link>
+          <Link
+            href="/help"
+            className={cn(
+              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors',
+              pathname === '/help' || pathname.startsWith('/help/')
+                ? 'bg-ink text-white font-semibold'
+                : 'font-medium text-ink-muted hover:text-ink hover:bg-panel'
+            )}
+          >
+            <HelpCircle className="w-4 h-4 shrink-0" />
+            <span>Help &amp; Support</span>
           </Link>
           <button
             type="button"
             onClick={handleCopyLink}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-panel border border-hairline hover:border-ink/40 text-xs font-semibold text-ink transition-colors btn-press"
+            className="w-full mt-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-panel border border-hairline hover:border-ink/40 text-xs font-semibold text-ink transition-colors btn-press"
           >
             <Link2 className="w-3.5 h-3.5 shrink-0" />
             <span>{copiedLink ? 'Copied Link!' : 'Copy Profile Link'}</span>

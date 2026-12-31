@@ -44,6 +44,7 @@ export function getWorkspaceLinksForRole(role?: 'creator' | 'brand'): WorkspaceN
 
 const ACCOUNT_ROUTE_PREFIXES = [
   '/dashboard',
+  '/me',
   '/profile',
   '/creator-deals',
   '/brand-deals',

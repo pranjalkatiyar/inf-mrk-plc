@@ -563,7 +563,7 @@ export function CollabsProvider({ children }: { children: React.ReactNode }) {
 
             <div className="grid grid-cols-2 gap-2.5 text-xs font-medium">
               <Link
-                href="/profile"
+                href="/me"
                 onClick={() => setJoinOpen(false)}
                 className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-panel border border-hairline text-ink hover:border-ink/40 transition-colors"
               >

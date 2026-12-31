@@ -142,7 +142,7 @@ function mapJoinedProfileToExploreItem(profile: JoinedUserProfile): ExploreDirec
     imageHeightClass: 'h-60',
     initials,
     searchText: `${name} ${handle} ${profile.email} ${profile.niche || ''} ${profile.role}`.toLowerCase(),
-    profileHref: `/profile?view=${encodeURIComponent(id)}`,
+    profileHref: `/me?view=${encodeURIComponent(id)}`,
     creatorId: isCreator ? id : undefined,
     briefId: !isCreator ? id : undefined,
   };
@@ -150,7 +150,7 @@ function mapJoinedProfileToExploreItem(profile: JoinedUserProfile): ExploreDirec
 
 function getProfileHref(item: ExploreDirectoryItem): string {
   if (item.type === 'creator' || item.type === 'brand') {
-    return `/profile?view=${encodeURIComponent(item.id)}`;
+    return `/me?view=${encodeURIComponent(item.id)}`;
   }
   return item.profileHref;
 }

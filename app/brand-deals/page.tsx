@@ -254,14 +254,14 @@ export default function BrandDealsPage() {
 
                 <div className="pt-4 border-t border-hairline flex items-center justify-between gap-3">
                   <Link
-                    href={creator.status === 'clean' ? '/profile' : '/hire-creators'}
+                    href={creator.status === 'clean' ? '/me' : '/hire-creators'}
                     className="text-xs font-medium text-ink-muted hover:text-ink transition-colors nav-link-underline py-0.5"
                   >
                     {creator.status === 'clean' ? 'View Portfolio →' : 'Adjust Brief →'}
                   </Link>
                   {joinedProfile ? (
                     <Link
-                      href="/collab-flow"
+                      href="/dashboard/collab-flow"
                       className="bg-ink text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-ink/90 btn-press whitespace-nowrap"
                     >
                       Agree &amp; Start Collab

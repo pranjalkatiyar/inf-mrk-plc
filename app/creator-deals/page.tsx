@@ -236,7 +236,7 @@ export default function CreatorDealsPage() {
                 <div className="pt-4 border-t border-hairline flex items-center justify-between gap-3">
                   {joinedProfile ? (
                     <Link
-                      href="/collab-flow"
+                      href="/dashboard/collab-flow"
                       className="text-xs font-medium text-ink-muted hover:text-ink transition-colors nav-link-underline py-0.5"
                     >
                       Preview Collab Flow →

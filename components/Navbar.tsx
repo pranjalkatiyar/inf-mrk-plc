@@ -79,10 +79,10 @@ export function Navbar() {
   function handleEditProfile() {
     setProfileMenuOpen(false);
     setMobileOpen(false);
-    if (pathname === '/profile') {
+    if (pathname === '/me' || pathname === '/profile') {
       window.dispatchEvent(new Event('collabs:edit-profile'));
     } else {
-      router.push('/profile?edit=1');
+      router.push('/me?edit=1');
     }
   }
 
@@ -180,7 +180,7 @@ export function Navbar() {
                   aria-haspopup="menu"
                   aria-expanded={profileMenuOpen}
                   aria-label="Account menu"
-                  className={`inline-flex items-center justify-center w-9 h-9 bg-zinc-200 text-black rounded-full text-[13px] font-bold hover:bg-zinc-300 hover:shadow-sm btn-press whitespace-nowrap shrink-0 transition-colors ${pathname === '/profile' || profileMenuOpen
+                  className={`inline-flex items-center justify-center w-9 h-9 bg-zinc-200 text-black rounded-full text-[13px] font-bold hover:bg-zinc-300 hover:shadow-sm btn-press whitespace-nowrap shrink-0 transition-colors ${pathname === '/me' || pathname === '/profile' || profileMenuOpen
                     ? 'ring-2 ring-black/15 ring-offset-2 ring-offset-canvas'
                     : ''
                     }`}
@@ -211,10 +211,10 @@ export function Navbar() {
 
                       <div className="p-1.5 flex flex-col gap-0.5">
                         <Link
-                          href="/profile"
+                          href="/me"
                           role="menuitem"
                           onClick={() => setProfileMenuOpen(false)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${pathname === '/profile'
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-colors ${pathname === '/me' || pathname === '/profile'
                             ? 'bg-panel font-semibold text-ink'
                             : 'font-medium text-ink hover:bg-panel'
                             }`}
@@ -500,7 +500,7 @@ export function Navbar() {
                   <>
                     <div className="rounded-2xl border border-hairline bg-card p-2 flex flex-col gap-1">
                       <Link
-                        href="/profile"
+                        href="/me"
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-panel"
                       >

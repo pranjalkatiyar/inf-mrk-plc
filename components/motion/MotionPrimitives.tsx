@@ -47,8 +47,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   }
 
   const transitionKey =
-    pathname === '/profile' || pathname.startsWith('/profile/')
-      ? '/profile'
+    pathname === '/me' || pathname.startsWith('/me/') || pathname === '/profile' || pathname.startsWith('/profile/')
+      ? '/me'
       : pathname;
 
   return (

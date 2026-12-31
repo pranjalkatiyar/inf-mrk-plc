@@ -95,7 +95,7 @@ export default function ProfilePage() {
             {profileView.tabs.packagesLabel}
           </h2>
           <Link
-            href="/profile/packages"
+            href="/me/packages"
             scroll={false}
             className="text-xs font-semibold text-ink hover:underline underline-offset-4"
           >
@@ -106,7 +106,7 @@ export default function ProfilePage() {
           {profileView.packages.slice(0, 4).map((pkg) => (
             <Link
               key={pkg.id}
-              href="/profile/packages"
+              href="/me/packages"
               scroll={false}
               className="p-4 rounded-xl bg-white border border-hairline hover:border-ink/30 transition-colors"
             >
@@ -133,7 +133,7 @@ export default function ProfilePage() {
               {profileView.reviewsSummary.badge}
             </span>
             <Link
-              href="/profile/reviews"
+              href="/me/reviews"
               scroll={false}
               className="text-xs font-semibold text-ink hover:underline underline-offset-4"
             >
@@ -145,7 +145,7 @@ export default function ProfilePage() {
           {profileView.reviews.slice(0, 3).map((review) => (
             <Link
               key={review.id}
-              href="/profile/reviews"
+              href="/me/reviews"
               scroll={false}
               className="p-4 rounded-xl bg-[#F7F7F5] border border-hairline hover:border-ink/30 transition-colors space-y-2"
             >

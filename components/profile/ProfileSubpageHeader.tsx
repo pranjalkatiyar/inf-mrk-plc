@@ -36,19 +36,19 @@ export function ProfileSubpageHeader({
     {
       id: 'grid' as const,
       label: profile.tabs.gridLabel,
-      href: '/profile',
+      href: '/me',
       icon: LayoutGrid,
     },
     {
       id: 'packages' as const,
       label: profile.tabs.packagesLabel,
-      href: '/profile/packages',
+      href: '/me/packages',
       icon: Tag,
     },
     {
       id: 'reviews' as const,
       label: profile.tabs.reviewsLabel,
-      href: '/profile/reviews',
+      href: '/me/reviews',
       icon: MessageSquareQuote,
     },
   ];
@@ -57,7 +57,7 @@ export function ProfileSubpageHeader({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-end gap-3 pb-4 border-b border-hairline">
         <Link
-          href="/profile"
+          href="/me"
           className="px-3.5 py-1.5 rounded-full bg-[#F7F7F5] border border-hairline hover:border-ink text-xs font-medium text-ink transition-colors"
         >
           Back to Lookbook
@@ -102,7 +102,7 @@ export function ProfileSubpageHeader({
         <div className="flex items-center gap-2 shrink-0">
           {isOwnProfile ? (
             <Link
-              href="/profile?edit=1"
+              href="/me?edit=1"
               className="px-5 py-2 rounded-xl bg-ink hover:bg-zinc-800 text-[13px] font-semibold text-white transition-colors btn-press"
             >
               Edit Profile

@@ -22,6 +22,16 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
     pathname === '/dashboard' || pathname.startsWith('/dashboard/');
   const isMarketplaceRoute =
     pathname === '/marketplace' || pathname.startsWith('/marketplace/');
+  const isSidebarRoute =
+    isMarketplaceRoute ||
+    pathname === '/notifications' ||
+    pathname.startsWith('/notifications/') ||
+    pathname === '/help' ||
+    pathname.startsWith('/help/') ||
+    pathname === '/connect-payout' ||
+    pathname.startsWith('/connect-payout/') ||
+    pathname === '/payouts' ||
+    pathname.startsWith('/payouts/');
   const isLandingRoute =
     isHomeRoute || isForCreatorsRoute || isLanding2Route || isLanding3Route;
 
@@ -41,7 +51,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (isMarketplaceRoute && joinedProfile) {
+  if (isSidebarRoute && joinedProfile) {
     return (
       <>
         <Navbar />

@@ -215,7 +215,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 2400,
         avatar: '/images/collabs-campaign-set.jpg',
         initials: 'SS',
-        href: '/collab-flow',
+        href: '/dashboard/collab-flow',
       },
       {
         id: 'deal-norden',
@@ -226,7 +226,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 3850,
         avatar: '/images/collabs-hero-studio.jpg',
         initials: 'NA',
-        href: '/collab-flow',
+        href: '/dashboard/collab-flow',
       },
       {
         id: 'deal-kanso',
@@ -237,7 +237,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 1600,
         avatar: '/images/creator-maya-lin.jpg',
         initials: 'KH',
-        href: '/collab-flow',
+        href: '/dashboard/collab-flow',
       },
     ],
     invitations: [
@@ -438,7 +438,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 2400,
         avatar: '/images/creator-maya-lin.jpg',
         initials: 'ML',
-        href: '/collab-flow',
+        href: '/dashboard/collab-flow',
       },
       {
         id: 'bdeal-devon',
@@ -449,7 +449,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 3450,
         avatar: '/images/creator-devon-brooks.jpg',
         initials: 'DB',
-        href: '/collab-flow',
+        href: '/dashboard/collab-flow',
       },
       {
         id: 'bdeal-aria',
@@ -460,7 +460,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 2400,
         avatar: '/images/creator-aria-patel.jpg',
         initials: 'AP',
-        href: '/collab-flow',
+        href: '/dashboard/collab-flow',
       },
     ],
     invitations: [
@@ -1817,7 +1817,7 @@ export const MOCK_CREATOR_NOTIFICATIONS: NotificationItem[] = [
     avatar: '/images/creator-chloe-park.jpg',
     unread: true,
     actionLabel: 'Open deal',
-    actionHref: '/collab-flow',
+    actionHref: '/dashboard/collab-flow',
     actionVariant: 'primary',
   },
   {
@@ -1898,7 +1898,7 @@ export const MOCK_BRAND_NOTIFICATIONS: NotificationItem[] = [
     avatar: '/images/creator-maya-lin.jpg',
     unread: true,
     actionLabel: 'Review draft',
-    actionHref: '/collab-flow',
+    actionHref: '/dashboard/collab-flow',
     actionVariant: 'primary',
   },
   {
@@ -1929,7 +1929,7 @@ export const MOCK_BRAND_NOTIFICATIONS: NotificationItem[] = [
     avatar: '/images/creator-devon-brooks.jpg',
     unread: false,
     actionLabel: 'Open collab',
-    actionHref: '/collab-flow',
+    actionHref: '/dashboard/collab-flow',
     actionVariant: 'outline',
   },
   {
@@ -2111,7 +2111,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-56',
     initials: 'SS',
     searchText: 'solstice skincare solsticeskin brand los angeles la serum clean beauty',
-    profileHref: '/profile',
+    profileHref: '/me',
     briefId: 'solstice-barrier-serum',
   },
   {
@@ -2141,7 +2141,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-72',
     initials: 'ML',
     searchText: 'maya lin mayalin skincare beauty brooklyn ny creator ugc reel film',
-    profileHref: '/profile',
+    profileHref: '/me',
     creatorId: 'maya-lin',
   },
   {
@@ -2171,7 +2171,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-64',
     initials: 'NA',
     searchText: 'norden audio nordenaudio brand headphones tech copenhagen anc',
-    profileHref: '/profile',
+    profileHref: '/me',
     briefId: 'norden-studio-headphones',
   },
   {
@@ -2201,7 +2201,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-60',
     initials: 'DB',
     searchText: 'devon brooks devonb tech audio austin tx creator desk youtube',
-    profileHref: '/profile',
+    profileHref: '/me',
     creatorId: 'devon-brooks',
   },
   {
@@ -2231,7 +2231,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-56',
     initials: 'KH',
     searchText: 'kanso home kansohome brand ceramics pour over portland or design',
-    profileHref: '/profile',
+    profileHref: '/me',
   },
   {
     id: 'dir-chloe-park',
@@ -2260,7 +2260,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-64',
     initials: 'CP',
     searchText: 'chloe park chloepark home design ceramics seattle wa creator',
-    profileHref: '/profile',
+    profileHref: '/me',
     creatorId: 'chloe-park',
   },
   {
@@ -2290,7 +2290,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-72',
     initials: 'AP',
     searchText: 'aria patel ariapatel skincare spf los angeles la creator beauty',
-    profileHref: '/profile',
+    profileHref: '/me',
     creatorId: 'aria-patel',
   },
   {
@@ -2320,7 +2320,7 @@ export const MOCK_EXPLORE_DIRECTORY: ExploreDirectoryItem[] = [
     imageHeightClass: 'h-56',
     initials: 'AL',
     searchText: 'atelier lumiere atelierlumiere brand lifestyle suncare spf nyc new york',
-    profileHref: '/profile',
+    profileHref: '/me',
   },
 ];
 

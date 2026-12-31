@@ -15,8 +15,10 @@ import { motion } from 'motion/react';
 import {
   BadgeCheck,
   Bookmark,
+  Copy,
   LayoutGrid,
   MessageSquareQuote,
+  Pencil,
   Tag,
 } from 'lucide-react';
 import { useCollabs } from '@/components/CollabsProvider';
@@ -24,6 +26,7 @@ import { ModalShell } from '@/components/ModalShell';
 import { SafeImage } from '@/components/SafeImage';
 import { Button } from '@/components/ui/button';
 import { FormField, Input, Textarea } from '@/components/ui/form-controls';
+import { TagInput } from '@/components/ui/tag-input';
 import { PREMIUM_EASE, SPRING_SNAPPY } from '@/components/motion/MotionPrimitives';
 import { profileApi } from '@/lib/api/profile';
 import {
@@ -80,10 +83,10 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
 
   const isViewingOtherProfile = Boolean(
     viewId &&
-      (viewedCustomProfile
-        ? viewedCustomProfile.email.toLowerCase() !==
-          joinedProfile?.email.toLowerCase()
-        : Boolean(viewedDirectoryItem))
+    (viewedCustomProfile
+      ? viewedCustomProfile.email.toLowerCase() !==
+      joinedProfile?.email.toLowerCase()
+      : Boolean(viewedDirectoryItem))
   );
 
   const effectiveRole: 'creator' | 'brand' = viewedCustomProfile
@@ -100,9 +103,9 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
     viewId ? `${base}?view=${encodeURIComponent(viewId)}` : base;
 
   const activeTab: ProfileTab =
-    pathname === '/profile/packages'
+    pathname === '/me/packages' || pathname === '/profile/packages'
       ? 'packages'
-      : pathname === '/profile/reviews'
+      : pathname === '/me/reviews' || pathname === '/profile/reviews'
         ? 'reviews'
         : 'grid';
 
@@ -126,7 +129,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
     Partial<
       Record<
         'creator' | 'brand',
-        { displayName: string; handle: string; location: string; bio: string }
+        { displayName: string; handle: string; location: string; bio: string; tags: string[] }
       >
     >
   >({});
@@ -134,6 +137,13 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
   const [draftHandle, setDraftHandle] = useState('');
   const [draftLocation, setDraftLocation] = useState('');
   const [draftBio, setDraftBio] = useState('');
+  const [draftTags, setDraftTags] = useState<string[]>([]);
+
+  const defaultTags: string[] =
+    effectiveRole === 'brand'
+      ? ['Skincare', 'DTC Brand', 'Verified']
+      : ['Skincare', 'UGC', 'Lifestyle'];
+  const activeTags = edits[effectiveRole]?.tags ?? defaultTags;
 
   useEffect(() => {
     let active = true;
@@ -164,7 +174,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
       const bio = isCreator
         ? `${displayName} (${handle}) · ${viewedCustomProfile.niche || 'Creator'} creator on Collabs.`
         : viewedCustomProfile.brandBio ||
-          `${displayName} · Brand workspace on Collabs.`;
+        `${displayName} · Brand workspace on Collabs.`;
 
       const isNew = (() => {
         const ts = Date.parse(viewedCustomProfile.joinedAt);
@@ -275,8 +285,9 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
     setDraftHandle(profileView.handle);
     setDraftLocation(profileView.location);
     setDraftBio(profileView.bio);
+    setDraftTags(activeTags);
     setEditOpen(true);
-  }, [profileView, isOwnProfile]);
+  }, [profileView, isOwnProfile, activeTags]);
 
   useEffect(() => {
     if (!profileView || !isOwnProfile) return;
@@ -357,6 +368,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
         handle: draftHandle.trim() || profileView?.handle || '',
         location: draftLocation.trim() || profileView?.location || '',
         bio: draftBio.trim() || profileView?.bio || '',
+        tags: draftTags,
       },
     }));
     setEditOpen(false);
@@ -368,16 +380,16 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
     action?: 'filter' | 'rates' | 'reviews'
   ) {
     if (action === 'rates') {
-      router.push('/profile/packages');
+      router.push('/me/packages');
       return;
     }
     if (action === 'reviews') {
-      router.push('/profile/reviews');
+      router.push('/me/reviews');
       return;
     }
     setActiveCategory(category);
     if (activeTab !== 'grid') {
-      router.push('/profile');
+      router.push('/me');
     }
   }
 
@@ -424,7 +436,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
         ? `https://collabs.io/brand/${slug}`
         : `https://collabs.io/${slug}`;
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(url).catch(() => {});
+      navigator.clipboard.writeText(url).catch(() => { });
     }
     showToast('Profile link copied to clipboard.');
   };
@@ -485,16 +497,20 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
                       <button
                         type="button"
                         onClick={openOwnEditModal}
-                        className="px-5 py-2 rounded-xl bg-ink hover:bg-zinc-800 text-[13px] font-semibold text-white transition-colors btn-press"
+                        aria-label="Edit Profile"
+                        title="Edit Profile"
+                        className="w-9 h-9 rounded-full bg-ink hover:bg-zinc-800 text-white flex items-center justify-center transition-colors btn-press"
                       >
-                        Edit Profile
+                        <Pencil className="w-4 h-4" />
                       </button>
                       <button
                         type="button"
                         onClick={handleCopyProfileLink}
-                        className="px-4 py-2 rounded-xl bg-panel hover:bg-hairline text-[13px] font-semibold text-ink transition-colors btn-press"
+                        aria-label="Copy Link"
+                        title="Copy Link"
+                        className="w-9 h-9 rounded-full bg-panel hover:bg-hairline text-ink flex items-center justify-center transition-colors btn-press"
                       >
-                        Copy Link
+                        <Copy className="w-4 h-4" />
                       </button>
                     </>
                   ) : showCrossRoleActions ? (
@@ -554,6 +570,18 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
                 <p className="text-[13px] text-ink-muted leading-relaxed">
                   {profileView.bio}
                 </p>
+                {activeTags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
+                    {activeTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 rounded-full bg-panel border border-hairline text-[11px] font-medium text-ink"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </header>
@@ -632,7 +660,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
             className="border-t border-hairline flex items-center justify-center gap-8 sm:gap-12 overflow-x-auto"
           >
             <Link
-              href={tabHref('/profile')}
+              href={tabHref('/me')}
               scroll={false}
               className={cn(
                 'relative py-3.5 -mt-px flex items-center gap-2 text-[12px] uppercase tracking-wider whitespace-nowrap transition-colors',
@@ -653,7 +681,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
             </Link>
 
             <Link
-              href={tabHref('/profile/packages')}
+              href={tabHref('/me/packages')}
               scroll={false}
               className={cn(
                 'relative py-3.5 -mt-px flex items-center gap-2 text-[12px] uppercase tracking-wider whitespace-nowrap transition-colors',
@@ -674,7 +702,7 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
             </Link>
 
             <Link
-              href={tabHref('/profile/reviews')}
+              href={tabHref('/me/reviews')}
               scroll={false}
               className={cn(
                 'relative py-3.5 -mt-px flex items-center gap-2 text-[12px] uppercase tracking-wider whitespace-nowrap transition-colors',
@@ -748,6 +776,13 @@ function ProfileShellInner({ children }: { children: React.ReactNode }) {
                 onChange={(e) => setDraftBio(e.target.value)}
               />
             </FormField>
+            <TagInput
+              id="edit-profile-tags"
+              label="Profile Tags"
+              tags={draftTags}
+              onChange={setDraftTags}
+              placeholder="Add a niche or skill tag"
+            />
             <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-hairline">
               <Link
                 href={onboardingHref}
