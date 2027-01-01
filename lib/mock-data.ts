@@ -215,7 +215,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 2400,
         avatar: '/images/collabs-campaign-set.jpg',
         initials: 'SS',
-        href: '/dashboard/collab-flow',
+        href: '/dashboard/collab-flow?dealId=deal-solstice',
       },
       {
         id: 'deal-norden',
@@ -226,7 +226,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 3850,
         avatar: '/images/collabs-hero-studio.jpg',
         initials: 'NA',
-        href: '/dashboard/collab-flow',
+        href: '/dashboard/collab-flow?dealId=deal-norden',
       },
       {
         id: 'deal-kanso',
@@ -237,7 +237,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 1600,
         avatar: '/images/creator-maya-lin.jpg',
         initials: 'KH',
-        href: '/dashboard/collab-flow',
+        href: '/dashboard/collab-flow?dealId=deal-kanso',
       },
     ],
     invitations: [
@@ -438,7 +438,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 2400,
         avatar: '/images/creator-maya-lin.jpg',
         initials: 'ML',
-        href: '/dashboard/collab-flow',
+        href: '/dashboard/collab-flow?dealId=bdeal-maya',
       },
       {
         id: 'bdeal-devon',
@@ -449,7 +449,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 3450,
         avatar: '/images/creator-devon-brooks.jpg',
         initials: 'DB',
-        href: '/dashboard/collab-flow',
+        href: '/dashboard/collab-flow?dealId=bdeal-devon',
       },
       {
         id: 'bdeal-aria',
@@ -460,7 +460,7 @@ export const MOCK_DASHBOARDS: Record<'creator' | 'brand', DashboardPayload> = {
         amount: 2400,
         avatar: '/images/creator-aria-patel.jpg',
         initials: 'AP',
-        href: '/dashboard/collab-flow',
+        href: '/dashboard/collab-flow?dealId=bdeal-aria',
       },
     ],
     invitations: [

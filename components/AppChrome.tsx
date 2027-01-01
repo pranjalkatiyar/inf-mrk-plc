@@ -13,6 +13,8 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const isHomeRoute = pathname === '/';
   const isForCreatorsRoute =
     pathname === '/for-creators' || pathname.startsWith('/for-creators/');
+  const isForBrandsRoute =
+    pathname === '/for-brands' || pathname.startsWith('/for-brands/');
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
   const isLanding2Route =
     pathname === '/landing-page-2' || pathname.startsWith('/landing-page-2/');
@@ -33,7 +35,11 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
     pathname === '/payouts' ||
     pathname.startsWith('/payouts/');
   const isLandingRoute =
-    isHomeRoute || isForCreatorsRoute || isLanding2Route || isLanding3Route;
+    isHomeRoute ||
+    isForCreatorsRoute ||
+    isForBrandsRoute ||
+    isLanding2Route ||
+    isLanding3Route;
 
   if (isAdminRoute) {
     return <main className="min-h-screen bg-canvas">{children}</main>;

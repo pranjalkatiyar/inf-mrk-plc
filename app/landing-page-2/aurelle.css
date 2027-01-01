@@ -350,11 +350,56 @@
 }
 
 .aurelle-root .hero-pill-dot {
-  width: 7px;
-  height: 7px;
+  position: relative;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: var(--rose);
-  box-shadow: 0 0 0 4px rgba(223, 159, 154, 0.25);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(223, 159, 154, 0.28);
+  animation: collabsHeroDotBreathe 2.2s ease-in-out infinite;
+}
+
+.aurelle-root .hero-pill-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(223, 159, 154, 0.85);
+  animation: collabsHeroDotPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes collabsHeroDotBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes collabsHeroDotPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurelle-root .hero-pill-dot,
+  .aurelle-root .hero-pill-dot::after {
+    animation: none;
+  }
+  .aurelle-root .hero-pill-dot::after {
+    opacity: 0;
+  }
 }
 
 .aurelle-root .hero-meta-card {

@@ -29,7 +29,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const { hydrated, joinedProfile, showToast } = useCollabs();
   const [copiedLink, setCopiedLink] = useState(false);
   const isOnDashboardHome = pathname === '/dashboard';
-  const activeViewParam = searchParams.get('view') || 'deals';
+  const activeViewParam = searchParams.get('view') || 'overview';
   const [dashboardOpen, setDashboardOpen] = useState(true);
 
   if (!hydrated || !joinedProfile) {
@@ -51,13 +51,15 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const dashboardSubItems =
     role === 'brand'
       ? [
-          { label: 'Active Collabs', view: 'deals', href: '/dashboard?view=deals', icon: LayoutDashboard },
+          { label: 'Overview', view: 'overview', href: '/dashboard?view=overview', icon: LayoutDashboard },
+          { label: 'Active Collabs', view: 'deals', href: '/dashboard?view=deals', icon: Briefcase },
           { label: 'Creator Pitches', view: 'invitations', href: '/dashboard?view=invitations', icon: Mail },
           { label: 'Sent Offers', view: 'applications', href: '/dashboard?view=applications', icon: Send },
           { label: 'Shortlisted', view: 'saved', href: '/dashboard?view=saved', icon: Bookmark },
         ]
       : [
-          { label: 'My Deals', view: 'deals', href: '/dashboard?view=deals', icon: LayoutDashboard },
+          { label: 'Overview', view: 'overview', href: '/dashboard?view=overview', icon: LayoutDashboard },
+          { label: 'My Deals', view: 'deals', href: '/dashboard?view=deals', icon: Briefcase },
           { label: 'Invitations', view: 'invitations', href: '/dashboard?view=invitations', icon: Mail },
           { label: 'Applications', view: 'applications', href: '/dashboard?view=applications', icon: Send },
           { label: 'Saved', view: 'saved', href: '/dashboard?view=saved', icon: Bookmark },
@@ -165,14 +167,19 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
                 onClick={() => setDashboardOpen((open) => !open)}
                 aria-expanded={dashboardOpen}
                 className={cn(
-                  'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl whitespace-nowrap transition-colors',
+                  'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl whitespace-nowrap transition-colors border',
                   isOnDashboardHome
-                    ? 'bg-ink text-white font-semibold'
-                    : 'text-ink-muted hover:text-ink hover:bg-panel font-medium'
+                    ? 'bg-[#fbf1ef] border-[#efd2cd] text-ink font-semibold'
+                    : 'border-transparent text-ink-muted hover:text-ink hover:bg-panel font-medium'
                 )}
               >
                 <span className="flex items-center gap-2.5">
-                  <LayoutDashboard className="w-4 h-4 shrink-0" />
+                  <LayoutDashboard
+                    className={cn(
+                      'w-4 h-4 shrink-0',
+                      isOnDashboardHome && 'text-[#c06b65]'
+                    )}
+                  />
                   <span>Dashboard</span>
                 </span>
                 <ChevronDown
@@ -184,7 +191,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
               </button>
 
               {dashboardOpen && (
-                <div className="hidden lg:flex flex-col gap-0.5 mt-1 ml-3 pl-3 border-l border-hairline">
+                <div className="hidden lg:flex flex-col gap-0.5 mt-1.5 ml-3 pl-3 border-l border-hairline">
                   {dashboardSubItems.map((sub) => {
                     const SubIcon = sub.icon;
                     const subActive =
@@ -196,7 +203,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
                         className={cn(
                           'flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] whitespace-nowrap transition-colors',
                           subActive
-                            ? 'bg-panel text-ink font-semibold'
+                            ? 'bg-[#f4f6f1] text-[#3e6b48] font-semibold'
                             : 'text-ink-muted hover:text-ink hover:bg-panel/70 font-medium'
                         )}
                       >
@@ -231,18 +238,46 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'shrink-0 lg:w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl whitespace-nowrap transition-colors',
+                    'shrink-0 lg:w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl whitespace-nowrap transition-colors border',
                     isActive
-                      ? 'bg-ink text-white font-semibold'
-                      : 'text-ink-muted hover:text-ink hover:bg-panel font-medium'
+                      ? 'bg-[#fbf1ef] border-[#efd2cd] text-ink font-semibold'
+                      : 'border-transparent text-ink-muted hover:text-ink hover:bg-panel font-medium'
                   )}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={cn('w-4 h-4 shrink-0', isActive && 'text-[#c06b65]')} />
                   <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
+
+          {dashboardOpen && (
+            <div
+              className="flex lg:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-hairline"
+              aria-label="Dashboard sections"
+            >
+              {dashboardSubItems.map((sub) => {
+                const SubIcon = sub.icon;
+                const subActive =
+                  isOnDashboardHome && activeViewParam === sub.view;
+                return (
+                  <Link
+                    key={sub.view}
+                    href={sub.href}
+                    className={cn(
+                      'shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors border',
+                      subActive
+                        ? 'bg-[#f4f6f1] border-[#b7c4a2] text-[#3e6b48] font-semibold'
+                        : 'border-hairline bg-card text-ink-muted hover:text-ink font-medium'
+                    )}
+                  >
+                    <SubIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{sub.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Bottom utility */}
@@ -250,10 +285,10 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           <Link
             href="/notifications"
             className={cn(
-              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors',
+              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors border',
               pathname === '/notifications' || pathname.startsWith('/notifications/')
-                ? 'bg-ink text-white font-semibold'
-                : 'font-medium text-ink-muted hover:text-ink hover:bg-panel'
+                ? 'bg-[#fbf1ef] border-[#efd2cd] text-ink font-semibold'
+                : 'border-transparent font-medium text-ink-muted hover:text-ink hover:bg-panel'
             )}
           >
             <Bell className="w-4 h-4 shrink-0" />
@@ -262,10 +297,10 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           <Link
             href={role === 'brand' ? '/payouts' : '/connect-payout'}
             className={cn(
-              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors',
+              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors border',
               pathname === '/connect-payout' || pathname.startsWith('/connect-payout/')
-                ? 'bg-ink text-white font-semibold'
-                : 'font-medium text-ink-muted hover:text-ink hover:bg-panel'
+                ? 'bg-[#fbf1ef] border-[#efd2cd] text-ink font-semibold'
+                : 'border-transparent font-medium text-ink-muted hover:text-ink hover:bg-panel'
             )}
           >
             <Settings className="w-4 h-4 shrink-0" />
@@ -274,10 +309,10 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           <Link
             href="/help"
             className={cn(
-              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors',
+              'flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors border',
               pathname === '/help' || pathname.startsWith('/help/')
-                ? 'bg-ink text-white font-semibold'
-                : 'font-medium text-ink-muted hover:text-ink hover:bg-panel'
+                ? 'bg-[#fbf1ef] border-[#efd2cd] text-ink font-semibold'
+                : 'border-transparent font-medium text-ink-muted hover:text-ink hover:bg-panel'
             )}
           >
             <HelpCircle className="w-4 h-4 shrink-0" />
@@ -286,7 +321,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={handleCopyLink}
-            className="w-full mt-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-panel border border-hairline hover:border-ink/40 text-xs font-semibold text-ink transition-colors btn-press"
+            className="w-full mt-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-[#f4f6f1] border border-[#b7c4a2]/70 hover:bg-[#e8ede1] text-xs font-semibold text-[#2d4f35] transition-colors btn-press cursor-pointer"
           >
             <Link2 className="w-3.5 h-3.5 shrink-0" />
             <span>{copiedLink ? 'Copied Link!' : 'Copy Profile Link'}</span>
